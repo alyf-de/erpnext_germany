@@ -21,6 +21,7 @@
   "employee_name",
   "section_break_bsox",
   "template",
+  "language",
   "subject",
   "content",
   "html_help",
@@ -223,13 +224,19 @@
    "fieldtype": "Data",
    "label": "Employee Name",
    "read_only": 1
+  },
+  {
+   "fieldname": "language",
+   "fieldtype": "Link",
+   "label": "Language",
+   "options": "Language"
   }
  ],
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "link_display_mode": "Search",
  "links": [],
- "modified": "2026-12-01 03:01:40.151196",
+ "modified": "2026-12-01 03:09:15.255111",
  "modified_by": "Administrator",
  "module": "ERPNext Germany",
  "name": "Business Letter",
