@@ -1,5 +1,6 @@
 {
  "actions": [],
+ "allow_bulk_edit": 1,
  "allow_rename": 1,
  "creation": "2024-02-02 11:10:16.599009",
  "doctype": "DocType",
@@ -20,6 +21,7 @@
   "employee_name",
   "section_break_bsox",
   "template",
+  "language",
   "subject",
   "content",
   "html_help",
@@ -165,7 +167,7 @@
   },
   {
    "fieldname": "address_display",
-   "fieldtype": "Small Text",
+   "fieldtype": "Text Editor",
    "label": "Address",
    "no_copy": 1,
    "read_only": 1
@@ -222,12 +224,19 @@
    "fieldtype": "Data",
    "label": "Employee Name",
    "read_only": 1
+  },
+  {
+   "fieldname": "language",
+   "fieldtype": "Link",
+   "label": "Language",
+   "options": "Language"
   }
  ],
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
+ "link_display_mode": "Search",
  "links": [],
- "modified": "2025-02-19 22:06:05.863438",
+ "modified": "2026-12-01 03:09:15.255111",
  "modified_by": "Administrator",
  "module": "ERPNext Germany",
  "name": "Business Letter",
@@ -277,6 +286,7 @@
    "write": 1
   }
  ],
+ "row_format": "Dynamic",
  "show_title_field_in_link": 1,
  "sort_field": "modified",
  "sort_order": "DESC",

@@ -31,8 +31,7 @@ frappe.ui.form.on("Business Letter", {
 				doc: frm.doc,
 				callback: function (r) {
 					if (r.message) {
-						frm.set_value("subject", r.message.subject);
-						frm.set_value("content", r.message.content);
+						apply_template_values(frm, r.message);
 					}
 				},
 			});
@@ -42,6 +41,33 @@ frappe.ui.form.on("Business Letter", {
 		erpnext.utils.get_address_display(frm, "address");
 	},
 });
+
+function apply_template_values(frm, values) {
+	// Fill empty fields right away. Ask before we overwrite a field that has a different value.
+	const conflicting_fields = [];
+	for (const [fieldname, value] of Object.entries(values)) {
+		const current_value = frm.doc[fieldname];
+		if (!current_value) {
+			frm.set_value(fieldname, value);
+		} else if (current_value !== value) {
+			conflicting_fields.push(fieldname);
+		}
+	}
+
+	if (!conflicting_fields.length) {
+		return;
+	}
+
+	const labels = conflicting_fields.map((fieldname) => __(frm.fields_dict[fieldname].df.label));
+	frappe.confirm(
+		__("Overwrite {0} with the values from the template?", [frappe.utils.comma_and(labels)]),
+		() => {
+			for (const fieldname of conflicting_fields) {
+				frm.set_value(fieldname, values[fieldname]);
+			}
+		}
+	);
+}
 
 function set_html_data(frm) {
 	const html_notice = `<div class="form-message orange"><div>${__(
