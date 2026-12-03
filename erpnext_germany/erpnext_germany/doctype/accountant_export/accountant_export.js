@@ -24,6 +24,9 @@ frappe.ui.form.on("Accountant Export", {
 
 	refresh(frm) {
 		erpnext_germany.accountant_export.set_attach_field_options_for_all(frm, "doctypes");
+		frm.get_field("description_html").$wrapper.html(
+			frappe.render_template("accountant_export_description")
+		);
 
 		if (frm.doc.docstatus === 1 && frm.doc.zip_file) {
 			frm.add_custom_button(__("Download ZIP File"), async () => {

@@ -75,6 +75,11 @@ msgstr "Adresse"
 msgid "Airplane"
 msgstr "Flugzeug"
 
+#. Label of the allow_duplicates (Check) field in DocType 'Accountant Export'
+#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.json
+msgid "Allow Duplicates"
+msgstr "Duplikate erlauben"
+
 #. Description of the 'Prevent Gaps In Transaction Naming' (Check) field in
 #. DocType 'ERPNext Germany Settings'
 #: erpnext_germany/erpnext_germany/doctype/erpnext_germany_settings/erpnext_germany_settings.json
@@ -118,6 +123,12 @@ msgstr ""
 #: erpnext_germany/erpnext_germany/doctype/business_trip_region_allowance/business_trip_region_allowance.json
 msgid "Arrival or Departure"
 msgstr "Ankunft oder Abreise"
+
+#. Label of the attach_field (Select) field in DocType 'Accountant Export
+#. DocType'
+#: erpnext_germany/erpnext_germany/doctype/accountant_export_doctype/accountant_export_doctype.json
+msgid "Attach Field"
+msgstr "Anhangsfeld"
 
 #: erpnext_germany/erpnext_germany/report/summen__und_saldenliste/summen__und_saldenliste.js:36
 #: erpnext_germany/erpnext_germany/report/zusammenfassende_meldung/zusammenfassende_meldung.js:31
@@ -251,6 +262,10 @@ msgstr "Stadt"
 msgid "Close"
 msgstr ""
 
+#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export_description.html:2
+msgid "Collects the files attached to the submitted documents of the selected DocTypes in a ZIP file for your accountant."
+msgstr "Sammelt die Dateien, die an gebuchte Belege der ausgewählten DocTypes angehängt sind, in einer ZIP-Datei für Ihre Steuerberatung."
+
 #. Label of a Link field in DocType 'Business Letter'
 #. Label of a Link field in DocType 'Business Trip'
 #. Label of a Link field in DocType 'VAT ID Check'
@@ -266,6 +281,10 @@ msgstr "Unternehmen"
 #: erpnext_germany/erpnext_germany/doctype/vat_id_check/vat_id_check.json
 msgid "Completed"
 msgstr "Abgeschlossen"
+
+#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export_description.html:3
+msgid "Considers the documents between {0} and {1} that are not part of a previous export yet."
+msgstr "Berücksichtigt die Belege zwischen {0} und {1}, die noch nicht Teil eines vorherigen Exports sind."
 
 #. Label of a Link field in DocType 'Business Letter'
 #: erpnext_germany/erpnext_germany/doctype/business_letter/business_letter.json
@@ -390,9 +409,21 @@ msgstr ""
 msgid "Document Name"
 msgstr ""
 
+#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export_description.html:7
+msgid "Documents that were exported before and have been cancelled since are listed in a PDF inside the ZIP file."
+msgstr "Bereits exportierte Belege, die inzwischen storniert wurden, werden in einer PDF-Datei innerhalb der ZIP-Datei aufgeführt."
+
+#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export_description.html:6
+msgid "Documents without attachments are not exported. They are considered again in the next export."
+msgstr "Belege ohne Anhänge werden nicht exportiert. Sie werden im nächsten Export erneut berücksichtigt."
+
 #: erpnext_germany/erpnext_germany/report/zusammenfassende_meldung/zusammenfassende_meldung.js:50
 msgid "Download CSV"
 msgstr ""
+
+#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.js:32
+msgid "Download ZIP File"
+msgstr "ZIP-Datei herunterladen"
 
 #: erpnext_germany/config/desktop.py:11
 msgid "ERPNext Germany"
@@ -404,6 +435,10 @@ msgstr "ERPNext-Deutschland"
 #: erpnext_germany/erpnext_germany/workspace/germany/germany.json
 msgid "ERPNext Germany Settings"
 msgstr "ERPNext-Deutschland-Einstellungen"
+
+#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export_description.html:4
+msgid "Each document is included in one ZIP file only. Files attached to it afterwards are not exported, unless {0} is set."
+msgstr "Jeder Beleg ist nur in einer ZIP-Datei enthalten. Danach angehängte Dateien werden nicht exportiert, außer {0} ist aktiviert."
 
 #. Label of a Data field in DocType 'Business Letter'
 #: erpnext_germany/erpnext_germany/doctype/business_letter/business_letter.json
@@ -527,6 +562,16 @@ msgstr "Hat Nebenbeschäftigungen"
 #: erpnext_germany/custom_fields.py:151
 msgid "Highest School Qualification"
 msgstr "Höchster Schulabschluss"
+
+#. Label of the section_break_description (Section Break) field in DocType
+#. 'Accountant Export'
+#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.json
+msgid "How It Works"
+msgstr "Funktionsweise"
+
+#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export_description.html:5
+msgid "If an {0} is selected for a DocType, only the file in that field is exported. Otherwise, all its attachments are exported."
+msgstr "Ist für einen DocType ein {0} ausgewählt, wird nur die Datei aus diesem Feld exportiert. Andernfalls werden alle Anhänge des Belegs exportiert."
 
 #: erpnext_germany/custom_fields.py:193
 msgid "If checked, the invoice was advanced by the employee and must be reimbursed."
@@ -912,6 +957,10 @@ msgstr "Betreff (Vorschau)"
 msgid "Submitted"
 msgstr "Gebucht"
 
+#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export_description.html:8
+msgid "Submitting creates the ZIP file in the background. Afterwards, you can download it via {0}."
+msgstr "Beim Buchen wird die ZIP-Datei im Hintergrund erstellt. Anschließend können Sie sie über {0} herunterladen."
+
 #. Name of a report
 #. Label of a Link in the Germany Workspace
 #: erpnext_germany/erpnext_germany/report/summen__und_saldenliste/summen__und_saldenliste.json
@@ -1141,4 +1190,3 @@ msgstr "Wert / Entfernung: z.B. 0,30€/km"
 #: erpnext_germany/erpnext_germany/workspace/germany/germany.json
 msgid "{} Invalid"
 msgstr "{} Ungültig"
-

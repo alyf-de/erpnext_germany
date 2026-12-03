@@ -18,7 +18,9 @@
   "cancelled_documents",
   "section_break_zip_file",
   "zip_file",
-  "amended_from"
+  "amended_from",
+  "section_break_description",
+  "description_html"
  ],
  "fields": [
   {
@@ -122,12 +124,23 @@
    "print_hide": 1,
    "read_only": 1,
    "search_index": 1
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "section_break_description",
+   "fieldtype": "Section Break",
+   "label": "How It Works"
+  },
+  {
+   "fieldname": "description_html",
+   "fieldtype": "HTML",
+   "label": "Description"
   }
  ],
  "grid_page_length": 50,
  "is_submittable": 1,
  "links": [],
- "modified": "2026-12-03 12:00:00.000000",
+ "modified": "2026-12-03 12:30:00.000000",
  "modified_by": "Administrator",
  "module": "ERPNext Germany",
  "name": "Accountant Export",
