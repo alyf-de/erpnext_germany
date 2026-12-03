@@ -37,17 +37,10 @@ class AccountantExport(Document):
 	from typing import TYPE_CHECKING
 
 	if TYPE_CHECKING:
+		from erpnext_germany.erpnext_germany.doctype.accountant_export_cancelled_document.accountant_export_cancelled_document import AccountantExportCancelledDocument
+		from erpnext_germany.erpnext_germany.doctype.accountant_export_doctype.accountant_export_doctype import AccountantExportDocType
+		from erpnext_germany.erpnext_germany.doctype.accountant_export_document.accountant_export_document import AccountantExportDocument
 		from frappe.types import DF
-
-		from erpnext_germany.erpnext_germany.doctype.accountant_export_cancelled_document.accountant_export_cancelled_document import (  # noqa: E501
-			AccountantExportCancelledDocument,
-		)
-		from erpnext_germany.erpnext_germany.doctype.accountant_export_doctype.accountant_export_doctype import (  # noqa: E501
-			AccountantExportDocType,
-		)
-		from erpnext_germany.erpnext_germany.doctype.accountant_export_document.accountant_export_document import (  # noqa: E501
-			AccountantExportDocument,
-		)
 
 		allow_duplicates: DF.Check
 		amended_from: DF.Link | None
