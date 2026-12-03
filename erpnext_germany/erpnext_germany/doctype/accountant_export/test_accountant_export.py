@@ -74,6 +74,24 @@ class IntegrationTestAccountantExport(ERPNextGermanyTestSuite):
 
 		self.assertIn(f"Journal Entry/{self.with_file.name}/invoice.txt", get_zip_names(second))
 
+	def test_cancelled_document_cannot_be_submitted(self):
+		export = make_export()
+		self.with_file.reload()
+		self.with_file.cancel()
+
+		self.assertRaises(frappe.ValidationError, export.submit)
+
+		export.reload()
+		export.refresh_documents()
+		self.assertNotIn(self.with_file.name, get_counts(export))
+		export.submit()
+
+	def test_document_outside_the_period_cannot_be_submitted(self):
+		export = make_export()
+		frappe.db.set_value("Journal Entry", self.with_file.name, "posting_date", add_days(today(), 1))
+
+		self.assertRaises(frappe.ValidationError, export.submit)
+
 	def test_documents_sent_by_the_client_are_ignored(self):
 		export = make_export()
 		other = make_journal_entry()

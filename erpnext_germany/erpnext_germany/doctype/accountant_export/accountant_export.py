@@ -140,6 +140,7 @@ class AccountantExport(Document):
 	def before_submit(self):
 		self.update_attachment_counts()
 		self.validate_not_included_yet()
+		self.validate_still_eligible()
 
 	def on_submit(self):
 		# Building the ZIP file can take longer than a web request may run. "Queue in
@@ -266,6 +267,18 @@ class AccountantExport(Document):
 						"These documents of type {0} are already included in another Accountant Export: {1}. Please refresh the documents."  # noqa: E501
 					).format(_(doctype), ", ".join(duplicates)),
 					title=_("Already Included"),
+				)
+
+	def validate_still_eligible(self):
+		"""Documents may have been cancelled or changed since the documents were refreshed."""
+		for doctype, rows in self.get_documents_by_doctype(with_attachments_only=True).items():
+			eligible = set(self.get_document_names(doctype))
+			if ineligible := [row.reference_name for row in rows if row.reference_name not in eligible]:
+				frappe.throw(
+					_(
+						"These documents of type {0} no longer match the filters, for example because they were cancelled: {1}. Please refresh the documents."  # noqa: E501
+					).format(_(doctype), ", ".join(ineligible)),
+					title=_("Documents Changed"),
 				)
 
 	def get_documents_by_doctype(self, with_attachments_only: bool = False) -> dict[str, list]:
