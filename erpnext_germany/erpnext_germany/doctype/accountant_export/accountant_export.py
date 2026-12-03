@@ -201,23 +201,28 @@ class AccountantExport(Document):
 		return [name for name in names if name not in included]
 
 	def get_cancelled_documents(self) -> list[dict]:
-		"""Return the documents that were included in a previous export and have been cancelled since."""
+		"""
+		Return the documents that were included in a previous export and have been cancelled since.
+
+		This includes deleted documents: a submitted document has to be cancelled before it can be deleted.
+		"""
 		cancelled = []
 		for doctype, included in get_included_documents_by_doctype(self.company).items():
 			reported = get_reported_cancelled_documents(doctype)
 			# the included documents add up with each export, so they are not used as a filter
+			names = set(
+				frappe.get_all(doctype, filters={"company": self.company, "docstatus": 2}, pluck="name")
+			)
+			names.update(
+				frappe.get_all("Deleted Document", filters={"deleted_doctype": doctype}, pluck="deleted_name")
+			)
 			cancelled.extend(
 				{
 					"reference_doctype": doctype,
 					"reference_name": name,
 					"previous_accountant_export": included[name],
 				}
-				for name in frappe.get_all(
-					doctype,
-					filters={"company": self.company, "docstatus": 2},
-					pluck="name",
-					order_by="name asc",
-				)
+				for name in sorted(names)
 				if name in included and name not in reported
 			)
 

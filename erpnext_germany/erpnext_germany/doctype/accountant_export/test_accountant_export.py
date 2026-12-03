@@ -180,6 +180,17 @@ class IntegrationTestAccountantExport(ERPNextGermanyTestSuite):
 		previous.reload()
 		previous.cancel()
 
+	@ERPNextGermanyTestSuite.change_settings("Accounts Settings", {"delete_linked_ledger_entries": 1})
+	def test_deleted_documents_are_reported(self):
+		previous = make_export()
+		previous.submit()
+		self.with_file.reload()
+		self.with_file.cancel()
+		frappe.delete_doc("Journal Entry", self.with_file.name)
+
+		cancelled = {row.reference_name: row for row in make_export().cancelled_documents}
+		self.assertEqual(cancelled[self.with_file.name].previous_accountant_export, previous.name)
+
 	def test_cancelled_documents_without_previous_export_are_ignored(self):
 		self.with_file.reload()
 		self.with_file.cancel()
