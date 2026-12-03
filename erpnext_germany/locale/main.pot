@@ -841,9 +841,14 @@ msgstr ""
 msgid "The export is being generated. Reload this page in a moment."
 msgstr ""
 
-#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:534
+#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:543
 #, python-brace-format
 msgid "The file {0} attached to {1} does not exist on disk."
+msgstr ""
+
+#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:538
+#, python-brace-format
+msgid "The file {0} is not located in the files folder of this site."
 msgstr ""
 
 #: erpnext_germany/erpnext_germany/print_format/accountant_export_cancelled_documents/accountant_export_cancelled_documents.html:8

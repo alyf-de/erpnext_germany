@@ -845,10 +845,15 @@ msgstr "Der Export ist fehlgeschlagen. Bitte sehen Sie im Fehlerprotokoll nach."
 msgid "The export is being generated. Reload this page in a moment."
 msgstr "Der Export wird erstellt. Bitte laden Sie diese Seite in Kürze neu."
 
-#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:534
+#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:543
 #, python-brace-format
 msgid "The file {0} attached to {1} does not exist on disk."
 msgstr ""
+
+#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:538
+#, python-brace-format
+msgid "The file {0} is not located in the files folder of this site."
+msgstr "Die Datei {0} befindet sich nicht im Dateiordner dieser Website."
 
 #: erpnext_germany/erpnext_germany/print_format/accountant_export_cancelled_documents/accountant_export_cancelled_documents.html:8
 msgid "The following documents were included in a previous Accountant Export and have been cancelled since."

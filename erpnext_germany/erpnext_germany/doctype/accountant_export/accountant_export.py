@@ -528,7 +528,16 @@ def get_reported_cancelled_documents(doctype: str) -> set[str]:
 
 
 def get_full_path(file) -> str:
-	path = frappe.get_doc("File", file.name).get_full_path()
+	path = os.path.realpath(frappe.get_doc("File", file.name).get_full_path())
+	files_dirs = (
+		os.path.realpath(frappe.get_site_path("public", "files")),
+		os.path.realpath(frappe.get_site_path("private", "files")),
+	)
+	if not any(os.path.commonpath([path, files_dir]) == files_dir for files_dir in files_dirs):
+		frappe.throw(
+			_("The file {0} is not located in the files folder of this site.").format(file.file_name)
+		)
+
 	if not os.path.exists(path):
 		frappe.throw(
 			_("The file {0} attached to {1} does not exist on disk.").format(
@@ -540,8 +549,12 @@ def get_full_path(file) -> str:
 
 
 def get_content_hash(path: str) -> str:
-	"""Same hash as `frappe.core.doctype.file.utils.get_content_hash`, but read in chunks."""
-	with open(path, "rb") as f:
+	"""Same hash as `frappe.core.doctype.file.utils.get_content_hash`, but read in chunks.
+
+	Only used for the archive created in `create_zip_file`, whose path is built from the
+	site's private files folder and the server-generated document name.
+	"""
+	with open(path, "rb") as f:  # nosemgrep
 		return hashlib.file_digest(f, lambda: hashlib.md5(usedforsecurity=False)).hexdigest()
 
 
