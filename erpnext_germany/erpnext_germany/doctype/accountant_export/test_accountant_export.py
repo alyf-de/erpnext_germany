@@ -6,6 +6,7 @@ import zipfile
 from unittest.mock import patch
 
 import frappe
+from erpnext.assets.doctype.asset.test_asset import create_asset
 from frappe.utils import add_days, today
 
 from erpnext_germany.erpnext_germany.doctype.accountant_export.accountant_export import (
@@ -146,11 +147,12 @@ class IntegrationTestAccountantExport(ERPNextGermanyTestSuite):
 		)
 		self.assertIn(self.with_file.name, html)
 
-		with patch("frappe.get_print", return_value=b"%PDF-1.4") as get_print:
+		# the print format is rendered in `on_submit`, only the PDF engine is replaced
+		with patch("frappe.utils.pdf.get_pdf", return_value=b"%PDF-1.4") as get_pdf:
 			export.submit()
 
-		get_print.assert_called_once()
-		self.assertIn("Cancelled Documents.pdf", get_zip_names(export))
+		self.assertIn(self.with_file.name, get_pdf.call_args.args[0])
+		self.assertEqual(get_zip_content(export, "Cancelled Documents.pdf"), b"%PDF-1.4")
 
 		later = make_export()
 		self.assertNotIn(self.with_file.name, [row.reference_name for row in later.cancelled_documents])
@@ -191,6 +193,25 @@ class IntegrationTestAccountantExport(ERPNextGermanyTestSuite):
 			doctypes=[{"reference_doctype": "Journal Entry", "attach_field": "remark"}], insert=False
 		)
 		self.assertRaises(frappe.ValidationError, export.insert)
+
+	def test_attach_field_selects_the_file(self):
+		asset = create_asset(
+			asset_type="Existing Asset",
+			purchase_date=today(),
+			available_for_use_date=today(),
+			submit=1,
+		)
+		attach_file(asset, "other.txt")
+		image = attach_file(asset, "image.png")
+		frappe.db.set_value("Asset", asset.name, "image", image.file_url)
+
+		export = make_export(doctypes=[{"reference_doctype": "Asset", "attach_field": "image"}])
+		self.assertEqual(get_counts(export)[asset.name], 1)
+
+		export.submit()
+		names = get_zip_names(export)
+		self.assertIn(f"Asset/{asset.name}/image.png", names)
+		self.assertNotIn(f"Asset/{asset.name}/other.txt", names)
 
 	def test_expense_claim_depends_on_hrms(self):
 		self.assertEqual("Expense Claim" in get_allowed_doctypes(), "hrms" in frappe.get_installed_apps())
@@ -263,7 +284,8 @@ def attach_file(doc, file_name):
 		{
 			"doctype": "File",
 			"file_name": file_name,
-			"content": b"test",
+			# files with the same content share their URL
+			"content": file_name.encode(),
 			"attached_to_doctype": doc.doctype,
 			"attached_to_name": doc.name,
 			"is_private": 1,
@@ -276,6 +298,14 @@ def get_counts(export):
 
 
 def get_zip_names(export):
-	path = frappe.get_doc("File", export.zip_file).get_full_path()
-	with zipfile.ZipFile(path) as archive:
+	with open_zip_file(export) as archive:
 		return archive.namelist()
+
+
+def get_zip_content(export, name):
+	with open_zip_file(export) as archive:
+		return archive.read(name)
+
+
+def open_zip_file(export):
+	return zipfile.ZipFile(frappe.get_doc("File", export.zip_file).get_full_path())
