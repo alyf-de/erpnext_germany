@@ -8,6 +8,35 @@ from frappe.model.document import Document
 
 
 class BusinessLetter(Document):
+	# begin: auto-generated types
+	# This code is auto-generated. Do not modify anything in this block.
+
+	from typing import TYPE_CHECKING
+
+	if TYPE_CHECKING:
+		from frappe.types import DF
+
+		address: DF.Link | None
+		address_display: DF.TextEditor | None
+		amended_from: DF.Link | None
+		company: DF.Link | None
+		contact: DF.Link | None
+		content: DF.TextEditor | None
+		content_preview: DF.TextEditor | None
+		date: DF.Date | None
+		department: DF.Link | None
+		email_id: DF.Data | None
+		employee: DF.Link | None
+		employee_name: DF.Data | None
+		language: DF.Link | None
+		link_document_type: DF.Link | None
+		link_name: DF.DynamicLink | None
+		link_title: DF.Data | None
+		subject: DF.Data | None
+		subject_preview: DF.Data | None
+		template: DF.Link | None
+	# end: auto-generated types
+
 	def before_validate(self):
 		self.set_subject_preview()
 		self.set_content_preview()
@@ -63,7 +92,6 @@ class BusinessLetter(Document):
 
 	@frappe.whitelist()
 	def get_template(self):
-		subject = frappe.get_value("Business Letter Template", self.template, "subject")
-		content = frappe.get_value("Business Letter Template", self.template, "content")
+		template = frappe.get_doc("Business Letter Template", self.template)
 
-		return {"subject": subject, "content": content}
+		return {"subject": template.subject, "content": template.content, "language": template.language}
