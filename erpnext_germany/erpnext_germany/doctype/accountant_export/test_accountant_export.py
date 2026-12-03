@@ -1,6 +1,7 @@
 # Copyright (c) 2026, ALYF GmbH and Contributors
 # See license.txt
 
+import glob
 import zipfile
 from unittest.mock import patch
 
@@ -184,6 +185,23 @@ class IntegrationTestAccountantExport(ERPNextGermanyTestSuite):
 	def test_all_allowed_doctypes_can_be_exported(self):
 		export = make_export(doctypes=[{"reference_doctype": doctype} for doctype in get_allowed_doctypes()])
 		self.assertIn(self.with_file.name, get_counts(export))
+
+	def test_submit_runs_in_the_background(self):
+		self.assertTrue(frappe.get_meta("Accountant Export").queue_in_background)
+
+	def test_failed_submit_removes_the_zip_file(self):
+		export = make_export()
+		pattern = frappe.get_site_path("private", "files", f"{export.name}*.zip")
+		existing = set(glob.glob(pattern))
+		with patch(
+			"erpnext_germany.erpnext_germany.doctype.accountant_export.accountant_export.AccountantExport.db_set",
+			side_effect=frappe.ValidationError,
+		):
+			self.assertRaises(frappe.ValidationError, export.submit)
+
+		self.assertTrue(set(glob.glob(pattern)) - existing)
+		frappe.db.rollback()
+		self.assertFalse(set(glob.glob(pattern)) - existing)
 
 	def test_unique_arcname(self):
 		arcnames = set()

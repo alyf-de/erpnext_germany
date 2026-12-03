@@ -142,6 +142,9 @@ class AccountantExport(Document):
 		self.validate_not_included_yet()
 
 	def on_submit(self):
+		# Building the ZIP file can take longer than a web request may run. "Queue in
+		# Background" therefore submits in a worker. If the submit fails, the rollback
+		# removes the incomplete ZIP file.
 		self.create_zip_file()
 
 	def fill_documents(self):
