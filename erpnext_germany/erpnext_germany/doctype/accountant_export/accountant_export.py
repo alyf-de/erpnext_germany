@@ -6,9 +6,10 @@ Collect the files of the accounting documents for the tax advisor in a ZIP file.
 
 A document is part of the ZIP file once. Later runs skip it, unless *Allow
 Duplicates* is set. Documents without attachments are not included and are
-therefore considered again in the next run. Selecting by "up to the To Date and
-not included yet" (instead of a fixed period) catches documents that were
-submitted after the previous export was created.
+therefore considered again in the next run. Selecting by "in the period and not
+included yet" catches documents that were submitted after the previous export was
+created, as long as the From Date reaches back far enough. The From Date is
+mandatory, so the Documents table does not grow with the age of the company.
 """
 
 import os
@@ -54,7 +55,7 @@ class AccountantExport(Document):
 		company: DF.Link
 		doctypes: DF.Table[AccountantExportDocType]
 		documents: DF.Table[AccountantExportDocument]
-		from_date: DF.Date | None
+		from_date: DF.Date
 		to_date: DF.Date
 		zip_file: DF.Link | None
 	# end: auto-generated types
@@ -63,7 +64,9 @@ class AccountantExport(Document):
 		if not self.doctypes:
 			self.extend("doctypes", get_default_doctypes())
 
-		self.fill_documents()
+		# the mandatory check runs later, without a period the query would cover all documents
+		if self.from_date and self.to_date:
+			self.fill_documents()
 
 	def validate(self):
 		if self.from_date and self.to_date and self.from_date > self.to_date:
@@ -167,17 +170,18 @@ class AccountantExport(Document):
 
 	def get_document_names(self, doctype: str) -> list[str]:
 		"""
-		Return the submitted documents up to the To Date, in order of their date.
+		Return the submitted documents between From Date and To Date, in order of their date.
 
 		The accountant needs the full picture, so the documents are not limited by
 		the user's permissions. Instead, only Accounts Manager and System Manager
 		have access to Accountant Export (and its ZIP file).
 		"""
 		date_field = get_date_field(doctype)
-		filters = {"company": self.company, "docstatus": 1}
-		filters[date_field] = (
-			("between", [self.from_date, self.to_date]) if self.from_date else ("<=", self.to_date)
-		)
+		filters = {
+			"company": self.company,
+			"docstatus": 1,
+			date_field: ("between", [self.from_date, self.to_date]),
+		}
 
 		names = frappe.get_all(doctype, filters=filters, pluck="name", order_by=f"{date_field} asc, name asc")
 

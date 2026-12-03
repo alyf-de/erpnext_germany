@@ -44,11 +44,12 @@
    "fieldtype": "Column Break"
   },
   {
-   "description": "Only needed for the first run. Documents up to the <i>To Date</i> that have not been included yet are considered, so late submissions are not lost.",
+   "description": "Documents between <i>From Date</i> and <i>To Date</i> that have not been included yet are considered. Choose a <i>From Date</i> before the period of the previous export, so late submissions are not lost.",
    "fieldname": "from_date",
    "fieldtype": "Date",
    "in_list_view": 1,
-   "label": "From Date"
+   "label": "From Date",
+   "reqd": 1
   },
   {
    "fieldname": "to_date",
@@ -125,7 +126,7 @@
  "grid_page_length": 50,
  "is_submittable": 1,
  "links": [],
- "modified": "2026-11-27 14:10:00.000000",
+ "modified": "2026-12-03 10:00:00.000000",
  "modified_by": "Administrator",
  "module": "ERPNext Germany",
  "name": "Accountant Export",

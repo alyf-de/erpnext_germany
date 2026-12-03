@@ -101,6 +101,9 @@ class IntegrationTestAccountantExport(ERPNextGermanyTestSuite):
 		counts = get_counts(make_export(from_date=add_days(today(), 1), to_date=add_days(today(), 1)))
 		self.assertNotIn(self.with_file.name, counts)
 
+	def test_from_date_is_mandatory(self):
+		self.assertRaises(frappe.MandatoryError, make_export, from_date=None)
+
 	def test_files_added_before_submit_are_counted(self):
 		export = make_export()
 		attach_file(self.without_file, "receipt.txt")
@@ -193,6 +196,7 @@ def make_export(insert=True, **kwargs):
 		{
 			"doctype": "Accountant Export",
 			"company": COMPANY,
+			"from_date": add_days(today(), -30),
 			"to_date": today(),
 			"doctypes": [{"reference_doctype": "Journal Entry"}],
 			**kwargs,
