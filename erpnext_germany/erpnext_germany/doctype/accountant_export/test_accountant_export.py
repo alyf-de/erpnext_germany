@@ -166,6 +166,20 @@ class IntegrationTestAccountantExport(ERPNextGermanyTestSuite):
 		later = make_export()
 		self.assertNotIn(self.with_file.name, [row.reference_name for row in later.cancelled_documents])
 
+	def test_previous_export_can_be_cancelled(self):
+		previous = make_export()
+		previous.submit()
+		self.with_file.reload()
+		self.with_file.cancel()
+
+		export = make_export()
+		with patch("frappe.utils.pdf.get_pdf", return_value=b"%PDF-1.4"):
+			export.submit()
+
+		self.assertEqual(export.cancelled_documents[0].previous_accountant_export, previous.name)
+		previous.reload()
+		previous.cancel()
+
 	def test_cancelled_documents_without_previous_export_are_ignored(self):
 		self.with_file.reload()
 		self.with_file.cancel()

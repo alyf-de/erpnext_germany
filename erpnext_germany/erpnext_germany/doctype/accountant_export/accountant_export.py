@@ -148,6 +148,11 @@ class AccountantExport(Document):
 		# removes the incomplete ZIP file.
 		self.create_zip_file()
 
+	def on_cancel(self):
+		# A later export may list this one as Previous Accountant Export. For static
+		# links, `ignore_links_on_delete` applies on delete only, not on cancel.
+		self.ignore_linked_doctypes = ("Accountant Export",)
+
 	def fill_documents(self):
 		"""Find the documents to be exported, as well as the cancelled ones."""
 		validate_doctypes(self.doctypes)
