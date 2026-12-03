@@ -81,6 +81,7 @@
    "label": "Refresh Documents"
   },
   {
+   "description": "A document is included in the first ZIP file that contains one of its files. Files attached to it afterwards are not part of later exports, unless <i>Allow Duplicates</i> is set.",
    "fieldname": "documents",
    "fieldtype": "Table",
    "label": "Documents",
@@ -126,7 +127,7 @@
  "grid_page_length": 50,
  "is_submittable": 1,
  "links": [],
- "modified": "2026-12-03 11:17:49.437767",
+ "modified": "2026-12-03 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "ERPNext Germany",
  "name": "Accountant Export",
