@@ -30,8 +30,8 @@ frappe.ui.form.on("Accountant Export", {
 
 		if (frm.doc.docstatus === 1 && frm.doc.zip_file) {
 			frm.add_custom_button(__("Download ZIP File"), async () => {
-				const { file_url } = await frappe.db.get_value("File", frm.doc.zip_file, "file_url");
-				window.open(file_url);
+				const { message } = await frappe.db.get_value("File", frm.doc.zip_file, "file_url");
+				window.open(message.file_url);
 			});
 		}
 	},
