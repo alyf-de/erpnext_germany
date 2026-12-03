@@ -4,6 +4,7 @@
 import glob
 import os
 import zipfile
+from contextlib import contextmanager
 from unittest.mock import patch
 
 import frappe
@@ -129,8 +130,10 @@ class IntegrationTestAccountantExport(ERPNextGermanyTestSuite):
 
 	def test_export_without_attachments_cannot_be_submitted(self):
 		export = make_export()
-		for file in frappe.get_all("File", {"attached_to_name": self.with_file.name}, pluck="name"):
-			frappe.delete_doc("File", file)
+		# "Protect Attached Files" prevents deleting them through the File document
+		frappe.db.delete(
+			"File", {"attached_to_doctype": "Journal Entry", "attached_to_name": self.with_file.name}
+		)
 
 		self.assertRaises(frappe.ValidationError, export.submit)
 
@@ -158,10 +161,10 @@ class IntegrationTestAccountantExport(ERPNextGermanyTestSuite):
 		self.assertIn(self.with_file.name, html)
 
 		# the print format is rendered in `on_submit`, only the PDF engine is replaced
-		with patch("frappe.utils.pdf.get_pdf", return_value=b"%PDF-1.4") as get_pdf:
+		with patch_pdf_generator() as get_pdf:
 			export.submit()
 
-		self.assertIn(self.with_file.name, get_pdf.call_args.args[0])
+		self.assertIn(self.with_file.name, get_pdf.call_args.kwargs["html"])
 		self.assertEqual(get_zip_content(export, "Cancelled Documents.pdf"), b"%PDF-1.4")
 
 		later = make_export()
@@ -174,7 +177,7 @@ class IntegrationTestAccountantExport(ERPNextGermanyTestSuite):
 		self.with_file.cancel()
 
 		export = make_export()
-		with patch("frappe.utils.pdf.get_pdf", return_value=b"%PDF-1.4"):
+		with patch_pdf_generator():
 			export.submit()
 
 		self.assertEqual(export.cancelled_documents[0].previous_accountant_export, previous.name)
@@ -291,12 +294,28 @@ class IntegrationTestAccountantExport(ERPNextGermanyTestSuite):
 
 		export.cancel()
 		frappe.delete_doc("Accountant Export", export.name)
+		self.assertFalse(frappe.db.exists("File", export.zip_file))
+		# the framework removes the file from disk after the commit
+		frappe.db.after_commit.run()
 		self.assertFalse(os.path.exists(path))
 
 	def test_unique_arcname(self):
 		arcnames = set()
 		self.assertEqual(get_unique_arcname("a/b.pdf", arcnames), "a/b.pdf")
 		self.assertEqual(get_unique_arcname("a/b.pdf", arcnames), "a/b (1).pdf")
+
+
+@contextmanager
+def patch_pdf_generator():
+	"""Replace the PDF engine, whichever one the site uses, and yield the mock that received the HTML."""
+	with (
+		patch("frappe.utils.pdf.get_chrome_pdf", return_value=b"%PDF-1.4") as get_chrome_pdf,
+		patch(
+			"frappe.utils.pdf.get_pdf",
+			side_effect=lambda html, **kwargs: get_chrome_pdf(html=html, **kwargs),
+		),
+	):
+		yield get_chrome_pdf
 
 
 def make_export(insert=True, **kwargs):
