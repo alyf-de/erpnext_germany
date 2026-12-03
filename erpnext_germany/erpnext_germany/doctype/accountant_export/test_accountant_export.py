@@ -55,6 +55,40 @@ class IntegrationTestAccountantExport(ERPNextGermanyTestSuite):
 		counts = get_counts(make_export(allow_duplicates=1))
 		self.assertEqual(counts[self.with_file.name], 1)
 
+	def test_second_draft_cannot_include_the_same_documents(self):
+		first, second = make_export(), make_export()
+		first.submit()
+
+		self.assertRaises(frappe.ValidationError, second.submit)
+
+		second.reload()
+		second.refresh_documents()
+		self.assertNotIn(self.with_file.name, get_counts(second))
+		second.submit()
+
+	def test_second_draft_with_duplicates_allowed_can_be_submitted(self):
+		first, second = make_export(), make_export(allow_duplicates=1)
+		first.submit()
+		second.submit()
+
+		self.assertIn(f"Journal Entry/{self.with_file.name}/invoice.txt", get_zip_names(second))
+
+	def test_documents_sent_by_the_client_are_ignored(self):
+		export = make_export()
+		other = make_journal_entry()
+		attach_file(other, "other.txt")
+		export.append("documents", {"reference_doctype": "Journal Entry", "reference_name": other.name})
+		export.documents = [row for row in export.documents if row.reference_name != self.with_file.name]
+		export.save()
+
+		counts = get_counts(export)
+		self.assertIn(self.with_file.name, counts)
+		self.assertNotIn(other.name, counts)
+
+		export.append("documents", {"reference_doctype": "Journal Entry", "reference_name": other.name})
+		export.submit()
+		self.assertNotIn(other.name, get_counts(export))
+
 	def test_late_submissions_are_included(self):
 		"""A document dated before the previous export is picked up by the next one."""
 		make_export().submit()

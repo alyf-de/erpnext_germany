@@ -73,10 +73,13 @@ class AccountantExport(Document):
 
 		# set if the documents were just filled, e.g. by "Refresh Documents"
 		documents_filled = self.flags.pop("documents_filled", False)
-		if self.docstatus == 0:
-			if not self.is_new() and not documents_filled and self.filters_changed():
+		if not self.is_new() and not documents_filled:
+			if self.docstatus == 0 and self.filters_changed():
 				self.fill_documents()
+			else:
+				self.keep_documents()
 
+		if self.docstatus == 0:
 			self.show_other_drafts()
 
 	def filters_changed(self) -> bool:
@@ -94,6 +97,15 @@ class AccountantExport(Document):
 			)
 
 		return get_filters(before) != get_filters(self)
+
+	def keep_documents(self):
+		"""Only the server sets the documents. Ignore the rows that the client sends."""
+		before = self.get_doc_before_save()
+		if not before:
+			return
+
+		for fieldname in ("documents", "cancelled_documents"):
+			self.set(fieldname, [row.as_dict() for row in before.get(fieldname)])
 
 	def show_other_drafts(self):
 		"""Two drafts can contain the same documents. Only the first one submitted should export them."""
@@ -124,6 +136,7 @@ class AccountantExport(Document):
 
 	def before_submit(self):
 		self.update_attachment_counts()
+		self.validate_not_included_yet()
 
 	def on_submit(self):
 		self.create_zip_file()
@@ -234,6 +247,21 @@ class AccountantExport(Document):
 			)
 			for row in rows:
 				row.attachments = len(attachments.get(row.reference_name, []))
+
+	def validate_not_included_yet(self):
+		"""Another export, e.g. a second draft, may have included the same documents in the meantime."""
+		if self.allow_duplicates:
+			return
+
+		for doctype, rows in self.get_documents_by_doctype(with_attachments_only=True).items():
+			included = get_included_documents(doctype)
+			if duplicates := [row.reference_name for row in rows if row.reference_name in included]:
+				frappe.throw(
+					_(
+						"These documents of type {0} are already included in another Accountant Export: {1}. Please refresh the documents."  # noqa: E501
+					).format(_(doctype), ", ".join(duplicates)),
+					title=_("Already Included"),
+				)
 
 	def get_documents_by_doctype(self, with_attachments_only: bool = False) -> dict[str, list]:
 		documents = defaultdict(list)
