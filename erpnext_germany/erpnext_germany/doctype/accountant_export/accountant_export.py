@@ -132,6 +132,7 @@ class AccountantExport(Document):
 
 	def before_submit(self):
 		self.update_attachment_counts()
+		self.validate_not_empty()
 		self.validate_not_included_yet()
 		self.validate_still_eligible()
 
@@ -246,6 +247,16 @@ class AccountantExport(Document):
 			)
 			for row in rows:
 				row.attachments = len(attachments.get(row.reference_name, []))
+
+	def validate_not_empty(self):
+		"""Without attachments and cancelled documents, the ZIP file would be empty."""
+		if self.cancelled_documents or any(row.attachments for row in self.documents):
+			return
+
+		frappe.throw(
+			_("There are no attachments and no cancelled documents to export."),
+			title=_("Nothing to Export"),
+		)
 
 	def validate_not_included_yet(self):
 		"""Another export, e.g. a second draft, may have included the same documents in the meantime."""

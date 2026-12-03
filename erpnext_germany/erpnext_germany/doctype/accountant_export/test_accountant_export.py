@@ -63,6 +63,7 @@ class IntegrationTestAccountantExport(ERPNextGermanyTestSuite):
 
 		self.assertRaises(frappe.ValidationError, second.submit)
 
+		attach_file(self.without_file, "receipt.txt")
 		second.reload()
 		second.refresh_documents()
 		self.assertNotIn(self.with_file.name, get_counts(second))
@@ -82,6 +83,7 @@ class IntegrationTestAccountantExport(ERPNextGermanyTestSuite):
 
 		self.assertRaises(frappe.ValidationError, export.submit)
 
+		attach_file(self.without_file, "receipt.txt")
 		export.reload()
 		export.refresh_documents()
 		self.assertNotIn(self.with_file.name, get_counts(export))
@@ -123,6 +125,13 @@ class IntegrationTestAccountantExport(ERPNextGermanyTestSuite):
 
 	def test_from_date_is_mandatory(self):
 		self.assertRaises(frappe.MandatoryError, make_export, from_date=None)
+
+	def test_export_without_attachments_cannot_be_submitted(self):
+		export = make_export()
+		for file in frappe.get_all("File", {"attached_to_name": self.with_file.name}, pluck="name"):
+			frappe.delete_doc("File", file)
+
+		self.assertRaises(frappe.ValidationError, export.submit)
 
 	def test_files_added_before_submit_are_counted(self):
 		export = make_export()
