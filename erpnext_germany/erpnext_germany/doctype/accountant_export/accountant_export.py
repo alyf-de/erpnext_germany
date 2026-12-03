@@ -199,10 +199,7 @@ class AccountantExport(Document):
 		cancelled = []
 		for doctype, included in get_included_documents_by_doctype(self.company).items():
 			reported = get_reported_cancelled_documents(doctype)
-			candidates = [name for name in included if name not in reported]
-			if not candidates:
-				continue
-
+			# the included documents add up with each export, so they are not used as a filter
 			cancelled.extend(
 				{
 					"reference_doctype": doctype,
@@ -211,10 +208,11 @@ class AccountantExport(Document):
 				}
 				for name in frappe.get_all(
 					doctype,
-					filters={"name": ("in", candidates), "docstatus": 2},
+					filters={"company": self.company, "docstatus": 2},
 					pluck="name",
 					order_by="name asc",
 				)
+				if name in included and name not in reported
 			)
 
 		return cancelled
