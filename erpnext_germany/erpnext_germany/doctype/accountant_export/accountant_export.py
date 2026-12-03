@@ -69,8 +69,7 @@ class AccountantExport(Document):
 			self.fill_documents()
 
 	def validate(self):
-		if self.from_date and self.to_date and self.from_date > self.to_date:
-			frappe.throw(_("From Date has to be before To Date."))
+		self.validate_from_to_dates("from_date", "to_date")
 
 		validate_doctypes(self.doctypes)
 

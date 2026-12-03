@@ -173,6 +173,12 @@ class IntegrationTestAccountantExport(ERPNextGermanyTestSuite):
 		cancelled = [row.reference_name for row in make_export().cancelled_documents]
 		self.assertNotIn(self.with_file.name, cancelled)
 
+	def test_from_date_after_to_date_is_rejected(self):
+		# e.g. an API update of one date: the other one is loaded as a date object
+		export = frappe.get_doc("Accountant Export", make_export().name)
+		export.from_date = add_days(today(), 1)
+		self.assertRaises(frappe.ValidationError, export.save)
+
 	def test_company_cannot_be_changed(self):
 		export = make_export()
 		export.company = frappe.db.get_value("Company", {"name": ("!=", COMPANY)})
