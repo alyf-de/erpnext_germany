@@ -2,6 +2,7 @@
 # See license.txt
 
 import glob
+import os
 import zipfile
 from unittest.mock import patch
 
@@ -281,6 +282,16 @@ class IntegrationTestAccountantExport(ERPNextGermanyTestSuite):
 		self.assertTrue(set(glob.glob(pattern)) - existing)
 		frappe.db.rollback()
 		self.assertFalse(set(glob.glob(pattern)) - existing)
+
+	def test_deleted_export_removes_the_zip_file(self):
+		export = make_export()
+		export.submit()
+		path = frappe.get_doc("File", export.zip_file).get_full_path()
+		self.assertTrue(os.path.exists(path))
+
+		export.cancel()
+		frappe.delete_doc("Accountant Export", export.name)
+		self.assertFalse(os.path.exists(path))
 
 	def test_unique_arcname(self):
 		arcnames = set()

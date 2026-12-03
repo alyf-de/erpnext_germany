@@ -12,6 +12,7 @@ created, as long as the From Date reaches back far enough. The From Date is
 mandatory, so the Documents table does not grow with the age of the company.
 """
 
+import hashlib
 import os
 import zipfile
 from collections import defaultdict
@@ -352,6 +353,8 @@ class AccountantExport(Document):
 		# the archive is already on disk, it must not be read into memory (and limited
 		# by the maximum upload size) again
 		file.flags.copy_from_existing_file = True
+		# this skips the content hash, without it the file is not removed from disk on delete
+		file.content_hash = get_content_hash(path)
 		file.insert(ignore_permissions=True)
 		self.db_set("zip_file", file.name)
 
@@ -534,6 +537,12 @@ def get_full_path(file) -> str:
 		)
 
 	return path
+
+
+def get_content_hash(path: str) -> str:
+	"""Same hash as `frappe.core.doctype.file.utils.get_content_hash`, but read in chunks."""
+	with open(path, "rb") as f:
+		return hashlib.file_digest(f, lambda: hashlib.md5(usedforsecurity=False)).hexdigest()
 
 
 def get_unique_file_name(file_name: str) -> str:
