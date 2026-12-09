@@ -20,8 +20,8 @@ from erpnext_germany.erpnext_germany.doctype.accountant_export.accountant_export
 )
 
 COMPANY = "_Test Company"
-# creates the test company and the accounts used below
-test_dependencies = ["Journal Entry"]
+# creates the accounts used below (ERPNext v15 creates them with the Account test records)
+test_dependencies = ["Account"]
 
 
 class IntegrationTestAccountantExport(FrappeTestCase):
