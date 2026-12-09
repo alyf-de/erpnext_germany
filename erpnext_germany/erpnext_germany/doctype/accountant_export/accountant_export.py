@@ -211,13 +211,7 @@ class AccountantExport(Document):
 		cancelled = []
 		for doctype, included in get_included_documents_by_doctype(self.company).items():
 			reported = get_reported_cancelled_documents(doctype)
-			# the included documents add up with each export, so they are not used as a filter
-			names = set(
-				frappe.get_all(doctype, filters={"company": self.company, "docstatus": 2}, pluck="name")
-			)
-			names.update(
-				frappe.get_all("Deleted Document", filters={"deleted_doctype": doctype}, pluck="deleted_name")
-			)
+			names = get_no_longer_submitted_documents(doctype, self.company)
 			cancelled.extend(
 				{
 					"reference_doctype": doctype,
@@ -524,6 +518,37 @@ def get_included_documents_by_doctype(company: str) -> dict[str, dict[str, str]]
 		included[doctype][name] = export_name
 
 	return included
+
+
+def get_no_longer_submitted_documents(doctype: str, company: str) -> set[str]:
+	"""
+	Return the documents included for the company that are cancelled or do not exist anymore.
+
+	This uses the current status of each document, not *Deleted Document*: a deleted
+	draft can have the same name as a document that was submitted and exported later.
+	"""
+	document = DocType("Accountant Export Document")
+	export = DocType("Accountant Export")
+	source = DocType(doctype)
+	return set(
+		frappe.qb.from_(document)
+		.join(export)
+		.on(document.parent == export.name)
+		.left_join(source)
+		.on(source.name == document.reference_name)
+		.select(document.reference_name)
+		.distinct()
+		.where(
+			(export.docstatus == 1)
+			& (export.company == company)
+			& (document.parenttype == "Accountant Export")
+			& (document.parentfield == "documents")
+			& (document.reference_doctype == doctype)
+			& (document.attachments > 0)
+			& (source.name.isnull() | (source.docstatus == 2))
+		)
+		.run(pluck=True)
+	)
 
 
 def get_reported_cancelled_documents(doctype: str) -> set[str]:

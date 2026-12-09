@@ -227,6 +227,21 @@ class IntegrationTestAccountantExport(ERPNextGermanyTestSuite):
 		cancelled = {row.reference_name: row for row in make_export().cancelled_documents}
 		self.assertEqual(cancelled[self.with_file.name].previous_accountant_export, previous.name)
 
+	def test_deleted_draft_with_the_same_name_is_not_reported(self):
+		"""A deleted draft can share its name with a document that is submitted and exported later."""
+		make_export().submit()
+		frappe.get_doc(
+			{
+				"doctype": "Deleted Document",
+				"deleted_doctype": "Journal Entry",
+				"deleted_name": self.with_file.name,
+				"data": "{}",
+			}
+		).insert(ignore_permissions=True)
+
+		cancelled = [row.reference_name for row in make_export().cancelled_documents]
+		self.assertNotIn(self.with_file.name, cancelled)
+
 	def test_cancelled_documents_without_previous_export_are_ignored(self):
 		self.with_file.reload()
 		self.with_file.cancel()
