@@ -7,7 +7,8 @@ frappe.ui.form.on("Accountant Export", {
 	},
 
 	onload(frm) {
-		if (!frm.is_new() || frm.doc.doctypes?.length) {
+		// a new form starts with one empty row, which must not prevent the defaults
+		if (!frm.is_new() || frm.doc.doctypes?.some((row) => row.reference_doctype)) {
 			return;
 		}
 
@@ -16,7 +17,16 @@ frappe.ui.form.on("Accountant Export", {
 				"erpnext_germany.erpnext_germany.doctype.accountant_export.accountant_export.get_default_doctypes"
 			)
 			.then((doctypes) => {
-				doctypes.forEach((row) => frm.add_child("doctypes", row));
+				// the user may have selected DocTypes in the meantime, keep them
+				const rows = (frm.doc.doctypes || [])
+					.filter((row) => row.reference_doctype)
+					.map(({ reference_doctype, attach_field }) => ({ reference_doctype, attach_field }));
+				const selected = new Set(rows.map((row) => row.reference_doctype));
+				frm.clear_table("doctypes");
+				rows.forEach((row) => frm.add_child("doctypes", row));
+				doctypes
+					.filter((row) => !selected.has(row.reference_doctype))
+					.forEach((row) => frm.add_child("doctypes", row));
 				frm.refresh_field("doctypes");
 				erpnext_germany.accountant_export.set_attach_field_options_for_all(frm, "doctypes");
 			});
