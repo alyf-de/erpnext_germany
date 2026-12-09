@@ -196,6 +196,10 @@ scheduler_events = {
 # Including a document in an Accountant Export must not prevent cancelling it
 ignore_links_on_delete = ["Accountant Export Document", "Accountant Export Cancelled Document"]
 
+# keep the export submitted when a user cancels one of its documents,
+# so the next export can report the cancellation
+auto_cancel_exempted_doctypes = ["Accountant Export"]
+
 export_python_type_annotations = True
 
 germany_custom_records = [

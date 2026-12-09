@@ -9,6 +9,7 @@ from unittest.mock import patch
 
 import frappe
 from erpnext.assets.doctype.asset.test_asset import create_asset
+from frappe.desk.form.linked_with import get_submitted_linked_docs
 from frappe.utils import add_days, today
 
 from erpnext_germany.erpnext_germany.doctype.accountant_export.accountant_export import (
@@ -215,6 +216,13 @@ class IntegrationTestAccountantExport(ERPNextGermanyTestSuite):
 		self.assertEqual(export.cancelled_documents[0].previous_accountant_export, previous.name)
 		previous.reload()
 		previous.cancel()
+
+	def test_export_is_not_cancelled_with_its_documents(self):
+		export = make_export()
+		export.submit()
+
+		linked = get_submitted_linked_docs("Journal Entry", self.with_file.name)
+		self.assertNotIn("Accountant Export", [doc["doctype"] for doc in linked["docs"]])
 
 	@ERPNextGermanyTestSuite.change_settings("Accounts Settings", {"delete_linked_ledger_entries": 1})
 	def test_deleted_documents_are_reported(self):
