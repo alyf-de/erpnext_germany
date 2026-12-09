@@ -7,6 +7,9 @@ frappe.ui.form.on("ERPNext Germany Settings", {
 	},
 
 	refresh(frm) {
-		erpnext_germany.accountant_export.set_attach_field_options_for_all(frm, "accountant_export_doctypes");
+		erpnext_germany.accountant_export.set_attach_field_options_for_all(
+			frm,
+			"accountant_export_doctypes"
+		);
 	},
 });

@@ -29,7 +29,10 @@ erpnext_germany.accountant_export = {
 				.get_meta(row.reference_doctype)
 				.fields.filter((df) => ["Attach", "Attach Image"].includes(df.fieldtype))
 				.forEach((df) =>
-					options.push({ value: df.fieldname, label: `${__(df.label)} (${df.fieldname})` })
+					options.push({
+						value: df.fieldname,
+						label: `${__(df.label)} (${df.fieldname})`,
+					})
 				);
 		}
 

@@ -20,7 +20,10 @@ frappe.ui.form.on("Accountant Export", {
 				// the user may have selected DocTypes in the meantime, keep them
 				const rows = (frm.doc.doctypes || [])
 					.filter((row) => row.reference_doctype)
-					.map(({ reference_doctype, attach_field }) => ({ reference_doctype, attach_field }));
+					.map(({ reference_doctype, attach_field }) => ({
+						reference_doctype,
+						attach_field,
+					}));
 				const selected = new Set(rows.map((row) => row.reference_doctype));
 				frm.clear_table("doctypes");
 				rows.forEach((row) => frm.add_child("doctypes", row));
@@ -28,7 +31,10 @@ frappe.ui.form.on("Accountant Export", {
 					.filter((row) => !selected.has(row.reference_doctype))
 					.forEach((row) => frm.add_child("doctypes", row));
 				frm.refresh_field("doctypes");
-				erpnext_germany.accountant_export.set_attach_field_options_for_all(frm, "doctypes");
+				erpnext_germany.accountant_export.set_attach_field_options_for_all(
+					frm,
+					"doctypes"
+				);
 			});
 	},
 
@@ -40,7 +46,11 @@ frappe.ui.form.on("Accountant Export", {
 
 		if (frm.doc.docstatus === 1 && frm.doc.zip_file) {
 			frm.add_custom_button(__("Download ZIP File"), async () => {
-				const { message } = await frappe.db.get_value("File", frm.doc.zip_file, "file_url");
+				const { message } = await frappe.db.get_value(
+					"File",
+					frm.doc.zip_file,
+					"file_url"
+				);
 				window.open(message.file_url);
 			});
 		}
