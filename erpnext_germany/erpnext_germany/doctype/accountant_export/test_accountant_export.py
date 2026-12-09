@@ -137,6 +137,22 @@ class IntegrationTestAccountantExport(ERPNextGermanyTestSuite):
 
 		self.assertRaises(frappe.ValidationError, export.submit)
 
+	def test_remote_file_stops_the_submit(self):
+		"""A file in S3 must not be left out silently, the document would count as exported."""
+		frappe.get_doc(
+			{
+				"doctype": "File",
+				"file_name": "remote.pdf",
+				"file_url": "https://example.com/remote.pdf",
+				"attached_to_doctype": "Journal Entry",
+				"attached_to_name": self.with_file.name,
+			}
+		).insert()
+
+		export = make_export()
+		self.assertEqual(get_counts(export)[self.with_file.name], 2)
+		self.assertRaisesRegex(frappe.ValidationError, "remote.pdf", export.submit)
+
 	def test_files_added_before_submit_are_counted(self):
 		export = make_export()
 		attach_file(self.without_file, "receipt.txt")

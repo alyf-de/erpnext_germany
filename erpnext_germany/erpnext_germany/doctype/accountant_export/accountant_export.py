@@ -328,7 +328,7 @@ class AccountantExport(Document):
 						arcname = get_unique_arcname(
 							f"{doctype}/{quote(name, safe='')}/{file.file_name}", arcnames
 						)
-						archive.write(get_full_path(file), arcname=arcname)
+						archive.write(get_full_path(doctype, file), arcname=arcname)
 
 			if self.cancelled_documents:
 				archive.writestr(
@@ -426,9 +426,11 @@ def validate_doctypes(rows):
 
 def get_attachments(doctype: str, names: list[str], attach_field: str | None = None) -> dict[str, list]:
 	"""
-	Return the local files attached to the given documents, by document name.
+	Return the files attached to the given documents, by document name.
 
 	If an attach field is set, only the file referenced in that field is returned.
+	Files stored elsewhere, e.g. in S3, are returned as well: the document must not be
+	marked as exported without them, so `get_full_path` stops the submission.
 	"""
 	if not names:
 		return {}
@@ -455,9 +457,7 @@ def get_attachments(doctype: str, names: list[str], attach_field: str | None = N
 
 	attachments = defaultdict(list)
 	for file in files:
-		# remote files cannot be put into the archive
-		if file.file_url and file.file_url.startswith(("/files/", "/private/files/")):
-			attachments[file.attached_to_name].append(file)
+		attachments[file.attached_to_name].append(file)
 
 	return attachments
 
@@ -527,7 +527,15 @@ def get_reported_cancelled_documents(doctype: str) -> set[str]:
 	)
 
 
-def get_full_path(file) -> str:
+def get_full_path(doctype: str, file) -> str:
+	if not (file.file_url or "").startswith(("/files/", "/private/files/")):
+		frappe.throw(
+			_(
+				"The file {0} attached to {1} {2} is not stored on this server, for example because it is in S3. It cannot be added to the ZIP file."  # noqa: E501
+			).format(file.file_name, _(doctype), file.attached_to_name),
+			title=_("File not Readable"),
+		)
+
 	path = os.path.realpath(frappe.get_doc("File", file.name).get_full_path())
 	files_dirs = (
 		os.path.realpath(frappe.get_site_path("public", "files")),
@@ -535,14 +543,18 @@ def get_full_path(file) -> str:
 	)
 	if not any(os.path.commonpath([path, files_dir]) == files_dir for files_dir in files_dirs):
 		frappe.throw(
-			_("The file {0} is not located in the files folder of this site.").format(file.file_name)
+			_("The file {0} attached to {1} {2} is not located in the files folder of this site.").format(
+				file.file_name, _(doctype), file.attached_to_name
+			),
+			title=_("File not Readable"),
 		)
 
 	if not os.path.exists(path):
 		frappe.throw(
-			_("The file {0} attached to {1} does not exist on disk.").format(
-				file.file_name, file.attached_to_name
-			)
+			_("The file {0} attached to {1} {2} does not exist on disk.").format(
+				file.file_name, _(doctype), file.attached_to_name
+			),
+			title=_("File not Readable"),
 		)
 
 	return path
