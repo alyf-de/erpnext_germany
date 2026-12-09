@@ -346,6 +346,24 @@ class IntegrationTestAccountantExport(ERPNextGermanyTestSuite):
 		frappe.db.after_commit.run()
 		self.assertFalse(os.path.exists(path))
 
+	def test_identical_zip_files_are_shared(self):
+		"""Both ZIP files are removed from disk once both exports are deleted."""
+		first, second = make_export(), make_export(allow_duplicates=1)
+		first.submit()
+		second.submit()
+
+		first_file = frappe.get_doc("File", first.zip_file)
+		second_file = frappe.get_doc("File", second.zip_file)
+		self.assertEqual(first_file.file_url, second_file.file_url)
+		path = first_file.get_full_path()
+
+		for export in (first, second):
+			export.cancel()
+			frappe.delete_doc("Accountant Export", export.name)
+			frappe.db.after_commit.run()
+
+		self.assertFalse(os.path.exists(path))
+
 	def test_unique_arcname(self):
 		arcnames = set()
 		self.assertEqual(get_unique_arcname("a/b.pdf", arcnames), "a/b.pdf")

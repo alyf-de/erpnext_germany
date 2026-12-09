@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ERPNext Germany VERSION\n"
 "Report-Msgid-Bugs-To: hallo@alyf.de\n"
-"POT-Creation-Date: 2026-12-09 15:51+0053\n"
-"PO-Revision-Date: 2026-12-09 15:51+0053\n"
+"POT-Creation-Date: 2026-12-09 16:18+0053\n"
+"PO-Revision-Date: 2026-12-09 16:18+0053\n"
 "Last-Translator: hallo@alyf.de\n"
 "Language-Team: hallo@alyf.de\n"
 "MIME-Version: 1.0\n"
@@ -419,9 +419,9 @@ msgstr ""
 msgid "February"
 msgstr ""
 
-#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:578
-#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:591
-#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:599
+#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:587
+#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:600
+#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:608
 msgid "File not Readable"
 msgstr ""
 
@@ -738,15 +738,15 @@ msgstr ""
 msgid "Row {0}: {1} is a virtual DocType and holds no data."
 msgstr ""
 
-#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:432
+#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:441
 msgid "Row {0}: {1} is not an attach field of {2}."
 msgstr ""
 
-#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:416
+#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:425
 msgid "Row {0}: {1} is not supported. Please select one of {2}."
 msgstr ""
 
-#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:423
+#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:432
 #: erpnext_germany/erpnext_germany/doctype/gdpdu_export/gdpdu_export.py:127
 msgid "Row {0}: {1} is selected more than once."
 msgstr ""
@@ -837,15 +837,15 @@ msgstr ""
 msgid "The export is being generated. Reload this page in a moment."
 msgstr ""
 
-#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:596
+#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:605
 msgid "The file {0} attached to {1} {2} does not exist on disk."
 msgstr ""
 
-#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:588
+#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:597
 msgid "The file {0} attached to {1} {2} is not located in the files folder of this site."
 msgstr ""
 
-#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:575
+#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:584
 msgid "The file {0} attached to {1} {2} is not stored on this server, for example because it is in S3. It cannot be added to the ZIP file."
 msgstr ""
 

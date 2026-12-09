@@ -350,12 +350,21 @@ class AccountantExport(Document):
 					),
 				)
 
+		file_url = f"/private/files/{file_name}"
+		file_size = os.path.getsize(path)
+		content_hash = get_content_hash(path)
+		# Frappe removes a file from disk only if no other File has the same hash. A second,
+		# identical ZIP file would therefore remain on disk, so the existing one is shared.
+		if existing_file_url := get_existing_file_url(content_hash):
+			os.remove(path)
+			file_url = existing_file_url
+
 		file = frappe.get_doc(
 			{
 				"doctype": "File",
 				"file_name": file_name,
-				"file_url": f"/private/files/{file_name}",
-				"file_size": os.path.getsize(path),
+				"file_url": file_url,
+				"file_size": file_size,
 				"is_private": 1,
 				"attached_to_doctype": self.doctype,
 				"attached_to_name": self.name,
@@ -365,7 +374,7 @@ class AccountantExport(Document):
 		# by the maximum upload size) again
 		file.flags.copy_from_existing_file = True
 		# this skips the content hash, without it the file is not removed from disk on delete
-		file.content_hash = get_content_hash(path)
+		file.content_hash = content_hash
 		file.insert(ignore_permissions=True)
 		self.db_set("zip_file", file.name)
 
@@ -600,6 +609,24 @@ def get_full_path(doctype: str, file) -> str:
 		)
 
 	return path
+
+
+def get_existing_file_url(content_hash: str) -> str | None:
+	"""Return the URL of a private file on disk with the same content, if there is one."""
+	for file_url in frappe.get_all(
+		"File",
+		filters={"content_hash": content_hash, "is_private": 1, "is_folder": 0},
+		pluck="file_url",
+		order_by="creation asc",
+	):
+		if not (file_url or "").startswith("/private/files/"):
+			continue
+
+		file_name = file_url.removeprefix("/private/files/")
+		if "/" not in file_name and os.path.exists(frappe.get_site_path("private", "files", file_name)):
+			return file_url
+
+	return None
 
 
 def get_content_hash(path: str) -> str:
