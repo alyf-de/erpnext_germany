@@ -4,7 +4,6 @@
 import glob
 import os
 import zipfile
-from contextlib import contextmanager
 from unittest.mock import patch
 
 import frappe
@@ -29,6 +28,11 @@ class IntegrationTestAccountantExport(FrappeTestCase):
 		self.with_file = make_journal_entry()
 		attach_file(self.with_file, "invoice.txt")
 		self.without_file = make_journal_entry()
+
+	def tearDown(self):
+		# FrappeTestCase of v15 rolls back after the class only, cancelled documents
+		# of one test would otherwise show up in the exports of the next ones
+		frappe.db.rollback()
 
 	def test_documents_are_counted_and_ordered(self):
 		export = make_export()
@@ -182,7 +186,7 @@ class IntegrationTestAccountantExport(FrappeTestCase):
 		with patch_pdf_generator() as get_pdf:
 			export.submit()
 
-		self.assertIn(self.with_file.name, get_pdf.call_args.kwargs["html"])
+		self.assertIn(self.with_file.name, get_pdf.call_args.args[0])
 		self.assertEqual(get_zip_content(export, "Cancelled Documents.pdf"), b"%PDF-1.4")
 
 		later = make_export()
@@ -372,17 +376,9 @@ class IntegrationTestAccountantExport(FrappeTestCase):
 		self.assertEqual(get_unique_arcname("a/b.pdf", arcnames), "a/b (1).pdf")
 
 
-@contextmanager
 def patch_pdf_generator():
-	"""Replace the PDF engine, whichever one the site uses, and yield the mock that received the HTML."""
-	with (
-		patch("frappe.utils.pdf.get_chrome_pdf", return_value=b"%PDF-1.4") as get_chrome_pdf,
-		patch(
-			"frappe.utils.pdf.get_pdf",
-			side_effect=lambda html, **kwargs: get_chrome_pdf(html=html, **kwargs),
-		),
-	):
-		yield get_chrome_pdf
+	"""Replace the PDF engine (wkhtmltopdf on v15) and return the mock that received the HTML."""
+	return patch("frappe.utils.pdf.get_pdf", return_value=b"%PDF-1.4")
 
 
 def make_export(insert=True, **kwargs):
