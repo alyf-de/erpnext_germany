@@ -1,0 +1,9 @@
+<ul>
+	<li>{{ __("Collects the files attached to the submitted documents of the selected DocTypes in a ZIP file for your accountant.") }}</li>
+	<li>{{ __("Considers the documents between {0} and {1} that are not part of a previous export yet.", [__("From Date").bold(), __("To Date").bold()]) }}</li>
+	<li>{{ __("Each document is included in one ZIP file only. Files attached to it afterwards are not exported, unless {0} is set.", [__("Allow Duplicates").bold()]) }}</li>
+	<li>{{ __("If an {0} is selected for a DocType, only the file in that field is exported. Otherwise, all its attachments are exported.", [__("Attach Field").bold()]) }}</li>
+	<li>{{ __("Documents without attachments are not exported. They are considered again in the next export.") }}</li>
+	<li>{{ __("Documents that were exported before and have been cancelled since are listed in a PDF inside the ZIP file.") }}</li>
+	<li>{{ __("Submitting creates the ZIP file in the background. Afterwards, you can download it via {0}.", [__("Download ZIP File").bold()]) }}</li>
+</ul>
