@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ERPNext Germany VERSION\n"
 "Report-Msgid-Bugs-To: hallo@alyf.de\n"
-"POT-Creation-Date: 2026-12-09 15:49+0053\n"
-"PO-Revision-Date: 2026-12-09 15:49+0053\n"
+"POT-Creation-Date: 2026-12-09 15:50+0053\n"
+"PO-Revision-Date: 2026-12-09 15:50+0053\n"
 "Last-Translator: hallo@alyf.de\n"
 "Language-Team: hallo@alyf.de\n"
 "MIME-Version: 1.0\n"
@@ -107,8 +107,12 @@ msgstr ""
 msgid "Allowances"
 msgstr ""
 
-#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:290
+#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:291
 msgid "Already Included"
+msgstr ""
+
+#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:307
+msgid "Already Reported"
 msgstr ""
 
 #: erpnext_germany/erpnext_germany/report/summen__und_saldenliste/summen__und_saldenliste.js:32
@@ -228,7 +232,7 @@ msgstr ""
 #. Label of the cancelled_documents (Table) field in DocType 'Accountant
 #. Export'
 #: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.json
-#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:335
+#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:352
 #: erpnext_germany/erpnext_germany/print_format/accountant_export_cancelled_documents/accountant_export_cancelled_documents.html:1
 msgid "Cancelled Documents"
 msgstr ""
@@ -324,7 +328,7 @@ msgstr ""
 msgid "DocTypes"
 msgstr ""
 
-#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:302
+#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:319
 msgid "Documents Changed"
 msgstr ""
 
@@ -347,7 +351,7 @@ msgstr ""
 msgid "Documents that were included in a previous <b>Accountant Export</b> and have been cancelled since. They are listed in a PDF inside the ZIP file."
 msgstr ""
 
-#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:250
+#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:251
 msgid "Documents without Attachments"
 msgstr ""
 
@@ -415,9 +419,9 @@ msgstr ""
 msgid "February"
 msgstr ""
 
-#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:536
-#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:549
-#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:557
+#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:553
+#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:566
+#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:574
 msgid "File not Readable"
 msgstr ""
 
@@ -591,7 +595,7 @@ msgstr ""
 msgid "No linked documents found."
 msgstr ""
 
-#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:275
+#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:276
 msgid "Nothing to Export"
 msgstr ""
 
@@ -734,15 +738,15 @@ msgstr ""
 msgid "Row {0}: {1} is a virtual DocType and holds no data."
 msgstr ""
 
-#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:421
+#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:438
 msgid "Row {0}: {1} is not an attach field of {2}."
 msgstr ""
 
-#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:405
+#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:422
 msgid "Row {0}: {1} is not supported. Please select one of {2}."
 msgstr ""
 
-#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:412
+#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:429
 #: erpnext_germany/erpnext_germany/doctype/gdpdu_export/gdpdu_export.py:127
 msgid "Row {0}: {1} is selected more than once."
 msgstr ""
@@ -816,6 +820,10 @@ msgstr ""
 msgid "The VAT ID in {0} is invalid."
 msgstr ""
 
+#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:304
+msgid "The cancellation of these documents of type {0} is already reported in another Accountant Export: {1}. Please refresh the documents."
+msgstr ""
+
 #: erpnext_germany/erpnext_germany/doctype/business_trip/business_trip.js:82
 msgid "The end date should not be before the start date!"
 msgstr ""
@@ -829,15 +837,15 @@ msgstr ""
 msgid "The export is being generated. Reload this page in a moment."
 msgstr ""
 
-#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:554
+#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:571
 msgid "The file {0} attached to {1} {2} does not exist on disk."
 msgstr ""
 
-#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:546
+#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:563
 msgid "The file {0} attached to {1} {2} is not located in the files folder of this site."
 msgstr ""
 
-#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:533
+#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:550
 msgid "The file {0} attached to {1} {2} is not stored on this server, for example because it is in S3. It cannot be added to the ZIP file."
 msgstr ""
 
@@ -849,7 +857,7 @@ msgstr ""
 msgid "There are multiple allowance rows with the same Valid From date."
 msgstr ""
 
-#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:274
+#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:275
 msgid "There are no attachments and no cancelled documents to export."
 msgstr ""
 
@@ -857,15 +865,15 @@ msgstr ""
 msgid "There are other draft Accountant Exports for {0}: {1}. They may contain the same documents. Please submit or delete them first, and refresh the documents of this one afterwards."
 msgstr ""
 
-#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:242
+#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:243
 msgid "There are {0} without attachments. They are not included in the ZIP file and will be considered again in the next Accountant Export."
 msgstr ""
 
-#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:287
+#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:288
 msgid "These documents of type {0} are already included in another Accountant Export: {1}. Please refresh the documents."
 msgstr ""
 
-#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:299
+#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:316
 msgid "These documents of type {0} no longer match the filters, for example because they were cancelled: {1}. Please refresh the documents."
 msgstr ""
 
@@ -1005,11 +1013,11 @@ msgstr ""
 msgid "value / distance: e.g. 0.30€/km"
 msgstr ""
 
-#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:246
+#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:247
 msgid "{0} documents of type {1}"
 msgstr ""
 
-#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:260
+#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:261
 msgid "{0} is not selected in the DocTypes table."
 msgstr ""
 

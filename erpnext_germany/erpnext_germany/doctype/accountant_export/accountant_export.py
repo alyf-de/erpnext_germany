@@ -141,6 +141,7 @@ class AccountantExport(Document):
 		self.update_attachment_counts()
 		self.validate_not_empty()
 		self.validate_not_included_yet()
+		self.validate_cancellations_not_reported_yet()
 		self.validate_still_eligible()
 
 	def on_submit(self):
@@ -288,6 +289,22 @@ class AccountantExport(Document):
 						"These documents of type {0} are already included in another Accountant Export: {1}. Please refresh the documents."  # noqa: E501
 					).format(_(doctype), ", ".join(duplicates)),
 					title=_("Already Included"),
+				)
+
+	def validate_cancellations_not_reported_yet(self):
+		"""Another export, e.g. a second draft, may have reported the same cancellations in the meantime."""
+		cancelled = defaultdict(list)
+		for row in self.cancelled_documents:
+			cancelled[row.reference_doctype].append(row.reference_name)
+
+		for doctype, names in cancelled.items():
+			reported = get_reported_cancelled_documents(doctype)
+			if duplicates := [name for name in names if name in reported]:
+				frappe.throw(
+					_(
+						"The cancellation of these documents of type {0} is already reported in another Accountant Export: {1}. Please refresh the documents."  # noqa: E501
+					).format(_(doctype), ", ".join(duplicates)),
+					title=_("Already Reported"),
 				)
 
 	def validate_still_eligible(self):

@@ -186,6 +186,22 @@ class IntegrationTestAccountantExport(ERPNextGermanyTestSuite):
 		later = make_export()
 		self.assertNotIn(self.with_file.name, [row.reference_name for row in later.cancelled_documents])
 
+	def test_second_draft_cannot_report_the_same_cancellation(self):
+		make_export().submit()
+		self.with_file.reload()
+		self.with_file.cancel()
+
+		first, second = make_export(), make_export()
+		self.assertIn(self.with_file.name, [row.reference_name for row in second.cancelled_documents])
+		with patch_pdf_generator():
+			first.submit()
+
+		self.assertRaises(frappe.ValidationError, second.submit)
+
+		second.reload()
+		second.refresh_documents()
+		self.assertNotIn(self.with_file.name, [row.reference_name for row in second.cancelled_documents])
+
 	def test_previous_export_can_be_cancelled(self):
 		previous = make_export()
 		previous.submit()
