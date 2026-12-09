@@ -9,6 +9,7 @@ from unittest.mock import patch
 
 import frappe
 from erpnext.assets.doctype.asset.test_asset import create_asset
+from frappe.tests.utils import FrappeTestCase, change_settings
 from frappe.utils import add_days, today
 
 from erpnext_germany.erpnext_germany.doctype.accountant_export.accountant_export import (
@@ -17,12 +18,13 @@ from erpnext_germany.erpnext_germany.doctype.accountant_export.accountant_export
 	get_date_field,
 	get_unique_arcname,
 )
-from erpnext_germany.tests.utils import ERPNextGermanyTestSuite
 
 COMPANY = "_Test Company"
+# creates the test company and the accounts used below
+test_dependencies = ["Journal Entry"]
 
 
-class IntegrationTestAccountantExport(ERPNextGermanyTestSuite):
+class IntegrationTestAccountantExport(FrappeTestCase):
 	def setUp(self):
 		self.with_file = make_journal_entry()
 		attach_file(self.with_file, "invoice.txt")
@@ -216,7 +218,7 @@ class IntegrationTestAccountantExport(ERPNextGermanyTestSuite):
 		previous.reload()
 		previous.cancel()
 
-	@ERPNextGermanyTestSuite.change_settings("Accounts Settings", {"delete_linked_ledger_entries": 1})
+	@change_settings("Accounts Settings", {"delete_linked_ledger_entries": 1})
 	def test_deleted_documents_are_reported(self):
 		previous = make_export()
 		previous.submit()
