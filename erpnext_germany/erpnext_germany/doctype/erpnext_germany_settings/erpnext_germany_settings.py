@@ -21,6 +21,7 @@ class ERPNextGermanySettings(Document):
 
 		accountant_export_doctypes: DF.Table[AccountantExportDocType]
 		prevent_gaps_in_transaction_naming: DF.Check
+		vacation_leave_type: DF.Link | None
 	# end: auto-generated types
 
 	def validate(self):

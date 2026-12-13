@@ -5,12 +5,20 @@ from frappe.query_builder import Case, DocType
 from frappe.utils import add_to_date, now_datetime
 from pypika import functions as fn
 
+from erpnext_germany.erpnext_germany.doctype.employment_contract.employment_contract import (
+	update_all_employee_contracts,
+)
+
 RECHECK_AFTER_MONTHS = 3
 RETRY_AFTER_DAYS = 1
 
 
 def all():
 	check_some_parties()
+
+
+def daily():
+	update_all_employee_contracts()
 
 
 def get_customers(batch_size=4):
