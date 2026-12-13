@@ -224,6 +224,8 @@ class EmploymentContract(Document):
 		assignment.assigned_to = self.employee
 		assignment.holiday_list = self.holiday_list
 		assignment.from_date = start_date
+		# whoever may submit the contract, may assign its holiday list
+		assignment.flags.ignore_permissions = True
 		assignment.insert()
 		assignment.submit()
 

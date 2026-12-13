@@ -170,6 +170,17 @@ class IntegrationTestEmploymentContract(ERPNextGermanyTestSuite):
 
 		self.assertEqual(frappe.db.get_value("Employee", self.employee, "contract_end_date"), end_date)
 
+	@skipUnless("hrms" in frappe.get_installed_apps(), "Holiday List Assignment is part of HRMS")
+	def test_hr_user_can_submit_contract_with_holiday_list(self):
+		holiday_list = make_holiday_list()
+		user = frappe.get_doc("User", "employment-contract@example.com")
+		user.add_roles("HR User")
+
+		with self.set_user(user.name):
+			make_contract(self.employee, self.today, holiday_list=holiday_list)
+
+		self.assertEqual(get_holiday_list_assignments(self.employee), [self.today])
+
 	def test_vacation_days_when_employment_starts(self):
 		first_half = [contract("2026-04-01", None, 30)]
 		self.assertEqual(get_vacation_days(first_half, 2026), 30)
