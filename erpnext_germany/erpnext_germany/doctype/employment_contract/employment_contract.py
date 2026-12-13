@@ -71,6 +71,7 @@ class EmploymentContract(Document):
 
 	def validate(self):
 		self.validate_dates()
+		self.validate_notice_period()
 		self.set_revision()
 		self.warn_about_duplicate_revision()
 		end_date = getdate(self.end_date) if self.end_date else None
@@ -95,6 +96,11 @@ class EmploymentContract(Document):
 	def validate_dates(self):
 		if self.end_date and getdate(self.end_date) < getdate(self.start_date):
 			frappe.throw(_("End Date cannot be before Start Date."))
+
+	def validate_notice_period(self):
+		# "Mandatory Depends On" is only checked in the form
+		if self.notice_period and not self.notice_period_unit:
+			frappe.throw(_("Please set the Notice Period Unit."))
 
 	def set_revision(self):
 		if self.contract_type != "Revision":

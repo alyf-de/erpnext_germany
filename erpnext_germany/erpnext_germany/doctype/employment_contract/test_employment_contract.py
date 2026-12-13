@@ -135,6 +135,13 @@ class IntegrationTestEmploymentContract(ERPNextGermanyTestSuite):
 			with self.subTest(period=period, unit=unit, to=to):
 				self.assertEqual(get_notice_end_date(notice_date, period, unit, to), getdate(end_date))
 
+	def test_notice_period_needs_a_unit(self):
+		contract = make_contract(self.employee, self.today, submit=False)
+		contract.notice_period = 3
+		contract.notice_period_unit = None
+
+		self.assertRaises(frappe.ValidationError, contract.save)
+
 	def test_notice_period_is_two_weeks_during_probation(self):
 		terms = {"notice_period": 3, "notice_period_unit": "Months", "notice_period_to": "End of Month"}
 		in_probation = make_contract(self.employee, add_days(self.today, -30), probation_months=6, **terms)
