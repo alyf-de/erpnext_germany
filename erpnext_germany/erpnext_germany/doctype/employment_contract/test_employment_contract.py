@@ -135,6 +135,14 @@ class IntegrationTestEmploymentContract(ERPNextGermanyTestSuite):
 			with self.subTest(period=period, unit=unit, to=to):
 				self.assertEqual(get_notice_end_date(notice_date, period, unit, to), getdate(end_date))
 
+	def test_revision_does_not_restart_probation(self):
+		terms = {"notice_period": 3, "notice_period_unit": "Months", "probation_months": 6}
+		make_contract(self.employee, add_years(self.today, -2), **terms)
+
+		revision = make_contract(self.employee, self.today, contract_type="Revision", **terms)
+
+		self.assertGreater(revision.earliest_end_date, add_days(self.today, 80))
+
 	def test_notice_period_needs_a_unit(self):
 		contract = make_contract(self.employee, self.today, submit=False)
 		contract.notice_period = 3

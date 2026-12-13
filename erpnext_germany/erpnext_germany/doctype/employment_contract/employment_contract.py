@@ -165,12 +165,23 @@ class EmploymentContract(Document):
 			return None
 
 		today = getdate()
-		in_probation = today < add_months(getdate(self.start_date), self.probation_months or 0)
+		in_probation = today < add_months(self.get_employment_start(), self.probation_months or 0)
 		if in_probation:
 			# § 622 (3) BGB
 			return get_notice_end_date(today, 2, "Weeks", "Any Day")
 
 		return get_notice_end_date(today, self.notice_period, self.notice_period_unit, self.notice_period_to)
+
+	def get_employment_start(self) -> datetime.date:
+		"""Return the start of the employment that this contract belongs to. A revision continues it."""
+		contracts = frappe.get_all(
+			"Employment Contract",
+			filters={"employee": self.employee, "docstatus": 1, "start_date": ("<", self.start_date)},
+			fields=["start_date", "end_date"],
+			order_by="start_date",
+		)
+		contracts.append(frappe._dict(start_date=getdate(self.start_date), end_date=None))
+		return get_employments(contracts)[-1].start
 
 	def create_holiday_list_assignment(self):
 		"""HRMS reads the holiday list of an employee from Holiday List Assignment."""
