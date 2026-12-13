@@ -17,14 +17,14 @@ frappe.ui.form.on("Employment Contract", {
 		revision.contract_type = "Revision";
 		frappe.set_route("Form", revision.doctype, revision.name);
 	},
-	distribute(frm) {
+	async distribute(frm) {
 		if (!frm.doc.working_time_per_week) {
 			frappe.show_alert(__("Please set the working time per week"));
 			return;
 		}
 
 		if (!frm.doc.working_time_per_weekday?.length) {
-			frm.trigger("prefill_working_days");
+			await frm.trigger("prefill_working_days");
 		}
 
 		for (const row of frm.doc.working_time_per_weekday) {
