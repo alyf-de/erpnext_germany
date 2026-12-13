@@ -1,0 +1,356 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "format:{employee}-{##}",
+ "creation": "2024-10-15 10:55:46.902007",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "salutation",
+  "first_name",
+  "last_name",
+  "birthday",
+  "birthplace",
+  "address",
+  "column_break_ryzy",
+  "employee",
+  "employee_name",
+  "company",
+  "designation",
+  "job_description",
+  "contract_type",
+  "revision",
+  "status",
+  "date_of_signature",
+  "working_time_section",
+  "start_date",
+  "end_date",
+  "working_time_per_week",
+  "distribute",
+  "working_time_per_weekday",
+  "vacation_days_per_year",
+  "burlg_for_all_vacation_days",
+  "holiday_list",
+  "termination_section",
+  "probation_months",
+  "column_break_notice",
+  "notice_period",
+  "notice_period_unit",
+  "notice_period_to",
+  "earliest_end_date",
+  "section_break_zspi",
+  "currency",
+  "remuneration",
+  "section_break_afys",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_break_afys",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Employment Contract",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fetch_from": "employee.salutation",
+   "fetch_if_empty": 1,
+   "fieldname": "salutation",
+   "fieldtype": "Link",
+   "label": "Salutation",
+   "options": "Salutation"
+  },
+  {
+   "fetch_from": "employee.first_name",
+   "fetch_if_empty": 1,
+   "fieldname": "first_name",
+   "fieldtype": "Data",
+   "label": "First Name"
+  },
+  {
+   "fetch_from": "employee.last_name",
+   "fetch_if_empty": 1,
+   "fieldname": "last_name",
+   "fieldtype": "Data",
+   "label": "Last Name"
+  },
+  {
+   "depends_on": "eval:doc.contract_type != \"Revision\"",
+   "fetch_from": "employee.date_of_birth",
+   "fetch_if_empty": 1,
+   "fieldname": "birthday",
+   "fieldtype": "Date",
+   "label": "Birthday"
+  },
+  {
+   "depends_on": "eval:doc.contract_type != \"Revision\"",
+   "fieldname": "birthplace",
+   "fieldtype": "Data",
+   "label": "Birthplace"
+  },
+  {
+   "fetch_from": "employee.current_address",
+   "fetch_if_empty": 1,
+   "fieldname": "address",
+   "fieldtype": "Small Text",
+   "label": "Address"
+  },
+  {
+   "fieldname": "column_break_ryzy",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "employee",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Employee",
+   "options": "Employee",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "employee.company",
+   "fetch_if_empty": 1,
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company"
+  },
+  {
+   "fieldname": "working_time_section",
+   "fieldtype": "Section Break",
+   "label": "Working Time"
+  },
+  {
+   "fieldname": "start_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Start Date",
+   "no_copy": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "working_time_per_week",
+   "fieldtype": "Duration",
+   "hide_days": 1,
+   "hide_seconds": 1,
+   "label": "Working Time per Week"
+  },
+  {
+   "fieldname": "working_time_per_weekday",
+   "fieldtype": "Table",
+   "label": "Working Time per Weekday",
+   "options": "Weekday Working Time"
+  },
+  {
+   "fieldname": "vacation_days_per_year",
+   "fieldtype": "Float",
+   "label": "Vacation Days per Year"
+  },
+  {
+   "fieldname": "section_break_zspi",
+   "fieldtype": "Section Break",
+   "label": "Remuneration"
+  },
+  {
+   "fieldname": "remuneration",
+   "fieldtype": "Table",
+   "label": "Remuneration",
+   "options": "Work Remuneration"
+  },
+  {
+   "fieldname": "distribute",
+   "fieldtype": "Button",
+   "label": "Distribute"
+  },
+  {
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "Currency",
+   "options": "Currency"
+  },
+  {
+   "default": "Contract",
+   "fieldname": "contract_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Type",
+   "options": "Contract\nRevision",
+   "reqd": 1
+  },
+  {
+   "depends_on": "eval:doc.contract_type == \"Revision\"",
+   "description": "Counter of the revision. Leave empty to use the next free number.",
+   "fieldname": "revision",
+   "fieldtype": "Int",
+   "label": "Revision",
+   "no_copy": 1,
+   "non_negative": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "no_copy": 1,
+   "options": "Planned\nActive\nEnded\nSuperseded",
+   "read_only": 1
+  },
+  {
+   "allow_on_submit": 1,
+   "description": "Leave empty for a contract without a fixed term.",
+   "fieldname": "end_date",
+   "fieldtype": "Date",
+   "label": "End Date",
+   "no_copy": 1
+  },
+  {
+   "fieldname": "holiday_list",
+   "fieldtype": "Link",
+   "label": "Holiday List",
+   "options": "Holiday List"
+  },
+  {
+   "default": "1",
+   "description": "The employee gets the vacation of the whole year, if the six months of waiting time end within the year or if the employment ends in the second half of the year. If unchecked, this applies to the legal minimum of four weeks only. The other vacation days are reduced to 1/12 for every full month of employment.",
+   "fieldname": "burlg_for_all_vacation_days",
+   "fieldtype": "Check",
+   "label": "Apply BUrlG to all Vacation Days"
+  },
+  {
+   "fieldname": "termination_section",
+   "fieldtype": "Section Break",
+   "label": "Termination"
+  },
+  {
+   "fieldname": "probation_months",
+   "fieldtype": "Int",
+   "label": "Probation Period (Months)",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "column_break_notice",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "notice_period",
+   "fieldtype": "Int",
+   "label": "Notice Period",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "notice_period_unit",
+   "fieldtype": "Select",
+   "label": "Notice Period Unit",
+   "mandatory_depends_on": "notice_period",
+   "options": "\nDays\nWeeks\nMonths"
+  },
+  {
+   "default": "Any Day",
+   "fieldname": "notice_period_to",
+   "fieldtype": "Select",
+   "label": "Notice Period To",
+   "options": "Any Day\n15th or End of Month\nEnd of Month\nEnd of Quarter\nEnd of Year"
+  },
+  {
+   "description": "The end of the employment, if notice is given today. During the probation period, the notice period is two weeks.",
+   "fieldname": "earliest_end_date",
+   "fieldtype": "Date",
+   "is_virtual": 1,
+   "label": "Earliest End Date",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "employee.employee_name",
+   "fieldname": "employee_name",
+   "fieldtype": "Data",
+   "label": "Employee Name",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "employee.designation",
+   "fetch_if_empty": 1,
+   "fieldname": "designation",
+   "fieldtype": "Link",
+   "label": "Designation",
+   "options": "Designation"
+  },
+  {
+   "fieldname": "date_of_signature",
+   "fieldtype": "Date",
+   "label": "Date of Signature",
+   "no_copy": 1
+  },
+  {
+   "fieldname": "job_description",
+   "fieldtype": "Small Text",
+   "label": "Job Description"
+  }
+ ],
+ "is_submittable": 1,
+ "link_display_mode": "Search",
+ "links": [],
+ "modified": "2026-12-14 01:03:35.639586",
+ "modified_by": "Administrator",
+ "module": "ERPNext Germany",
+ "name": "Employment Contract",
+ "naming_rule": "Expression (old style)",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "HR Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "HR User",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "search_fields": "employee_name,start_date",
+ "show_title_field_in_link": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "employee_name"
+}
