@@ -75,6 +75,12 @@ class IntegrationTestEmploymentContract(ERPNextGermanyTestSuite):
 		second.cancel()
 		self.assertEqual(get_status(first), "Active")
 
+	def test_only_contract_can_be_cancelled(self):
+		contract = make_contract(self.employee, self.today)
+
+		contract.cancel()
+		self.assertEqual(contract.docstatus, 2)
+
 	def test_start_date_must_be_unique_per_employee(self):
 		make_contract(self.employee, self.today)
 		duplicate = make_contract(self.employee, self.today, submit=False)

@@ -267,7 +267,7 @@ def update_employee_contracts(employee: str):
 
 	today = getdate()
 	next_contracts = [*contracts[1:], None]
-	for contract, next_contract in zip(contracts, next_contracts, strict=True):
+	for contract, next_contract in zip(contracts, next_contracts, strict=False):
 		next_start_date = next_contract.start_date if next_contract else None
 		status = get_status(contract.start_date, contract.end_date, next_start_date, today)
 		if status != contract.status:
