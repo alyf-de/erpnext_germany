@@ -21,8 +21,7 @@ frappe.ui.form.on("Employment Contract", {
 				row.doctype,
 				row.name,
 				"working_time",
-				frm.doc.working_time_per_week /
-					frm.doc.working_time_per_weekday.length
+				frm.doc.working_time_per_week / frm.doc.working_time_per_weekday.length
 			);
 		}
 	},
@@ -36,5 +35,5 @@ frappe.ui.form.on("Employment Contract", {
 			frm.add_child("working_time_per_weekday", { weekday: day });
 		}
 		frm.refresh_field("working_time_per_weekday");
-	}
+	},
 });
