@@ -20,6 +20,7 @@ frappe.ui.form.on("Employment Contract", {
 	distribute(frm) {
 		if (!frm.doc.working_time_per_week) {
 			frappe.show_alert(__("Please set the working time per week"));
+			return;
 		}
 
 		if (!frm.doc.working_time_per_weekday?.length) {
