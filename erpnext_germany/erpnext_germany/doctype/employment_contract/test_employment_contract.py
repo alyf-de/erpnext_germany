@@ -143,6 +143,15 @@ class IntegrationTestEmploymentContract(ERPNextGermanyTestSuite):
 		after_probation = make_contract(self.employee, self.today, contract_type="Revision", **terms)
 		self.assertGreater(after_probation.earliest_end_date, add_days(self.today, 80))
 
+	def test_ended_contract_updates_employee(self):
+		contract = make_contract(self.employee, add_years(self.today, -1))
+		end_date = add_days(self.today, -1)
+
+		contract.end_date = end_date
+		contract.save()
+
+		self.assertEqual(frappe.db.get_value("Employee", self.employee, "contract_end_date"), end_date)
+
 	def test_vacation_days_when_employment_starts(self):
 		first_half = [contract("2026-04-01", None, 30)]
 		self.assertEqual(get_vacation_days(first_half, 2026), 30)

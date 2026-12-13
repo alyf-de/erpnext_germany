@@ -274,9 +274,10 @@ def update_employee_contracts(employee: str):
 			frappe.db.set_value("Employment Contract", contract.name, "status", status)
 			contract.status = status
 
-	active_contract = next((contract for contract in contracts if contract.status == "Active"), None)
-	if active_contract:
-		update_employee(employee, active_contract)
+	# the latest started contract is "Active" or has just "Ended"
+	started_contracts = [contract for contract in contracts if contract.start_date <= today]
+	if started_contracts:
+		update_employee(employee, started_contracts[-1])
 
 	leave_type = frappe.db.get_single_value("ERPNext Germany Settings", "vacation_leave_type")
 	if leave_type:
