@@ -161,7 +161,7 @@ class EmploymentContract(Document):
 	@property
 	def earliest_end_date(self) -> datetime.date | None:
 		"""Return the end of the employment, if notice is given today."""
-		if self.status != "Active" or not self.notice_period:
+		if self.status != "Active":
 			return None
 
 		today = getdate()
@@ -169,6 +169,9 @@ class EmploymentContract(Document):
 		if in_probation:
 			# § 622 (3) BGB
 			return get_notice_end_date(today, 2, "Weeks", "Any Day")
+
+		if not self.notice_period:
+			return None
 
 		return get_notice_end_date(today, self.notice_period, self.notice_period_unit, self.notice_period_to)
 

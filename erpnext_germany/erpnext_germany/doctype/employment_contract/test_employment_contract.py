@@ -155,6 +155,9 @@ class IntegrationTestEmploymentContract(ERPNextGermanyTestSuite):
 		in_probation = make_contract(self.employee, add_days(self.today, -30), probation_months=6, **terms)
 		self.assertEqual(in_probation.earliest_end_date, add_days(self.today, 14))
 
+		only_probation = make_contract(self.employee, add_days(self.today, -20), probation_months=6)
+		self.assertEqual(only_probation.earliest_end_date, add_days(self.today, 14))
+
 		after_probation = make_contract(self.employee, self.today, contract_type="Revision", **terms)
 		self.assertGreater(after_probation.earliest_end_date, add_days(self.today, 80))
 
