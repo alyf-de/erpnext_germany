@@ -9,6 +9,7 @@ from frappe.tests.classes.context_managers import freeze_time
 from frappe.utils import add_days, add_years, getdate
 
 from erpnext_germany.erpnext_germany.doctype.employment_contract.employment_contract import (
+	get_notice_end_date,
 	get_vacation_days,
 	update_all_employee_contracts,
 )
@@ -101,6 +102,27 @@ class IntegrationTestEmploymentContract(ERPNextGermanyTestSuite):
 		self.assertEqual(get_holiday_list_assignments(self.employee), [self.today])
 		messages = [message.message for message in frappe.get_message_log()]
 		self.assertTrue(any("No Holiday List Assignment" in message for message in messages))
+
+	def test_notice_period(self):
+		notice_date = getdate("2026-01-20")
+		for period, unit, to, end_date in (
+			(14, "Days", "Any Day", "2026-02-03"),
+			(4, "Weeks", "15th or End of Month", "2026-02-28"),
+			(3, "Weeks", "15th or End of Month", "2026-02-15"),
+			(1, "Months", "End of Month", "2026-02-28"),
+			(3, "Months", "End of Quarter", "2026-06-30"),
+			(6, "Months", "End of Year", "2026-12-31"),
+		):
+			with self.subTest(period=period, unit=unit, to=to):
+				self.assertEqual(get_notice_end_date(notice_date, period, unit, to), getdate(end_date))
+
+	def test_notice_period_is_two_weeks_during_probation(self):
+		terms = {"notice_period": 3, "notice_period_unit": "Months", "notice_period_to": "End of Month"}
+		in_probation = make_contract(self.employee, add_days(self.today, -30), probation_months=6, **terms)
+		self.assertEqual(in_probation.earliest_end_date, add_days(self.today, 14))
+
+		after_probation = make_contract(self.employee, self.today, contract_type="Revision", **terms)
+		self.assertGreater(after_probation.earliest_end_date, add_days(self.today, 80))
 
 	def test_vacation_days_when_employment_starts(self):
 		first_half = [contract("2026-04-01", None, 30)]

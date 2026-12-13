@@ -7,7 +7,17 @@ import math
 import frappe
 from frappe import _
 from frappe.model.document import Document
-from frappe.utils import add_days, add_months, flt, get_link_to_form, getdate
+from frappe.utils import (
+	add_days,
+	add_months,
+	add_to_date,
+	flt,
+	get_last_day,
+	get_link_to_form,
+	get_quarter_ending,
+	get_year_ending,
+	getdate,
+)
 
 
 class EmploymentContract(Document):
@@ -39,6 +49,12 @@ class EmploymentContract(Document):
 		first_name: DF.Data | None
 		holiday_list: DF.Link | None
 		last_name: DF.Data | None
+		notice_period: DF.Int
+		notice_period_to: DF.Literal[
+			"Any Day", "15th or End of Month", "End of Month", "End of Quarter", "End of Year"
+		]
+		notice_period_unit: DF.Literal["", "Days", "Weeks", "Months"]
+		probation_months: DF.Int
 		remuneration: DF.Table[WorkRemuneration]
 		revision: DF.Int
 		salutation: DF.Link | None
@@ -132,6 +148,20 @@ class EmploymentContract(Document):
 				)
 			)
 
+	@property
+	def earliest_end_date(self) -> datetime.date | None:
+		"""Return the end of the employment, if notice is given today."""
+		if self.status != "Active" or not self.notice_period:
+			return None
+
+		today = getdate()
+		in_probation = today < add_months(getdate(self.start_date), self.probation_months or 0)
+		if in_probation:
+			# § 622 (3) BGB
+			return get_notice_end_date(today, 2, "Weeks", "Any Day")
+
+		return get_notice_end_date(today, self.notice_period, self.notice_period_unit, self.notice_period_to)
+
 	def create_holiday_list_assignment(self):
 		"""HRMS reads the holiday list of an employee from Holiday List Assignment."""
 		if not self.holiday_list or "hrms" not in frappe.get_installed_apps():
@@ -172,6 +202,21 @@ class EmploymentContract(Document):
 		assignment.from_date = start_date
 		assignment.insert()
 		assignment.submit()
+
+
+def get_notice_end_date(notice_date: datetime.date, period: int, unit: str, to: str) -> datetime.date:
+	"""Return the last day of the employment, for example for "3 months to the end of the quarter"."""
+	end_date = getdate(add_to_date(notice_date, **{unit.lower(): period}))
+	if to == "15th or End of Month":
+		return end_date.replace(day=15) if end_date.day <= 15 else getdate(get_last_day(end_date))
+	if to == "End of Month":
+		return getdate(get_last_day(end_date))
+	if to == "End of Quarter":
+		return get_quarter_ending(end_date)
+	if to == "End of Year":
+		return get_year_ending(end_date)
+
+	return end_date
 
 
 def get_status(

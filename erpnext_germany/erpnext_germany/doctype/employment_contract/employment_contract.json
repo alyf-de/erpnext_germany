@@ -26,6 +26,13 @@
   "vacation_days_per_year",
   "burlg_for_all_vacation_days",
   "holiday_list",
+  "termination_section",
+  "probation_months",
+  "column_break_notice",
+  "notice_period",
+  "notice_period_unit",
+  "notice_period_to",
+  "earliest_end_date",
   "section_break_zspi",
   "currency",
   "remuneration",
@@ -197,12 +204,55 @@
    "fieldname": "burlg_for_all_vacation_days",
    "fieldtype": "Check",
    "label": "Apply BUrlG to all Vacation Days"
+  },
+  {
+   "fieldname": "termination_section",
+   "fieldtype": "Section Break",
+   "label": "Termination"
+  },
+  {
+   "fieldname": "probation_months",
+   "fieldtype": "Int",
+   "label": "Probation Period (Months)",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "column_break_notice",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "notice_period",
+   "fieldtype": "Int",
+   "label": "Notice Period",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "notice_period_unit",
+   "fieldtype": "Select",
+   "label": "Notice Period Unit",
+   "mandatory_depends_on": "notice_period",
+   "options": "\nDays\nWeeks\nMonths"
+  },
+  {
+   "default": "Any Day",
+   "fieldname": "notice_period_to",
+   "fieldtype": "Select",
+   "label": "Notice Period To",
+   "options": "Any Day\n15th or End of Month\nEnd of Month\nEnd of Quarter\nEnd of Year"
+  },
+  {
+   "description": "The end of the employment, if notice is given today. During the probation period, the notice period is two weeks.",
+   "fieldname": "earliest_end_date",
+   "fieldtype": "Date",
+   "is_virtual": 1,
+   "label": "Earliest End Date",
+   "read_only": 1
   }
  ],
  "is_submittable": 1,
  "link_display_mode": "Search",
  "links": [],
- "modified": "2026-12-14 00:05:56.865959",
+ "modified": "2026-12-14 00:45:21.178917",
  "modified_by": "Administrator",
  "module": "ERPNext Germany",
  "name": "Employment Contract",
