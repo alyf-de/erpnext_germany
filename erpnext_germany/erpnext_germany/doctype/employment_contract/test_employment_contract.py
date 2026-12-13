@@ -1,7 +1,6 @@
 # Copyright (c) 2024, ALYF GmbH and Contributors
 # See license.txt
 
-import datetime
 from unittest import skipUnless
 
 import frappe
@@ -103,19 +102,53 @@ class IntegrationTestEmploymentContract(ERPNextGermanyTestSuite):
 		messages = [message.message for message in frappe.get_message_log()]
 		self.assertTrue(any("No Holiday List Assignment" in message for message in messages))
 
-	def test_vacation_days_follow_the_contracts(self):
-		contracts = [
-			frappe._dict(start_date=datetime.date(2026, 3, 15), end_date=None, vacation_days_per_year=24),
-			frappe._dict(
-				start_date=datetime.date(2026, 7, 1),
-				end_date=datetime.date(2026, 10, 31),
-				vacation_days_per_year=30,
-			),
-		]
+	def test_vacation_days_when_employment_starts(self):
+		first_half = [contract("2026-04-01", None, 30)]
+		self.assertEqual(get_vacation_days(first_half, 2026), 30)
 
-		# April to June with 2 days each, July to October with 2.5 days each
+		second_half = [contract("2026-07-01", None, 30)]
+		self.assertEqual(get_vacation_days(second_half, 2026), 15)
+		self.assertEqual(get_vacation_days(second_half, 2027), 30)
+
+		# 4 full months from the 15th of August, 9.33 days are not rounded
+		self.assertEqual(get_vacation_days([contract("2026-08-15", None, 28)], 2026), 9.33)
+		# 5 full months, 11.67 days become 12
+		self.assertEqual(get_vacation_days([contract("2026-08-01", None, 28)], 2026), 12)
+
+	def test_vacation_days_when_employment_ends(self):
+		within_waiting_time = [contract("2026-02-01", "2026-05-31", 30)]
+		self.assertEqual(get_vacation_days(within_waiting_time, 2026), 10)
+
+		first_half = [contract("2020-01-01", "2026-03-31", 30)]
+		self.assertEqual(get_vacation_days(first_half, 2026), 8)  # 7.5 days become 8
+		self.assertEqual(get_vacation_days(first_half, 2027), 0)
+
+		second_half = [contract("2020-01-01", "2026-09-30", 30)]
+		self.assertEqual(get_vacation_days(second_half, 2026), 30)
+
+	def test_vacation_days_above_legal_minimum_can_be_reduced(self):
+		start_in_first_half = [contract("2026-04-01", None, 30, burlg_for_all_vacation_days=0)]
+		# 9 months with 2.5 days each, 22.5 days become 23
+		self.assertEqual(get_vacation_days(start_in_first_half, 2026), 23)
+		self.assertEqual(get_vacation_days(start_in_first_half, 2027), 30)
+
+		# 2 months with 2.5 days each are less than the legal minimum of 20 days for 5 days per week
+		late_start = [contract("2026-06-01", "2026-12-31", 30, burlg_for_all_vacation_days=0)]
+		self.assertEqual(get_vacation_days(late_start, 2026), 20)
+
+		end_in_second_half = [contract("2020-01-01", "2026-07-31", 30, burlg_for_all_vacation_days=0)]
+		self.assertEqual(get_vacation_days(end_in_second_half, 2026), 20)
+
+	def test_vacation_days_follow_the_revisions(self):
+		contracts = [contract("2020-01-01", None, 24), contract("2026-07-01", None, 30)]
+		self.assertEqual(get_vacation_days(contracts, 2025), 24)
+		self.assertEqual(get_vacation_days(contracts, 2026), 27)
+		self.assertEqual(get_vacation_days(contracts, 2027), 30)
+
+	def test_vacation_days_start_again_after_a_gap(self):
+		contracts = [contract("2020-01-01", "2026-03-31", 24), contract("2026-09-01", None, 30)]
+		# 3 months with 2 days each, then 4 months with 2.5 days each
 		self.assertEqual(get_vacation_days(contracts, 2026), 16)
-		self.assertEqual(get_vacation_days(contracts, 2027), 0)
 
 	@skipUnless("hrms" in frappe.get_installed_apps(), "Leave Allocation is part of HRMS")
 	def test_leave_allocation_is_created_once(self):
@@ -178,4 +211,14 @@ def get_leave_allocations(employee):
 def get_holiday_list_assignments(employee):
 	return frappe.get_all(
 		"Holiday List Assignment", filters={"assigned_to": employee, "docstatus": 1}, pluck="from_date"
+	)
+
+
+def contract(start_date, end_date, vacation_days_per_year, burlg_for_all_vacation_days=1):
+	return frappe._dict(
+		start_date=getdate(start_date),
+		end_date=getdate(end_date) if end_date else None,
+		vacation_days_per_year=vacation_days_per_year,
+		burlg_for_all_vacation_days=burlg_for_all_vacation_days,
+		working_days_per_week=5,
 	)

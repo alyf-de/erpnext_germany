@@ -2,11 +2,12 @@
 # For license information, please see license.txt
 
 import datetime
+import math
 
 import frappe
 from frappe import _
 from frappe.model.document import Document
-from frappe.utils import flt, get_link_to_form, getdate
+from frappe.utils import add_days, add_months, flt, get_link_to_form, getdate
 
 
 class EmploymentContract(Document):
@@ -29,6 +30,7 @@ class EmploymentContract(Document):
 		amended_from: DF.Link | None
 		birthday: DF.Date | None
 		birthplace: DF.Data | None
+		burlg_for_all_vacation_days: DF.Check
 		company: DF.Link | None
 		contract_type: DF.Literal["Contract", "Revision"]
 		currency: DF.Link | None
@@ -198,9 +200,22 @@ def update_employee_contracts(employee: str):
 	contracts = frappe.get_all(
 		"Employment Contract",
 		filters={"employee": employee, "docstatus": 1},
-		fields=["name", "start_date", "end_date", "status", "holiday_list", "vacation_days_per_year"],
+		fields=[
+			"name",
+			"start_date",
+			"end_date",
+			"status",
+			"holiday_list",
+			"vacation_days_per_year",
+			"burlg_for_all_vacation_days",
+		],
 		order_by="start_date",
 	)
+	for contract in contracts:
+		contract.working_days_per_week = frappe.db.count(
+			"Weekday Working Time", {"parent": contract.name, "working_time": (">", 0)}
+		)
+
 	today = getdate()
 	next_contracts = [*contracts[1:], None]
 	for contract, next_contract in zip(contracts, next_contracts, strict=True):
@@ -265,7 +280,8 @@ def create_leave_allocation(employee: str, leave_type: str, contracts: list[dict
 	allocation = frappe.new_doc("Leave Allocation")
 	allocation.employee = employee
 	allocation.leave_type = leave_type
-	allocation.from_date = max(year_start, contracts[0].start_date)
+	employments = [e for e in get_employments(contracts) if not e.end or e.end >= year_start]
+	allocation.from_date = max(year_start, employments[0].start)
 	allocation.to_date = year_end
 	allocation.new_leaves_allocated = vacation_days
 	allocation.insert()
@@ -273,14 +289,83 @@ def create_leave_allocation(employee: str, leave_type: str, contracts: list[dict
 
 
 def get_vacation_days(contracts: list[dict], year: int) -> float:
-	"""Return 1/12 of the yearly vacation for every month that begins within a contract."""
-	vacation_days = 0
-	for month in range(1, 13):
-		contract = get_valid_contract(contracts, datetime.date(year, month, 1))
-		if contract:
-			vacation_days += contract.vacation_days_per_year / 12
+	"""Return the vacation of the calendar year as per §§ 4 and 5 BUrlG.
+
+	The rules apply to all vacation days of the contract, not only to the legal minimum.
+	"""
+	vacation_days = sum(
+		get_vacation_days_of_employment(contracts, employment, year)
+		for employment in get_employments(contracts)
+	)
+	# § 5 (2) BUrlG: at least half a day becomes a full day
+	if vacation_days % 1 >= 0.5:
+		return math.ceil(vacation_days)
 
 	return flt(vacation_days, 2)
+
+
+def get_employments(contracts: list[dict]) -> list[dict]:
+	"""Return the periods of employment. Contracts that follow each other without a gap are one period.
+
+	`contracts` must be sorted by start date.
+	"""
+	employments = []
+	for contract in contracts:
+		employment = employments[-1] if employments else None
+		if employment and (not employment.end or contract.start_date <= add_days(employment.end, 1)):
+			employment.end = contract.end_date  # the latest contract is the valid one
+		else:
+			employments.append(frappe._dict(start=contract.start_date, end=contract.end_date))
+
+	return employments
+
+
+def get_vacation_days_of_employment(contracts: list[dict], employment: dict, year: int) -> float:
+	year_start = datetime.date(year, 1, 1)
+	year_end = datetime.date(year, 12, 31)
+	start = max(employment.start, year_start)
+	end = min(employment.end or year_end, year_end)
+	if start > end:
+		return 0
+
+	# § 5 (1) BUrlG: 1/12 for every full month of employment
+	full_months = []
+	while add_months(start, len(full_months) + 1) <= add_days(end, 1):
+		full_months.append(add_months(start, len(full_months)))
+
+	vacation_days = sum(get_valid_contract(contracts, date).vacation_days_per_year for date in full_months)
+	if not has_full_entitlement(employment, year):
+		return vacation_days / 12
+
+	# one contract per calendar month, also for the months outside of the employment
+	month_starts = [datetime.date(year, month, 1) for month in range(1, 13)]
+	dates = [min(max(month_start, start), end) for month_start in month_starts]
+	full_vacation_days = sum(get_full_vacation_days(get_valid_contract(contracts, date)) for date in dates)
+	return max(vacation_days, full_vacation_days) / 12
+
+
+def get_full_vacation_days(contract: dict) -> float:
+	"""Return the vacation days per year that are not reduced for a part of the year."""
+	if contract.burlg_for_all_vacation_days:
+		return contract.vacation_days_per_year
+
+	# § 3 BUrlG: 24 days for 6 working days per week, which is 4 weeks
+	legal_vacation_days = 4 * contract.working_days_per_week
+	return min(contract.vacation_days_per_year, legal_vacation_days)
+
+
+def has_full_entitlement(employment: dict, year: int) -> bool:
+	"""Return True if the employee gets the vacation of the whole year, although employed for a part only."""
+	year_end = datetime.date(year, 12, 31)
+	# § 4 BUrlG: the full entitlement needs six months of employment
+	waiting_time_end = add_days(add_months(employment.start, 6), -1)
+	leaves_in_year = employment.end and employment.end <= year_end
+	if leaves_in_year:
+		# § 5 (1) b, c BUrlG: partial, if leaving within the waiting time or in the first half of the year
+		return employment.end > waiting_time_end and employment.end >= datetime.date(year, 7, 1)
+
+	# § 5 (1) a BUrlG: partial, if the waiting time does not end within the year
+	return waiting_time_end < year_end
 
 
 def get_valid_contract(contracts: list[dict], date: datetime.date) -> dict | None:

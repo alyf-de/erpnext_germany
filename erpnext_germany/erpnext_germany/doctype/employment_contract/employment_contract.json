@@ -24,6 +24,7 @@
   "distribute",
   "working_time_per_weekday",
   "vacation_days_per_year",
+  "burlg_for_all_vacation_days",
   "holiday_list",
   "section_break_zspi",
   "currency",
@@ -189,12 +190,19 @@
    "fieldtype": "Link",
    "label": "Holiday List",
    "options": "Holiday List"
+  },
+  {
+   "default": "1",
+   "description": "The employee gets the vacation of the whole year, if the six months of waiting time end within the year or if the employment ends in the second half of the year. If unchecked, this applies to the legal minimum of four weeks only. The other vacation days are reduced to 1/12 for every full month of employment.",
+   "fieldname": "burlg_for_all_vacation_days",
+   "fieldtype": "Check",
+   "label": "Apply BUrlG to all Vacation Days"
   }
  ],
  "is_submittable": 1,
  "link_display_mode": "Search",
  "links": [],
- "modified": "2026-12-13 23:42:31.076413",
+ "modified": "2026-12-14 00:05:56.865959",
  "modified_by": "Administrator",
  "module": "ERPNext Germany",
  "name": "Employment Contract",
