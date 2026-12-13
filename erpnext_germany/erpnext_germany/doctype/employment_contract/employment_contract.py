@@ -1,9 +1,321 @@
 # Copyright (c) 2024, ALYF GmbH and contributors
 # For license information, please see license.txt
 
-# import frappe
+import datetime
+
+import frappe
+from frappe import _
 from frappe.model.document import Document
+from frappe.utils import flt, get_link_to_form, getdate
 
 
 class EmploymentContract(Document):
-	pass
+	# begin: auto-generated types
+	# This code is auto-generated. Do not modify anything in this block.
+
+	from typing import TYPE_CHECKING
+
+	if TYPE_CHECKING:
+		from frappe.types import DF
+
+		from erpnext_germany.erpnext_germany.doctype.weekday_working_time.weekday_working_time import (
+			WeekdayWorkingTime,
+		)
+		from erpnext_germany.erpnext_germany.doctype.work_remuneration.work_remuneration import (
+			WorkRemuneration,
+		)
+
+		address: DF.SmallText | None
+		amended_from: DF.Link | None
+		birthday: DF.Date | None
+		birthplace: DF.Data | None
+		company: DF.Link | None
+		contract_type: DF.Literal["Contract", "Revision"]
+		currency: DF.Link | None
+		employee: DF.Link
+		end_date: DF.Date | None
+		first_name: DF.Data | None
+		holiday_list: DF.Link | None
+		last_name: DF.Data | None
+		remuneration: DF.Table[WorkRemuneration]
+		revision: DF.Int
+		salutation: DF.Link | None
+		start_date: DF.Date
+		status: DF.Literal["Planned", "Active", "Ended", "Superseded"]
+		vacation_days_per_year: DF.Float
+		working_time_per_week: DF.Duration | None
+		working_time_per_weekday: DF.Table[WeekdayWorkingTime]
+	# end: auto-generated types
+
+	def validate(self):
+		self.validate_dates()
+		self.set_revision()
+		self.warn_about_duplicate_revision()
+		end_date = getdate(self.end_date) if self.end_date else None
+		self.status = get_status(getdate(self.start_date), end_date, None, getdate())
+
+	def before_submit(self):
+		self.validate_unique_start_date()
+
+	def before_update_after_submit(self):
+		self.validate_dates()
+
+	def on_submit(self):
+		self.create_holiday_list_assignment()
+		update_employee_contracts(self.employee)
+
+	def on_update_after_submit(self):
+		update_employee_contracts(self.employee)
+
+	def on_cancel(self):
+		update_employee_contracts(self.employee)
+
+	def validate_dates(self):
+		if self.end_date and getdate(self.end_date) < getdate(self.start_date):
+			frappe.throw(_("End Date cannot be before Start Date."))
+
+	def set_revision(self):
+		if self.contract_type != "Revision":
+			self.revision = 0
+			return
+
+		if self.revision:
+			return
+
+		revisions = frappe.get_all(
+			"Employment Contract",
+			filters={"employee": self.employee, "docstatus": ("<", 2), "name": ("!=", self.name)},
+			pluck="revision",
+		)
+		self.revision = max(revisions, default=0) + 1
+
+	def warn_about_duplicate_revision(self):
+		if self.contract_type != "Revision":
+			return
+
+		duplicate = frappe.db.exists(
+			"Employment Contract",
+			{
+				"employee": self.employee,
+				"contract_type": "Revision",
+				"revision": self.revision,
+				"docstatus": ("<", 2),
+				"name": ("!=", self.name),
+			},
+		)
+		if duplicate:
+			frappe.msgprint(
+				_("Revision {0} already exists for this employee: {1}").format(
+					self.revision, get_link_to_form("Employment Contract", duplicate)
+				),
+				indicator="orange",
+				title=_("Duplicate Revision"),
+			)
+
+	def validate_unique_start_date(self):
+		"""The contract with the latest start date is the valid one, so start dates must differ."""
+		same_start = frappe.db.exists(
+			"Employment Contract",
+			{
+				"employee": self.employee,
+				"start_date": self.start_date,
+				"docstatus": 1,
+				"name": ("!=", self.name),
+			},
+		)
+		if same_start:
+			frappe.throw(
+				_("{0} of this employee has the same Start Date.").format(
+					get_link_to_form("Employment Contract", same_start)
+				)
+			)
+
+	def create_holiday_list_assignment(self):
+		"""HRMS reads the holiday list of an employee from Holiday List Assignment."""
+		if not self.holiday_list or "hrms" not in frappe.get_installed_apps():
+			return
+
+		start_date = getdate(self.start_date)
+		existing_holiday_list = frappe.db.get_value(
+			"Holiday List Assignment",
+			{"assigned_to": self.employee, "from_date": start_date, "docstatus": 1},
+			"holiday_list",
+		)
+		if existing_holiday_list == self.holiday_list:
+			return
+
+		list_start, list_end = frappe.db.get_value(
+			"Holiday List", self.holiday_list, ["from_date", "to_date"]
+		)
+		problem = None
+		if existing_holiday_list:
+			problem = _("Holiday List {0} is already assigned from the Start Date.").format(
+				existing_holiday_list
+			)
+		elif not list_start <= start_date <= list_end:
+			problem = _("The Start Date is outside of Holiday List {0}.").format(self.holiday_list)
+
+		if problem:
+			frappe.msgprint(
+				_("No Holiday List Assignment was created.") + " " + problem,
+				indicator="orange",
+				title=_("Holiday List not assigned"),
+			)
+			return
+
+		assignment = frappe.new_doc("Holiday List Assignment")
+		assignment.applicable_for = "Employee"
+		assignment.assigned_to = self.employee
+		assignment.holiday_list = self.holiday_list
+		assignment.from_date = start_date
+		assignment.insert()
+		assignment.submit()
+
+
+def get_status(
+	start_date: datetime.date,
+	end_date: datetime.date | None,
+	next_start_date: datetime.date | None,
+	today: datetime.date,
+) -> str:
+	"""Return the status of a contract. `next_start_date` is the start of the following contract."""
+	if start_date > today:
+		return "Planned"
+
+	next_has_started = next_start_date and next_start_date <= today
+	ended_before_next = end_date and next_start_date and end_date < next_start_date
+	if next_has_started and not ended_before_next:
+		return "Superseded"
+
+	if end_date and end_date < today:
+		return "Ended"
+
+	return "Active"
+
+
+def update_employee_contracts(employee: str):
+	"""Set the status of all contracts of the employee, then update what depends on them."""
+	contracts = frappe.get_all(
+		"Employment Contract",
+		filters={"employee": employee, "docstatus": 1},
+		fields=["name", "start_date", "end_date", "status", "holiday_list", "vacation_days_per_year"],
+		order_by="start_date",
+	)
+	today = getdate()
+	next_contracts = [*contracts[1:], None]
+	for contract, next_contract in zip(contracts, next_contracts, strict=True):
+		next_start_date = next_contract.start_date if next_contract else None
+		status = get_status(contract.start_date, contract.end_date, next_start_date, today)
+		if status != contract.status:
+			frappe.db.set_value("Employment Contract", contract.name, "status", status)
+			contract.status = status
+
+	active_contract = next((contract for contract in contracts if contract.status == "Active"), None)
+	if active_contract:
+		update_employee(employee, active_contract)
+
+	leave_type = frappe.db.get_single_value("ERPNext Germany Settings", "vacation_leave_type")
+	if leave_type:
+		last_start_year = max((contract.start_date.year for contract in contracts), default=today.year)
+		for year in range(today.year, max(today.year, last_start_year) + 1):
+			create_leave_allocation(employee, leave_type, contracts, year)
+
+
+def update_employee(employee: str, contract: dict):
+	doc = frappe.get_doc("Employee", employee)
+	holiday_list = contract.holiday_list or doc.holiday_list
+	if doc.contract_end_date == contract.end_date and doc.holiday_list == holiday_list:
+		return
+
+	doc.contract_end_date = contract.end_date
+	doc.holiday_list = holiday_list
+	doc.save()
+
+
+def create_leave_allocation(employee: str, leave_type: str, contracts: list[dict], year: int):
+	"""Create the vacation of the calendar year. Existing allocations are never changed."""
+	year_start = datetime.date(year, 1, 1)
+	year_end = datetime.date(year, 12, 31)
+	vacation_days = get_vacation_days(contracts, year)
+	allocated_days = frappe.get_all(
+		"Leave Allocation",
+		filters={
+			"employee": employee,
+			"leave_type": leave_type,
+			"docstatus": 1,
+			"from_date": ("<=", year_end),
+			"to_date": (">=", year_start),
+		},
+		pluck="new_leaves_allocated",
+	)
+	if allocated_days:
+		if flt(sum(allocated_days), 2) != vacation_days:
+			frappe.msgprint(
+				_(
+					"The contracts of employee {0} give {1} days of {2} in {3}, but {4} days are allocated."
+				).format(employee, vacation_days, leave_type, year, flt(sum(allocated_days), 2)),
+				indicator="orange",
+				title=_("Leave Allocation differs"),
+			)
+		return
+
+	if not vacation_days:
+		return
+
+	allocation = frappe.new_doc("Leave Allocation")
+	allocation.employee = employee
+	allocation.leave_type = leave_type
+	allocation.from_date = max(year_start, contracts[0].start_date)
+	allocation.to_date = year_end
+	allocation.new_leaves_allocated = vacation_days
+	allocation.insert()
+	allocation.submit()
+
+
+def get_vacation_days(contracts: list[dict], year: int) -> float:
+	"""Return 1/12 of the yearly vacation for every month that begins within a contract."""
+	vacation_days = 0
+	for month in range(1, 13):
+		contract = get_valid_contract(contracts, datetime.date(year, month, 1))
+		if contract:
+			vacation_days += contract.vacation_days_per_year / 12
+
+	return flt(vacation_days, 2)
+
+
+def get_valid_contract(contracts: list[dict], date: datetime.date) -> dict | None:
+	"""Return the contract with the latest start date up to `date`, unless it has ended.
+
+	`contracts` must be sorted by start date.
+	"""
+	started_contracts = [contract for contract in contracts if contract.start_date <= date]
+	if not started_contracts:
+		return None
+
+	contract = started_contracts[-1]
+	if contract.end_date and contract.end_date < date:
+		return None
+
+	return contract
+
+
+def update_all_employee_contracts():
+	"""Daily: contracts start and end by date, without anybody saving them."""
+	employees = frappe.get_all(
+		"Employment Contract",
+		filters={"docstatus": 1, "status": ("in", ["Planned", "Active"])},
+		pluck="employee",
+		distinct=True,
+	)
+	for employee in employees:
+		frappe.db.savepoint("employment_contract")
+		try:
+			update_employee_contracts(employee)
+		except Exception:
+			# One failing employee must not keep the others from being updated.
+			frappe.db.rollback(save_point="employment_contract")
+			frappe.log_error(
+				"Employment Contract Error", reference_doctype="Employee", reference_name=employee
+			)
+		else:
+			frappe.db.release_savepoint("employment_contract")

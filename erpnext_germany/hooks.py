@@ -125,9 +125,7 @@ doc_events = {
 
 scheduler_events = {
 	"all": ["erpnext_germany.tasks.all"],
-	# 	"daily": [
-	# 		"erpnext_germany.tasks.daily"
-	# 	],
+	"daily": ["erpnext_germany.tasks.daily"],
 	# 	"hourly": [
 	# 		"erpnext_germany.tasks.hourly"
 	# 	],
