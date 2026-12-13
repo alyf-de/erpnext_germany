@@ -24,6 +24,19 @@ class IntegrationTestEmploymentContract(ERPNextGermanyTestSuite):
 		self.employee = make_employee("employment-contract@example.com", company=COMPANY)
 		self.today = getdate()
 
+	def test_name_and_personal_data_come_from_employee(self):
+		employee = frappe.get_doc("Employee", self.employee)
+
+		first = make_contract(self.employee, self.today, submit=False)
+		second = make_contract(self.employee, self.today, submit=False, first_name="Changed")
+
+		self.assertTrue(first.name.startswith(f"{self.employee}-"))
+		self.assertNotEqual(first.name, second.name)
+		self.assertEqual(first.employee_name, employee.employee_name)
+		self.assertEqual(first.first_name, employee.first_name)
+		self.assertEqual(first.birthday, employee.date_of_birth)
+		self.assertEqual(second.first_name, "Changed")
+
 	def test_latest_started_contract_is_active(self):
 		first = make_contract(self.employee, add_years(self.today, -2))
 		self.assertEqual(first.status, "Active")

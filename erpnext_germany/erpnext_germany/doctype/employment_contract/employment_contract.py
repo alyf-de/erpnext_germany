@@ -44,10 +44,14 @@ class EmploymentContract(Document):
 		company: DF.Link | None
 		contract_type: DF.Literal["Contract", "Revision"]
 		currency: DF.Link | None
+		date_of_signature: DF.Date | None
+		designation: DF.Link | None
 		employee: DF.Link
+		employee_name: DF.Data | None
 		end_date: DF.Date | None
 		first_name: DF.Data | None
 		holiday_list: DF.Link | None
+		job_description: DF.SmallText | None
 		last_name: DF.Data | None
 		notice_period: DF.Int
 		notice_period_to: DF.Literal[

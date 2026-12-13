@@ -1,6 +1,7 @@
 {
  "actions": [],
  "allow_rename": 1,
+ "autoname": "format:{employee}-{##}",
  "creation": "2024-10-15 10:55:46.902007",
  "doctype": "DocType",
  "engine": "InnoDB",
@@ -13,10 +14,14 @@
   "address",
   "column_break_ryzy",
   "employee",
+  "employee_name",
   "company",
+  "designation",
+  "job_description",
   "contract_type",
   "revision",
   "status",
+  "date_of_signature",
   "working_time_section",
   "start_date",
   "end_date",
@@ -55,32 +60,44 @@
    "search_index": 1
   },
   {
+   "fetch_from": "employee.salutation",
+   "fetch_if_empty": 1,
    "fieldname": "salutation",
    "fieldtype": "Link",
    "label": "Salutation",
    "options": "Salutation"
   },
   {
+   "fetch_from": "employee.first_name",
+   "fetch_if_empty": 1,
    "fieldname": "first_name",
    "fieldtype": "Data",
    "label": "First Name"
   },
   {
+   "fetch_from": "employee.last_name",
+   "fetch_if_empty": 1,
    "fieldname": "last_name",
    "fieldtype": "Data",
    "label": "Last Name"
   },
   {
+   "depends_on": "eval:doc.contract_type != \"Revision\"",
+   "fetch_from": "employee.date_of_birth",
+   "fetch_if_empty": 1,
    "fieldname": "birthday",
    "fieldtype": "Date",
    "label": "Birthday"
   },
   {
+   "depends_on": "eval:doc.contract_type != \"Revision\"",
    "fieldname": "birthplace",
    "fieldtype": "Data",
    "label": "Birthplace"
   },
   {
+   "fetch_from": "employee.current_address",
+   "fetch_if_empty": 1,
    "fieldname": "address",
    "fieldtype": "Small Text",
    "label": "Address"
@@ -99,6 +116,8 @@
    "reqd": 1
   },
   {
+   "fetch_from": "employee.company",
+   "fetch_if_empty": 1,
    "fieldname": "company",
    "fieldtype": "Link",
    "label": "Company",
@@ -114,6 +133,7 @@
    "fieldtype": "Date",
    "in_list_view": 1,
    "label": "Start Date",
+   "no_copy": 1,
    "reqd": 1
   },
   {
@@ -190,7 +210,8 @@
    "description": "Leave empty for a contract without a fixed term.",
    "fieldname": "end_date",
    "fieldtype": "Date",
-   "label": "End Date"
+   "label": "End Date",
+   "no_copy": 1
   },
   {
    "fieldname": "holiday_list",
@@ -247,15 +268,42 @@
    "is_virtual": 1,
    "label": "Earliest End Date",
    "read_only": 1
+  },
+  {
+   "fetch_from": "employee.employee_name",
+   "fieldname": "employee_name",
+   "fieldtype": "Data",
+   "label": "Employee Name",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "employee.designation",
+   "fetch_if_empty": 1,
+   "fieldname": "designation",
+   "fieldtype": "Link",
+   "label": "Designation",
+   "options": "Designation"
+  },
+  {
+   "fieldname": "date_of_signature",
+   "fieldtype": "Date",
+   "label": "Date of Signature",
+   "no_copy": 1
+  },
+  {
+   "fieldname": "job_description",
+   "fieldtype": "Small Text",
+   "label": "Job Description"
   }
  ],
  "is_submittable": 1,
  "link_display_mode": "Search",
  "links": [],
- "modified": "2026-12-14 00:45:21.178917",
+ "modified": "2026-12-14 01:03:35.639586",
  "modified_by": "Administrator",
  "module": "ERPNext Germany",
  "name": "Employment Contract",
+ "naming_rule": "Expression (old style)",
  "owner": "Administrator",
  "permissions": [
   {
@@ -293,11 +341,16 @@
    "read": 1,
    "report": 1,
    "role": "HR User",
-   "share": 1
+   "share": 1,
+   "submit": 1,
+   "write": 1
   }
  ],
  "row_format": "Dynamic",
+ "search_fields": "employee_name,start_date",
+ "show_title_field_in_link": 1,
  "sort_field": "modified",
  "sort_order": "DESC",
- "states": []
+ "states": [],
+ "title_field": "employee_name"
 }

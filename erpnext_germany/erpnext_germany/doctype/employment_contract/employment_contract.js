@@ -6,6 +6,16 @@ frappe.ui.form.on("Employment Contract", {
 		if (frm.is_new() && !frm.doc.working_time_per_weekday?.length) {
 			frm.trigger("prefill_working_days");
 		}
+
+		if (frm.doc.docstatus === 1) {
+			frm.add_custom_button(__("Create Revision"), () => frm.trigger("create_revision"));
+		}
+	},
+	create_revision(frm) {
+		// dates, revision and status are not copied
+		const revision = frappe.model.copy_doc(frm.doc);
+		revision.contract_type = "Revision";
+		frappe.set_route("Form", revision.doctype, revision.name);
 	},
 	distribute(frm) {
 		if (!frm.doc.working_time_per_week) {
