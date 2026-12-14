@@ -1,6 +1,5 @@
 {
  "actions": [],
- "allow_rename": 1,
  "creation": "2025-02-20 11:02:49.284472",
  "doctype": "DocType",
  "engine": "InnoDB",
@@ -37,8 +36,9 @@
  ],
  "index_web_pages_for_search": 1,
  "issingle": 1,
+ "link_display_mode": "Search",
  "links": [],
- "modified": "2025-02-26 12:23:22.874639",
+ "modified": "2026-12-14 17:54:20.786665",
  "modified_by": "Administrator",
  "module": "ERPNext Germany",
  "name": "Business Trip Settings",
@@ -55,7 +55,8 @@
    "write": 1
   }
  ],
- "sort_field": "modified",
+ "row_format": "Dynamic",
+ "sort_field": "creation",
  "sort_order": "DESC",
  "states": []
 }

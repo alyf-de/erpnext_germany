@@ -89,14 +89,16 @@
  ],
  "index_web_pages_for_search": 1,
  "istable": 1,
+ "link_display_mode": "Search",
  "links": [],
- "modified": "2025-02-20 15:25:04.594624",
+ "modified": "2026-12-14 17:54:21.817040",
  "modified_by": "Administrator",
  "module": "ERPNext Germany",
  "name": "Business Trip Allowance",
  "owner": "Administrator",
  "permissions": [],
- "sort_field": "modified",
+ "row_format": "Dynamic",
+ "sort_field": "creation",
  "sort_order": "DESC",
  "states": []
 }

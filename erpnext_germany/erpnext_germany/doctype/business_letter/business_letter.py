@@ -69,14 +69,14 @@ class BusinessLetter(Document):
 	def on_submit(self):
 		self.add_comments(
 			_("submitted Business Letter {0}").format(
-				f"<a href='/app/business-letter/{self.name}'><strong>{self.subject_preview}</strong></a>"
+				f"<a href='/desk/business-letter/{self.name}'><strong>{self.subject_preview}</strong></a>"
 			)
 		)
 
 	def on_cancel(self):
 		self.add_comments(
 			_("cancelled Business Letter {0}").format(
-				f"<a href='/app/business-letter/{self.name}'><strong>{self.subject_preview}</strong></a>"
+				f"<a href='/desk/business-letter/{self.name}'><strong>{self.subject_preview}</strong></a>"
 			)
 		)
 

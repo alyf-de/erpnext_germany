@@ -49,15 +49,16 @@
  ],
  "index_web_pages_for_search": 1,
  "istable": 1,
+ "link_display_mode": "Search",
  "links": [],
- "modified": "2025-09-26 14:45:25.058306",
+ "modified": "2026-12-14 17:54:22.083503",
  "modified_by": "Administrator",
  "module": "ERPNext Germany",
  "name": "Business Trip Accommodation",
  "owner": "Administrator",
  "permissions": [],
  "row_format": "Dynamic",
- "sort_field": "modified",
+ "sort_field": "creation",
  "sort_order": "DESC",
  "states": []
 }

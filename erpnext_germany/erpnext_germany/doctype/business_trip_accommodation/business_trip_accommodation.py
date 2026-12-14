@@ -22,4 +22,5 @@ class BusinessTripAccommodation(Document):
 		receipt: DF.Attach | None
 		to_date: DF.Date
 	# end: auto-generated types
+
 	pass
