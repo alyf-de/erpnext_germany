@@ -477,7 +477,8 @@ def get_working_time_per_day(
 		weekday_rows = frappe.get_all(
 			"Weekday Working Time",
 			filters={"parenttype": "Employment Contract", "parent": contract.name},
-			fields=["weekday", "working_time"],
+			fields=["weekday", {"SUM": "working_time", "as": "working_time"}],
+			group_by="weekday",
 		)
 		contract.working_time_per_weekday = {row.weekday: row.working_time or 0 for row in weekday_rows}
 
