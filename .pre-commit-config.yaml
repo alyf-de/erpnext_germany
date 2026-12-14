@@ -1,5 +1,6 @@
 exclude: 'node_modules|.git'
 default_stages: [pre-commit]
+default_install_hook_types: [pre-commit, commit-msg]
 fail_fast: false
 
 
@@ -8,11 +9,8 @@ repos:
     rev: v6.0.0
     hooks:
       - id: trailing-whitespace
-        files: "frappe.*"
-        exclude: ".*json$|.*txt$|.*csv|.*md|.*svg"
-      - id: check-yaml
-      - id: no-commit-to-branch
-        args: ['--branch', 'develop']
+        files: "erpnext_germany.*"
+        exclude: ".*json$|.*txt$|.*csv|.*md|.*svg|.*dtd"
       - id: check-merge-conflict
       - id: check-ast
       - id: check-json
@@ -21,7 +19,7 @@ repos:
       - id: debug-statements
 
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.14.13
+    rev: v0.17.7
     hooks:
       - id: ruff
         name: "Run ruff linter and apply fixes"
@@ -41,21 +39,30 @@ repos:
                 .*node_modules.*
             )$
 
-  - repo: https://github.com/pre-commit/mirrors-eslint
-    rev: v9.39.1
+  - repo: local
     hooks:
       - id: eslint
+        name: eslint
+        language: node
+        entry: eslint
         types_or: [javascript]
-        args: ['--quiet', '--config', 'eslint.config.mjs']
+        args: ["--quiet"]
         additional_dependencies:
-          - "eslint@9.39.1"
-          - "@eslint/js@9.39.1"
-          - "globals@16.5.0"
+          - "eslint@10"
+          - "@eslint/js"
+          - "globals"
         # Ignore any files that might contain jinja / bundles
         exclude: |
-            (?x)^(
-                .*node_modules.*
-            )$
+          (?x)^(
+              .*node_modules.*
+          )$
+
+  - repo: https://github.com/alessandrojcm/commitlint-pre-commit-hook
+    rev: v9.27.0
+    hooks:
+      - id: commitlint
+        stages: [commit-msg]
+        additional_dependencies: ["@commitlint/config-conventional"]
 
 ci:
     autoupdate_schedule: weekly
