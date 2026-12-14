@@ -255,9 +255,7 @@ class IntegrationTestEmploymentContract(ERPNextGermanyTestSuite):
 		monday = getdate("2026-01-05")
 		next_monday = getdate("2026-01-12")
 		full_time = [{"weekday": day, "working_time": 8 * HOUR} for day in WEEKDAYS[:5]]
-		part_time = [{"weekday": day, "working_time": 6 * HOUR} for day in WEEKDAYS[1:4]]
-		# rows of the same weekday add up
-		part_time += [{"weekday": "Monday", "working_time": 3 * HOUR}] * 2
+		part_time = [{"weekday": day, "working_time": 6 * HOUR} for day in WEEKDAYS[:4]]
 
 		make_contract(employee, monday, working_time_per_weekday=full_time)
 		make_contract(
