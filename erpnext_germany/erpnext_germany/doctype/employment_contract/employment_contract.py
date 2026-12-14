@@ -19,6 +19,9 @@ from frappe.utils import (
 	getdate,
 )
 
+# The options of Weekday Working Time, in the order of `datetime.date.weekday()`
+WEEKDAYS = ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
+
 
 class EmploymentContract(Document):
 	# begin: auto-generated types
@@ -454,6 +457,39 @@ def get_valid_contract(contracts: list[dict], date: datetime.date) -> dict | Non
 		return None
 
 	return contract
+
+
+def get_working_time_per_day(
+	employee: str, from_date: datetime.date, to_date: datetime.date
+) -> dict[datetime.date, float]:
+	"""Return the working time in seconds for each date that a contract covers.
+
+	Holidays and leave are not considered. The Working Time app reads this through the hook
+	`working_time_per_day`.
+	"""
+	contracts = frappe.get_all(
+		"Employment Contract",
+		filters={"employee": employee, "docstatus": 1, "start_date": ("<=", to_date)},
+		fields=["name", "start_date", "end_date"],
+		order_by="start_date",
+	)
+	for contract in contracts:
+		weekday_rows = frappe.get_all(
+			"Weekday Working Time",
+			filters={"parenttype": "Employment Contract", "parent": contract.name},
+			fields=["weekday", "working_time"],
+		)
+		contract.working_time_per_weekday = {row.weekday: row.working_time or 0 for row in weekday_rows}
+
+	working_time_per_day = {}
+	for offset in range((to_date - from_date).days + 1):
+		date = from_date + datetime.timedelta(days=offset)
+		contract = get_valid_contract(contracts, date)
+		if contract:
+			weekday = WEEKDAYS[date.weekday()]
+			working_time_per_day[date] = contract.working_time_per_weekday.get(weekday, 0)
+
+	return working_time_per_day
 
 
 def update_all_employee_contracts():
