@@ -18,7 +18,7 @@ class AccountantExportCancelledDocument(Document):
 		parentfield: DF.Data
 		parenttype: DF.Data
 		previous_accountant_export: DF.Link | None
-		reference_doctype: DF.Link
+		reference_doctype: DF.Data
 		reference_name: DF.Data
 	# end: auto-generated types
 

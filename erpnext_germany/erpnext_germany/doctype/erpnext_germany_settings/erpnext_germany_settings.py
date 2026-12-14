@@ -3,7 +3,9 @@
 
 from frappe.model.document import Document
 
-from erpnext_germany.erpnext_germany.doctype.accountant_export.accountant_export import validate_doctypes
+from erpnext_germany.erpnext_germany.doctype.accountant_export.accountant_export import (
+	validate_eligible_doctypes,
+)
 
 
 class ERPNextGermanySettings(Document):
@@ -24,4 +26,4 @@ class ERPNextGermanySettings(Document):
 	# end: auto-generated types
 
 	def validate(self):
-		validate_doctypes(self.accountant_export_doctypes)
+		validate_eligible_doctypes(self.accountant_export_doctypes)
