@@ -199,15 +199,16 @@
    "fieldtype": "Section Break"
   },
   {
+   "description": "Everything that is not covered by the journeys, accommodations or allowances (e.g. parking fees, conference tickets, etc.)",
    "fieldname": "other_expenses",
    "fieldtype": "Table",
    "label": "Other Expenses",
-   "options": "Business Trip Other Expense",
-   "description": "Everything that is not covered by the journeys, accommodations or allowances (e.g. parking fees, conference tickets, etc.)"
+   "options": "Business Trip Other Expense"
   }
  ],
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
+ "link_display_mode": "Search",
  "links": [
   {
    "link_doctype": "Expense Claim",
@@ -218,11 +219,11 @@
    "link_fieldname": "business_trip"
   }
  ],
- "modified": "2025-10-17 15:45:41.213645",
+ "modified": "2026-12-14 17:54:42.403263",
  "modified_by": "Administrator",
  "module": "ERPNext Germany",
  "name": "Business Trip",
- "naming_rule": "Expression (old style)",
+ "naming_rule": "Expression",
  "owner": "Administrator",
  "permissions": [
   {
@@ -279,7 +280,7 @@
  ],
  "row_format": "Dynamic",
  "search_fields": "employee_name,from_date,to_date",
- "sort_field": "modified",
+ "sort_field": "creation",
  "sort_order": "DESC",
  "states": [],
  "title_field": "title"

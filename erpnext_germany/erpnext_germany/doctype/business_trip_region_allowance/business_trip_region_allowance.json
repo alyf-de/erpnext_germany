@@ -54,8 +54,9 @@
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "istable": 1,
+ "link_display_mode": "Search",
  "links": [],
- "modified": "2026-01-30 16:32:34.099709",
+ "modified": "2026-12-14 17:54:20.422070",
  "modified_by": "Administrator",
  "module": "ERPNext Germany",
  "name": "Business Trip Region Allowance",
@@ -63,7 +64,7 @@
  "permissions": [],
  "row_format": "Dynamic",
  "rows_threshold_for_grid_search": 20,
- "sort_field": "modified",
+ "sort_field": "creation",
  "sort_order": "DESC",
  "states": []
 }

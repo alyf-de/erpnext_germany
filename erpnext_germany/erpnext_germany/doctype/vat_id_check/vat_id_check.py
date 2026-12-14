@@ -119,7 +119,7 @@ def run_check(doc: VATIDCheck):
 			requester_country_code=requester_country_code,
 			requester_vat_number=requester_vat_number,
 		)
-	except (RetryError, ConnectionError):
+	except RetryError, ConnectionError:
 		doc.db_set("status", "Service Unavailable", notify=True)
 		return
 	except Exception as e:

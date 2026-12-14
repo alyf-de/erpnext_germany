@@ -21,4 +21,5 @@ class BusinessTripOtherExpense(Document):
 		parenttype: DF.Data
 		receipt: DF.Attach | None
 	# end: auto-generated types
+
 	pass

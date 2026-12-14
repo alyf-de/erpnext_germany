@@ -236,7 +236,7 @@
  "is_submittable": 1,
  "link_display_mode": "Search",
  "links": [],
- "modified": "2026-12-01 03:09:15.255111",
+ "modified": "2026-12-14 17:54:21.476880",
  "modified_by": "Administrator",
  "module": "ERPNext Germany",
  "name": "Business Letter",
@@ -288,7 +288,7 @@
  ],
  "row_format": "Dynamic",
  "show_title_field_in_link": 1,
- "sort_field": "modified",
+ "sort_field": "creation",
  "sort_order": "DESC",
  "states": [],
  "title_field": "subject_preview"

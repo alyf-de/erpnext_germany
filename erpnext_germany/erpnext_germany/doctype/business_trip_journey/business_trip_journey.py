@@ -25,4 +25,5 @@ class BusinessTripJourney(Document):
 		receipt: DF.Attach | None
 		to: DF.Data
 	# end: auto-generated types
+
 	pass

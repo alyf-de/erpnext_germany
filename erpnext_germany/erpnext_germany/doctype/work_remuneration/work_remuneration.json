@@ -43,14 +43,14 @@
  "istable": 1,
  "link_display_mode": "Search",
  "links": [],
- "modified": "2026-12-14 01:17:19.936737",
+ "modified": "2026-12-14 17:54:20.852729",
  "modified_by": "Administrator",
  "module": "ERPNext Germany",
  "name": "Work Remuneration",
  "owner": "Administrator",
  "permissions": [],
  "row_format": "Dynamic",
- "sort_field": "modified",
+ "sort_field": "creation",
  "sort_order": "DESC",
  "states": []
 }

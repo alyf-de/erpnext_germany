@@ -299,7 +299,7 @@
  "is_submittable": 1,
  "link_display_mode": "Search",
  "links": [],
- "modified": "2026-12-14 01:03:35.639586",
+ "modified": "2026-12-14 17:54:21.230422",
  "modified_by": "Administrator",
  "module": "ERPNext Germany",
  "name": "Employment Contract",
@@ -349,7 +349,7 @@
  "row_format": "Dynamic",
  "search_fields": "employee_name,start_date",
  "show_title_field_in_link": 1,
- "sort_field": "modified",
+ "sort_field": "creation",
  "sort_order": "DESC",
  "states": [],
  "title_field": "employee_name"
