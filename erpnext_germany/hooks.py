@@ -17,6 +17,7 @@ app_license = "GPLv3"
 app_include_js = [
 	"erpnext_germany.bundle.js",
 ]
+app_include_icons = ["/assets/erpnext_germany/icons/module-icons.svg"]
 
 # include js, css files in header of web template
 # web_include_css = "/assets/erpnext_germany/css/erpnext_germany.css"

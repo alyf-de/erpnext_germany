@@ -1,0 +1,10 @@
+<!-- Soft module icons for the desk dock: drawn in the holder's currentColor, painted by the soft-icon
+     classes in frappe's common/icons.scss. -->
+<svg id="erpnext-germany-module-symbols" aria-hidden="true" style="display: none;" class="icon" xmlns="http://www.w3.org/2000/svg">
+	<!-- A waving flag with three horizontal stripes, from dark to light like the German flag. -->
+	<symbol id="icon-flag-tricolor-soft" viewBox="0 0 24 24" class="soft-icon">
+		<path d="M3 6.5C6 4.5 9 4.5 12 6.5S18 8.5 21 6.5V18.5C18 20.5 15 20.5 12 18.5S6 16.5 3 18.5Z" class="soft-body"/>
+		<path d="M3 6.5C6 4.5 9 4.5 12 6.5S18 8.5 21 6.5V10.5C18 12.5 15 12.5 12 10.5S6 8.5 3 10.5Z" class="soft-accent"/>
+		<path d="M3 10.5C6 8.5 9 8.5 12 10.5S18 12.5 21 10.5V14.5C18 16.5 15 16.5 12 14.5S6 12.5 3 14.5Z" class="soft-layer"/>
+	</symbol>
+</svg>

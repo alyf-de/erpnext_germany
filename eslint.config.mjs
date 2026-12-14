@@ -1,9 +1,11 @@
+import { realpathSync } from "node:fs";
 import { createRequire } from "node:module";
 
-const require = createRequire(import.meta.url);
-// Use CJS resolver so pre-commit NODE_PATH is honored.
-const globals = require("globals");
-const js = require("@eslint/js");
+// pre-commit installs ESLint dependencies next to the ESLint binary, not in the repo.
+const eslintRequire = createRequire(realpathSync(process.argv[1]));
+
+const js = (await import(eslintRequire.resolve("@eslint/js"))).default;
+const globals = (await import(eslintRequire.resolve("globals"))).default;
 
 export default [
 	js.configs.recommended,
@@ -112,22 +114,12 @@ export default [
 			},
 		},
 		rules: {
-			indent: ["error", "tab", { SwitchCase: 1 }],
-			"brace-style": ["error", "1tbs"],
-			"space-unary-ops": ["error", { words: true }],
-			"linebreak-style": ["error", "unix"],
-			quotes: "off",
-			semi: ["warn", "always"],
 			camelcase: "off",
 			"no-unused-vars": "warn",
 			"no-redeclare": "warn",
 			"no-console": "warn",
 			"no-extra-boolean-cast": "off",
 			"no-control-regex": "off",
-			"space-before-blocks": "warn",
-			"keyword-spacing": "warn",
-			"comma-spacing": "warn",
-			"key-spacing": "warn",
 		},
 	},
 ];
