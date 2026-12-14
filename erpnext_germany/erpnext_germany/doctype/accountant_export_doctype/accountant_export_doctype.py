@@ -15,6 +15,7 @@ class AccountantExportDocType(Document):
 		from frappe.types import DF
 
 		attach_field: DF.Literal[None]
+		is_default: DF.Check
 		parent: DF.Data
 		parentfield: DF.Data
 		parenttype: DF.Data

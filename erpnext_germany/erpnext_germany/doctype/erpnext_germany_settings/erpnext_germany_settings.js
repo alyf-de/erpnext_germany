@@ -3,7 +3,9 @@
 
 frappe.ui.form.on("ERPNext Germany Settings", {
 	setup(frm) {
-		erpnext_germany.accountant_export.setup_doctypes_table(frm, "accountant_export_doctypes");
+		erpnext_germany.accountant_export.setup_doctypes_table(frm, "accountant_export_doctypes", {
+			any_eligible: true,
+		});
 	},
 
 	refresh(frm) {
