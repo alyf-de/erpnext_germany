@@ -75,6 +75,7 @@ class EmploymentContract(Document):
 	def validate(self):
 		self.validate_dates()
 		self.validate_notice_period()
+		self.validate_unique_weekdays()
 		self.set_revision()
 		self.warn_about_duplicate_revision()
 		end_date = getdate(self.end_date) if self.end_date else None
@@ -104,6 +105,16 @@ class EmploymentContract(Document):
 		# "Mandatory Depends On" is only checked in the form
 		if self.notice_period and not self.notice_period_unit:
 			frappe.throw(_("Please set the Notice Period Unit."))
+
+	def validate_unique_weekdays(self):
+		weekdays = [row.weekday for row in self.working_time_per_weekday]
+		duplicates = [weekday for weekday in WEEKDAYS if weekdays.count(weekday) > 1]
+		if duplicates:
+			frappe.throw(
+				_("Each weekday can appear only once in Working Time per Weekday: {0}").format(
+					", ".join(_(weekday) for weekday in duplicates)
+				)
+			)
 
 	def set_revision(self):
 		if self.contract_type != "Revision":

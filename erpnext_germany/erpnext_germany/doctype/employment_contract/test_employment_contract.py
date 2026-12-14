@@ -90,6 +90,18 @@ class IntegrationTestEmploymentContract(ERPNextGermanyTestSuite):
 
 		self.assertRaises(frappe.ValidationError, duplicate.submit)
 
+	def test_weekday_must_be_unique(self):
+		monday = {"weekday": "Monday", "working_time": 4 * HOUR}
+
+		self.assertRaises(
+			frappe.ValidationError,
+			make_contract,
+			self.employee,
+			self.today,
+			submit=False,
+			working_time_per_weekday=[monday, monday],
+		)
+
 	def test_revision_counter(self):
 		make_contract(self.employee, add_years(self.today, -2))
 		first_revision = make_contract(self.employee, add_years(self.today, -1), contract_type="Revision")

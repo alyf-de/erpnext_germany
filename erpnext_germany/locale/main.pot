@@ -450,6 +450,10 @@ msgstr ""
 msgid "Each document is included in one ZIP file only. Files attached to it afterwards are not exported, unless {0} is set."
 msgstr ""
 
+#: erpnext_germany/erpnext_germany/doctype/employment_contract/employment_contract.py:114
+msgid "Each weekday can appear only once in Working Time per Weekday: {0}"
+msgstr ""
+
 #. Label of the earliest_end_date (Date) field in DocType 'Employment Contract'
 #: erpnext_germany/erpnext_germany/doctype/employment_contract/employment_contract.json:269
 msgid "Earliest End Date"
