@@ -609,8 +609,9 @@ def get_no_longer_submitted_documents(doctype: str, company: str) -> set[str]:
 		)
 	)
 
-	# a DocType added in ERPNext Germany Settings may have been deleted, with all its documents
-	if not frappe.db.table_exists(doctype):
+	# A DocType added in ERPNext Germany Settings may have been deleted, with all its
+	# documents. Frappe keeps the table of a deleted DocType, with documents that look submitted.
+	if not frappe.db.exists("DocType", doctype) or not frappe.db.table_exists(doctype):
 		return set(query.run(pluck=True))
 
 	source = DocType(doctype)

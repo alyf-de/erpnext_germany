@@ -384,6 +384,20 @@ class IntegrationTestAccountantExport(ERPNextGermanyTestSuite):
 
 	def test_documents_of_a_deleted_doctype_are_reported(self):
 		make_export().submit()
+		# Frappe deletes the DocType record, but keeps its table and documents
+		delete_doctype_record(self, "Journal Entry")
+
+		export = make_export(doctypes=[{"reference_doctype": "Sales Invoice"}])
+		cancelled = [(row.reference_doctype, row.reference_name) for row in export.cancelled_documents]
+		self.assertIn(("Journal Entry", self.with_file.name), cancelled)
+
+		with patch_pdf_generator():
+			export.submit()
+
+		self.assertIn("Cancelled Documents.pdf", get_zip_names(export))
+
+	def test_documents_of_a_dropped_table_are_reported(self):
+		make_export().submit()
 
 		table_exists = frappe.db.table_exists
 		with patch.object(
@@ -511,6 +525,26 @@ def make_business_trip():
 	trip.insert()
 	trip.submit()
 	return trip
+
+
+def delete_doctype_record(test_case, doctype):
+	"""Delete the DocType record only, like Frappe does. The rollback after the test restores it."""
+	record = frappe.db.sql("select * from `tabDocType` where name = %s", doctype, as_dict=True)[0]
+
+	def restore():
+		# in case the test committed, the rollback cannot restore the record
+		if not frappe.db.exists("DocType", doctype):
+			table = frappe.qb.DocType("DocType")
+			frappe.qb.into(table).columns(*record).insert(*record.values()).run()
+			frappe.db.commit()
+
+		frappe.clear_cache(doctype=doctype)
+
+	test_case.addCleanup(restore)
+	frappe.db.delete("DocType", {"name": doctype})
+	frappe.clear_cache(doctype=doctype)
+	# the deletion happened in an earlier request, whose cached values are gone
+	frappe.db.value_cache.clear()
 
 
 def set_settings_doctypes(test_case, rows):
