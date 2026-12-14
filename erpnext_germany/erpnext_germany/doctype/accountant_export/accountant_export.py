@@ -23,12 +23,24 @@ from frappe import _
 from frappe.model.document import Document
 from frappe.query_builder import DocType
 
-from erpnext_germany.erpnext_germany.doctype.gdpdu_export.gdpdu_export import get_period_field
+from erpnext_germany.erpnext_germany.doctype.gdpdu_export.gdpdu_export import PERIOD_FIELDS, get_period_field
 
 PRINT_FORMAT = "Accountant Export Cancelled Documents"
 ATTACH_FIELDTYPES = ("Attach", "Attach Image")
+DATE_FIELDTYPES = ("Date", "Datetime")
 # DocTypes whose date is not found by `get_period_field`
-DATE_FIELDS = {"Asset": "purchase_date"}
+DATE_FIELDS = {"Asset": "purchase_date", "Business Trip": "to_date"}
+BUILT_IN_DOCTYPES = (
+	"Asset",
+	"Business Trip",
+	"Delivery Note",
+	"Expense Claim",
+	"Journal Entry",
+	"Payment Entry",
+	"Purchase Invoice",
+	"Purchase Receipt",
+	"Sales Invoice",
+)
 
 
 class AccountantExport(Document):
@@ -381,44 +393,72 @@ class AccountantExport(Document):
 
 @frappe.whitelist()
 def get_allowed_doctypes() -> list[str]:
-	doctypes = [
-		"Asset",
-		"Delivery Note",
-		"Journal Entry",
-		"Payment Entry",
-		"Purchase Invoice",
-		"Purchase Receipt",
-		"Sales Invoice",
-	]
-	if "hrms" in frappe.get_installed_apps():  # Expense Claim is part of HRMS
-		doctypes.insert(1, "Expense Claim")
+	"""Return the built-in DocTypes and the ones added in ERPNext Germany Settings."""
+	settings = frappe.get_single("ERPNext Germany Settings")
+	doctypes = []
+	for doctype in (
+		*BUILT_IN_DOCTYPES,
+		*(row.reference_doctype for row in settings.accountant_export_doctypes),
+	):
+		# a DocType may have been deleted or changed since it was added to the settings
+		if doctype and doctype not in doctypes and not get_ineligibility_reason(doctype):
+			doctypes.append(doctype)
 
 	return doctypes
 
 
-def get_date_field(doctype: str) -> str:
-	# Asset has no posting date
-	return DATE_FIELDS.get(doctype) or get_period_field(frappe.get_meta(doctype))
+def get_ineligibility_reason(doctype: str) -> str | None:
+	"""Return why the documents of a DocType cannot be exported, or None if they can."""
+	if doctype == "Accountant Export":
+		return _("{0} cannot export itself.").format(_(doctype))
+
+	# Expense Claim is part of HRMS, which may not be installed
+	if not frappe.db.exists("DocType", doctype):
+		return _("{0} does not exist.").format(doctype)
+
+	meta = frappe.get_meta(doctype)
+	if meta.istable or meta.issingle or meta.is_virtual:
+		return _("{0} is a child table, a single or a virtual DocType.").format(_(doctype))
+
+	if not meta.is_submittable:
+		return _("{0} is not submittable.").format(_(doctype))
+
+	company = meta.get_field("company")
+	if not company or company.fieldtype != "Link" or company.options != "Company":
+		return _("{0} has no field {1} that links to a Company.").format(_(doctype), "company")
+
+	if not get_date_field(doctype):
+		return _("{0} has none of the date fields {1}.").format(_(doctype), ", ".join(PERIOD_FIELDS))
+
+	return None
+
+
+def get_date_field(doctype: str) -> str | None:
+	"""Return the date that decides whether a document is in the period, e.g. Asset has no posting date."""
+	meta = frappe.get_meta(doctype)
+	fieldname = DATE_FIELDS.get(doctype) or get_period_field(meta)
+	df = fieldname and meta.get_field(fieldname)
+	return fieldname if df and df.fieldtype in DATE_FIELDTYPES else None
 
 
 @frappe.whitelist()
 def get_default_doctypes() -> list[dict]:
-	"""Return the DocTypes set in ERPNext Germany Settings, or all allowed ones."""
+	"""Return the DocTypes marked as default in ERPNext Germany Settings, or all built-in ones."""
 	frappe.has_permission("Accountant Export", "create", throw=True)
 	allowed = get_allowed_doctypes()
 	settings = frappe.get_single("ERPNext Germany Settings")
 	defaults = [
 		{"reference_doctype": row.reference_doctype, "attach_field": row.attach_field}
 		for row in settings.accountant_export_doctypes
-		if row.reference_doctype in allowed
+		if row.is_default and row.reference_doctype in allowed
 	]
 
-	return defaults or [{"reference_doctype": doctype} for doctype in allowed]
+	return defaults or [{"reference_doctype": doctype} for doctype in allowed if doctype in BUILT_IN_DOCTYPES]
 
 
 def validate_doctypes(rows):
+	"""Validate the DocTypes table of an Accountant Export against the allowed DocTypes."""
 	allowed = get_allowed_doctypes()
-	seen = set()
 	for row in rows:
 		if row.reference_doctype not in allowed:
 			frappe.throw(
@@ -427,6 +467,21 @@ def validate_doctypes(rows):
 				)
 			)
 
+	validate_doctype_rows(rows)
+
+
+def validate_eligible_doctypes(rows):
+	"""Validate the DocTypes table of ERPNext Germany Settings, which extends the allowed DocTypes."""
+	for row in rows:
+		if reason := get_ineligibility_reason(row.reference_doctype):
+			frappe.throw(_("Row {0}: {1}").format(row.idx, reason))
+
+	validate_doctype_rows(rows)
+
+
+def validate_doctype_rows(rows):
+	seen = set()
+	for row in rows:
 		if row.reference_doctype in seen:
 			frappe.throw(
 				_("Row {0}: {1} is selected more than once.").format(row.idx, _(row.reference_doctype))
@@ -538,13 +593,10 @@ def get_no_longer_submitted_documents(doctype: str, company: str) -> set[str]:
 	"""
 	document = DocType("Accountant Export Document")
 	export = DocType("Accountant Export")
-	source = DocType(doctype)
-	return set(
+	query = (
 		frappe.qb.from_(document)
 		.join(export)
 		.on(document.parent == export.name)
-		.left_join(source)
-		.on(source.name == document.reference_name)
 		.select(document.reference_name)
 		.distinct()
 		.where(
@@ -554,8 +606,18 @@ def get_no_longer_submitted_documents(doctype: str, company: str) -> set[str]:
 			& (document.parentfield == "documents")
 			& (document.reference_doctype == doctype)
 			& (document.attachments > 0)
-			& (source.name.isnull() | (source.docstatus == 2))
 		)
+	)
+
+	# a DocType added in ERPNext Germany Settings may have been deleted, with all its documents
+	if not frappe.db.table_exists(doctype):
+		return set(query.run(pluck=True))
+
+	source = DocType(doctype)
+	return set(
+		query.left_join(source)
+		.on(source.name == document.reference_name)
+		.where(source.name.isnull() | (source.docstatus == 2))
 		.run(pluck=True)
 	)
 

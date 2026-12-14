@@ -9,13 +9,16 @@ from unittest.mock import patch
 
 import frappe
 from erpnext.assets.doctype.asset.test_asset import create_asset
+from erpnext.setup.doctype.employee.test_employee import make_employee
 from frappe.desk.form.linked_with import get_submitted_linked_docs
 from frappe.utils import add_days, today
 
 from erpnext_germany.erpnext_germany.doctype.accountant_export.accountant_export import (
+	BUILT_IN_DOCTYPES,
 	PRINT_FORMAT,
 	get_allowed_doctypes,
 	get_date_field,
+	get_default_doctypes,
 	get_unique_arcname,
 )
 from erpnext_germany.tests.utils import ERPNextGermanyTestSuite
@@ -318,11 +321,81 @@ class IntegrationTestAccountantExport(ERPNextGermanyTestSuite):
 	def test_every_allowed_doctype_has_a_date_field(self):
 		for doctype in get_allowed_doctypes():
 			date_field = get_date_field(doctype)
-			self.assertEqual(frappe.get_meta(doctype).get_field(date_field).fieldtype, "Date", msg=doctype)
+			self.assertIn(
+				frappe.get_meta(doctype).get_field(date_field).fieldtype, ("Date", "Datetime"), msg=doctype
+			)
 
 	def test_all_allowed_doctypes_can_be_exported(self):
 		export = make_export(doctypes=[{"reference_doctype": doctype} for doctype in get_allowed_doctypes()])
 		self.assertIn(self.with_file.name, get_counts(export))
+
+	def test_business_trip_is_dated_by_its_end(self):
+		self.assertIn("Business Trip", get_allowed_doctypes())
+		self.assertEqual(get_date_field("Business Trip"), "to_date")
+
+	def test_business_trip_attachments_are_exported(self):
+		trip = make_business_trip()
+		attach_file(trip, "receipt.txt")
+		export = make_export(doctypes=[{"reference_doctype": "Business Trip"}])
+		self.assertEqual(get_counts(export), {trip.name: 1})
+
+		export.submit()
+
+		self.assertIn(f"Business Trip/{trip.name}/receipt.txt", get_zip_names(export))
+
+	def test_settings_add_eligible_doctypes(self):
+		self.assertNotIn("Sales Order", get_allowed_doctypes())
+		set_settings_doctypes(self, [{"reference_doctype": "Sales Order", "is_default": 0}])
+		self.assertIn("Sales Order", get_allowed_doctypes())
+		make_export(doctypes=[{"reference_doctype": "Sales Order"}])
+
+	def test_settings_reject_ineligible_doctypes(self):
+		for doctype in (
+			"Journal Entry Account",  # child table
+			"Customer",  # not submittable
+			"Packing Slip",  # no company
+			"BOM",  # no date field
+			"Accountant Export",
+		):
+			with self.subTest(doctype=doctype):
+				self.assertRaises(
+					frappe.ValidationError, set_settings_doctypes, self, [{"reference_doctype": doctype}]
+				)
+
+	def test_settings_default_doctypes(self):
+		set_settings_doctypes(
+			self,
+			[
+				{"reference_doctype": "Sales Invoice", "is_default": 0},
+				{"reference_doctype": "Journal Entry", "attach_field": "", "is_default": 1},
+			],
+		)
+		self.assertEqual(
+			[row["reference_doctype"] for row in get_default_doctypes()],
+			["Journal Entry"],
+		)
+
+	def test_without_default_settings_all_built_in_doctypes_are_preselected(self):
+		set_settings_doctypes(self, [{"reference_doctype": "Sales Order", "is_default": 0}])
+		defaults = [row["reference_doctype"] for row in get_default_doctypes()]
+		self.assertNotIn("Sales Order", defaults)
+		self.assertTrue(set(defaults) <= set(BUILT_IN_DOCTYPES))
+		self.assertIn("Journal Entry", defaults)
+
+	def test_documents_of_a_deleted_doctype_are_reported(self):
+		make_export().submit()
+
+		table_exists = frappe.db.table_exists
+		with patch.object(
+			frappe.db,
+			"table_exists",
+			side_effect=lambda doctype, *args, **kwargs: (
+				doctype != "Journal Entry" and table_exists(doctype, *args, **kwargs)
+			),
+		):
+			later = make_export(from_date=add_days(today(), 1), to_date=add_days(today(), 1))
+
+		self.assertIn(self.with_file.name, [row.reference_name for row in later.cancelled_documents])
 
 	def test_submit_runs_in_the_background(self):
 		self.assertTrue(frappe.get_meta("Accountant Export").queue_in_background)
@@ -420,6 +493,46 @@ def make_journal_entry(posting_date=None):
 	journal_entry.insert()
 	journal_entry.submit()
 	return journal_entry
+
+
+def make_business_trip():
+	employee = make_employee("accountant-export@example.com", company=COMPANY)
+	trip = frappe.get_doc(
+		{
+			"doctype": "Business Trip",
+			"employee": employee,
+			"company": COMPANY,
+			"title": "Accountant Export",
+			"from_date": add_days(today(), -1),
+			"to_date": today(),
+			"region": frappe.db.get_value("Business Trip Region", {}, "name"),
+		}
+	)
+	trip.insert()
+	trip.submit()
+	return trip
+
+
+def set_settings_doctypes(test_case, rows):
+	"""Set the DocTypes in ERPNext Germany Settings, restore the previous ones after the test."""
+	settings = frappe.get_single("ERPNext Germany Settings")
+	previous = [
+		{
+			"reference_doctype": row.reference_doctype,
+			"attach_field": row.attach_field,
+			"is_default": row.is_default,
+		}
+		for row in settings.accountant_export_doctypes
+	]
+
+	def restore():
+		settings.reload()
+		settings.set("accountant_export_doctypes", previous)
+		settings.save()
+
+	test_case.addCleanup(restore)
+	settings.set("accountant_export_doctypes", rows)
+	settings.save()
 
 
 def attach_file(doc, file_name):

@@ -4,8 +4,27 @@ const ACCOUNTANT_EXPORT_METHOD =
 	"erpnext_germany.erpnext_germany.doctype.accountant_export.accountant_export";
 
 erpnext_germany.accountant_export = {
-	/** Limit the selectable DocTypes and offer the attach fields of the selected DocType. */
-	setup_doctypes_table(frm, fieldname) {
+	/**
+	 * Limit the selectable DocTypes. ERPNext Germany Settings can add any submittable
+	 * DocType (the server checks for a company and a date field), an Accountant Export
+	 * offers the allowed ones only.
+	 */
+	setup_doctypes_table(frm, fieldname, { any_eligible = false } = {}) {
+		if (any_eligible) {
+			frm.set_query("reference_doctype", fieldname, () => ({
+				filters: {
+					istable: 0,
+					issingle: 0,
+					is_virtual: 0,
+					is_submittable: 1,
+					name: ["!=", "Accountant Export"],
+				},
+			}));
+			return;
+		}
+
+		// "Is Default" is configured in ERPNext Germany Settings only
+		frm.get_field(fieldname).grid.update_docfield_property("is_default", "hidden", 1);
 		frappe.xcall(`${ACCOUNTANT_EXPORT_METHOD}.get_allowed_doctypes`).then((doctypes) => {
 			frm.set_query("reference_doctype", fieldname, () => ({
 				filters: { name: ["in", doctypes] },
