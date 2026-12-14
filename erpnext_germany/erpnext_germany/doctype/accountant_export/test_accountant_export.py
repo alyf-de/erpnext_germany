@@ -529,18 +529,7 @@ def make_business_trip():
 
 def delete_doctype_record(test_case, doctype):
 	"""Delete the DocType record only, like Frappe does. The rollback after the test restores it."""
-	record = frappe.db.sql("select * from `tabDocType` where name = %s", doctype, as_dict=True)[0]
-
-	def restore():
-		# in case the test committed, the rollback cannot restore the record
-		if not frappe.db.exists("DocType", doctype):
-			table = frappe.qb.DocType("DocType")
-			frappe.qb.into(table).columns(*record).insert(*record.values()).run()
-			frappe.db.commit()
-
-		frappe.clear_cache(doctype=doctype)
-
-	test_case.addCleanup(restore)
+	test_case.addCleanup(frappe.clear_cache, doctype=doctype)
 	frappe.db.delete("DocType", {"name": doctype})
 	frappe.clear_cache(doctype=doctype)
 	# the deletion happened in an earlier request, whose cached values are gone
