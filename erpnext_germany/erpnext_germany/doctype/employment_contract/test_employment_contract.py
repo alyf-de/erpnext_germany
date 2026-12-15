@@ -9,14 +9,17 @@ from frappe.tests.classes.context_managers import freeze_time
 from frappe.utils import add_days, add_years, getdate
 
 from erpnext_germany.erpnext_germany.doctype.employment_contract.employment_contract import (
+	WEEKDAYS,
 	get_notice_end_date,
 	get_vacation_days,
+	get_working_time_per_day,
 	update_all_employee_contracts,
 )
 from erpnext_germany.tests.utils import ERPNextGermanyTestSuite
 
 COMPANY = "_Test Company"
 LEAVE_TYPE = "_Test Vacation"
+HOUR = 60 * 60
 
 
 class IntegrationTestEmploymentContract(ERPNextGermanyTestSuite):
@@ -86,6 +89,18 @@ class IntegrationTestEmploymentContract(ERPNextGermanyTestSuite):
 		duplicate = make_contract(self.employee, self.today, submit=False)
 
 		self.assertRaises(frappe.ValidationError, duplicate.submit)
+
+	def test_weekday_must_be_unique(self):
+		monday = {"weekday": "Monday", "working_time": 4 * HOUR}
+
+		self.assertRaises(
+			frappe.ValidationError,
+			make_contract,
+			self.employee,
+			self.today,
+			submit=False,
+			working_time_per_weekday=[monday, monday],
+		)
 
 	def test_revision_counter(self):
 		make_contract(self.employee, add_years(self.today, -2))
@@ -246,6 +261,31 @@ class IntegrationTestEmploymentContract(ERPNextGermanyTestSuite):
 		make_contract(self.employee, revision_start, contract_type="Revision", vacation_days_per_year=24)
 		self.assertEqual(len(get_leave_allocations(self.employee)), 1)
 		self.assertEqual(get_leave_allocations(self.employee)[0].new_leaves_allocated, 30)
+
+	def test_working_time_per_day_follows_the_revisions(self):
+		employee = make_employee("working-time-per-day@example.com", company=COMPANY)
+		monday = getdate("2026-01-05")
+		next_monday = getdate("2026-01-12")
+		full_time = [{"weekday": day, "working_time": 8 * HOUR} for day in WEEKDAYS[:5]]
+		part_time = [{"weekday": day, "working_time": 6 * HOUR} for day in WEEKDAYS[:4]]
+
+		make_contract(employee, monday, working_time_per_weekday=full_time)
+		make_contract(
+			employee,
+			next_monday,
+			contract_type="Revision",
+			end_date=add_days(next_monday, 4),
+			working_time_per_weekday=part_time,
+		)
+
+		working_time = get_working_time_per_day(employee, add_days(monday, -1), add_days(next_monday, 5))
+
+		self.assertNotIn(add_days(monday, -1), working_time)  # before the first contract
+		self.assertEqual(working_time[monday], 8 * HOUR)
+		self.assertEqual(working_time[add_days(monday, 5)], 0)  # Saturday
+		self.assertEqual(working_time[next_monday], 6 * HOUR)
+		self.assertEqual(working_time[add_days(next_monday, 4)], 0)  # Friday is not in the revision
+		self.assertNotIn(add_days(next_monday, 5), working_time)  # after the end date
 
 
 def make_contract(employee, start_date, submit=True, **kwargs):

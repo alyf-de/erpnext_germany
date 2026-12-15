@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ERPNext Germany VERSION\n"
 "Report-Msgid-Bugs-To: hallo@alyf.de\n"
-"POT-Creation-Date: 2026-12-09 16:18+0053\n"
+"POT-Creation-Date: 2026-12-14 18:32+0053\n"
 "PO-Revision-Date: 2025-02-20 11:46+0100\n"
 "Last-Translator: hallo@alyf.de\n"
 "Language: de\n"
@@ -16,11 +16,17 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.16.0\n"
+"Generated-By: Babel 2.18.0\n"
+
+#. Option for the 'Notice Period To' (Select) field in DocType 'Employment
+#. Contract'
+#: erpnext_germany/erpnext_germany/doctype/employment_contract/employment_contract.json:262
+msgid "15th or End of Month"
+msgstr "15. oder Monatsende"
 
 #. Description of the 'Valid To' (Date) field in DocType 'Business Trip Region
 #. Allowance'
-#: erpnext_germany/erpnext_germany/doctype/business_trip_region_allowance/business_trip_region_allowance.json
+#: erpnext_germany/erpnext_germany/doctype/business_trip_region_allowance/business_trip_region_allowance.json:48
 msgid ""
 "A Valid To is not needed if these rates are replaced by a row with a newer Valid From date.\n"
 "Set the Valid To date only if this region's allowance is being retired and will not be replaced by a newer rate."
@@ -29,95 +35,109 @@ msgstr ""
 "Setzen Sie das Gültig-bis-Datum nur, wenn die Verpflegungspauschale dieser Region eingestellt wird und nicht durch einen neueren Satz ersetzt wird."
 
 #. Description of the 'Documents' (Table) field in DocType 'Accountant Export'
-#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.json
+#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.json:86
 msgid "A document is included in the first ZIP file that contains one of its files. Files attached to it afterwards are not part of later exports, unless <i>Allow Duplicates</i> is set."
-msgstr ""
+msgstr "Ein Dokument wird in die erste ZIP-Datei aufgenommen, die eine seiner Dateien enthält. Danach angehängte Dateien sind nicht Teil späterer Exporte, es sei denn, <i>Duplikate zulassen</i> ist gesetzt."
 
 #. Label of the accommodation (Currency) field in DocType 'Business Trip Region
 #. Allowance'
-#: erpnext_germany/erpnext_germany/doctype/business_trip_region_allowance/business_trip_region_allowance.json
+#: erpnext_germany/erpnext_germany/doctype/business_trip_region_allowance/business_trip_region_allowance.json:44
 msgid "Accommodation"
 msgstr "Unterkunft"
 
 #. Label of the accommodation_was_provided (Check) field in DocType 'Business
 #. Trip Allowance'
-#: erpnext_germany/erpnext_germany/doctype/business_trip_allowance/business_trip_allowance.json
+#: erpnext_germany/erpnext_germany/doctype/business_trip_allowance/business_trip_allowance.json:79
 msgid "Accommodation was Provided"
 msgstr "Unterkunft wurde gestellt"
 
 #. Label of the accommodations (Table) field in DocType 'Business Trip'
-#: erpnext_germany/erpnext_germany/doctype/business_trip/business_trip.json
+#: erpnext_germany/erpnext_germany/doctype/business_trip/business_trip.json:148
 msgid "Accommodations"
 msgstr "Unterkünfte"
 
 #. Name of a DocType
 #. Label of the accountant_export_tab (Tab Break) field in DocType 'ERPNext
 #. Germany Settings'
+#. Label of a Sidebar Item
 #. Label of a Link in the Germany Workspace
-#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.json
-#: erpnext_germany/erpnext_germany/doctype/erpnext_germany_settings/erpnext_germany_settings.json
+#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.json:146
+#: erpnext_germany/erpnext_germany/doctype/erpnext_germany_settings/erpnext_germany_settings.json:24
 #: erpnext_germany/erpnext_germany/print_format/accountant_export_cancelled_documents/accountant_export_cancelled_documents.html:4
-#: erpnext_germany/erpnext_germany/workspace/germany/germany.json
+#: erpnext_germany/erpnext_germany/sidebar/germany/germany.json:125
+#: erpnext_germany/erpnext_germany/workspace/germany/germany.json:106
 msgid "Accountant Export"
-msgstr ""
+msgstr "Steuerberater-Export"
 
 #. Name of a DocType
-#: erpnext_germany/erpnext_germany/doctype/accountant_export_cancelled_document/accountant_export_cancelled_document.json
+#: erpnext_germany/erpnext_germany/doctype/accountant_export_cancelled_document/accountant_export_cancelled_document.json:48
 msgid "Accountant Export Cancelled Document"
-msgstr ""
+msgstr "Steuerberater-Export storniertes Dokument"
 
 #. Name of a DocType
-#: erpnext_germany/erpnext_germany/doctype/accountant_export_doctype/accountant_export_doctype.json
+#: erpnext_germany/erpnext_germany/doctype/accountant_export_doctype/accountant_export_doctype.json:44
 msgid "Accountant Export DocType"
-msgstr ""
+msgstr "Steuerberater-Export DocType"
 
 #. Name of a DocType
-#: erpnext_germany/erpnext_germany/doctype/accountant_export_document/accountant_export_document.json
+#: erpnext_germany/erpnext_germany/doctype/accountant_export_document/accountant_export_document.json:48
 msgid "Accountant Export Document"
-msgstr ""
+msgstr "Steuerberater-Export Dokument"
 
 #. Label of the actual_trader_address (Small Text) field in DocType 'VAT ID
 #. Check'
-#: erpnext_germany/erpnext_germany/doctype/vat_id_check/vat_id_check.json
+#: erpnext_germany/erpnext_germany/doctype/vat_id_check/vat_id_check.json:171
 msgid "Actual Trader Address"
 msgstr "Tatsächliche Adresse des Händlers"
 
 #. Label of the actual_trader_name (Data) field in DocType 'VAT ID Check'
-#: erpnext_germany/erpnext_germany/doctype/vat_id_check/vat_id_check.json
+#: erpnext_germany/erpnext_germany/doctype/vat_id_check/vat_id_check.json:164
 msgid "Actual Trader Name"
 msgstr "Tatsächlicher Name des Händlers"
 
 #. Option for the 'Mode of Transport' (Select) field in DocType 'Business Trip
 #. Journey'
-#: erpnext_germany/erpnext_germany/doctype/business_trip_journey/business_trip_journey.json
+#: erpnext_germany/erpnext_germany/doctype/business_trip_journey/business_trip_journey.json:29
 msgid "Airplane"
 msgstr "Flugzeug"
 
 #. Label of the allow_duplicates (Check) field in DocType 'Accountant Export'
-#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.json
+#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.json:42
 msgid "Allow Duplicates"
 msgstr "Duplikate erlauben"
 
 #. Description of the 'Prevent Gaps In Transaction Naming' (Check) field in
 #. DocType 'ERPNext Germany Settings'
-#: erpnext_germany/erpnext_germany/doctype/erpnext_germany_settings/erpnext_germany_settings.json
+#: erpnext_germany/erpnext_germany/doctype/erpnext_germany_settings/erpnext_germany_settings.json:16
 msgid "Allow deletion of the most recent record only. Applies to <b>Quotation</b>, <b>Sales Order</b> and <b>Sales Invoice</b>."
 msgstr "Falls aktiviert, kann nur die neueste Transaktion vom Typ <b>Angebot</b>, <b>Verkaufsauftrag</b> und <b>Verkaufsrechnung</b> gelöscht werden."
 
 #. Label of the allowances (Table) field in DocType 'Business Trip'
 #. Label of the allowances (Table) field in DocType 'Business Trip Region'
-#: erpnext_germany/erpnext_germany/doctype/business_trip/business_trip.json
-#: erpnext_germany/erpnext_germany/doctype/business_trip_region/business_trip_region.json
+#: erpnext_germany/erpnext_germany/doctype/business_trip/business_trip.json:165
+#: erpnext_germany/erpnext_germany/doctype/business_trip_region/business_trip_region.json:40
 msgid "Allowances"
 msgstr "Verpflegungspauschalen"
 
-#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:285
+#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:297
 msgid "Already Included"
-msgstr ""
+msgstr "Bereits enthalten"
 
-#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:301
+#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:313
 msgid "Already Reported"
-msgstr ""
+msgstr "Bereits gemeldet"
+
+#. Option for the 'Notice Period To' (Select) field in DocType 'Employment
+#. Contract'
+#: erpnext_germany/erpnext_germany/doctype/employment_contract/employment_contract.json:262
+msgid "Any Day"
+msgstr "Beliebiger Tag"
+
+#. Label of the burlg_for_all_vacation_days (Check) field in DocType
+#. 'Employment Contract'
+#: erpnext_germany/erpnext_germany/doctype/employment_contract/employment_contract.json:227
+msgid "Apply BUrlG to all Vacation Days"
+msgstr "BUrlG auf alle Urlaubstage anwenden"
 
 #: erpnext_germany/erpnext_germany/report/summen__und_saldenliste/summen__und_saldenliste.js:32
 #: erpnext_germany/erpnext_germany/report/zusammenfassende_meldung/zusammenfassende_meldung.js:27
@@ -130,13 +150,13 @@ msgstr "April - Mai"
 
 #. Label of the arrival_or_departure (Currency) field in DocType 'Business Trip
 #. Region Allowance'
-#: erpnext_germany/erpnext_germany/doctype/business_trip_region_allowance/business_trip_region_allowance.json
+#: erpnext_germany/erpnext_germany/doctype/business_trip_region_allowance/business_trip_region_allowance.json:36
 msgid "Arrival or Departure"
 msgstr "Ankunft oder Abreise"
 
 #. Label of the attach_field (Select) field in DocType 'Accountant Export
 #. DocType'
-#: erpnext_germany/erpnext_germany/doctype/accountant_export_doctype/accountant_export_doctype.json
+#: erpnext_germany/erpnext_germany/doctype/accountant_export_doctype/accountant_export_doctype.json:26
 msgid "Attach Field"
 msgstr "Anhangsfeld"
 
@@ -149,50 +169,62 @@ msgstr "August"
 msgid "Before creating a purchase invoice, please save this record."
 msgstr "Bitte speichern Sie diesen Datensatz, bevor Sie eine Eingangsrechnung erstellen."
 
+#. Label of the birthday (Date) field in DocType 'Employment Contract'
+#: erpnext_germany/erpnext_germany/doctype/employment_contract/employment_contract.json:90
+msgid "Birthday"
+msgstr "Geburtsdatum"
+
+#. Label of the birthplace (Data) field in DocType 'Employment Contract'
+#: erpnext_germany/erpnext_germany/doctype/employment_contract/employment_contract.json:96
+msgid "Birthplace"
+msgstr "Geburtsort"
+
 #. Label of the breakfast_was_provided (Check) field in DocType 'Business Trip
 #. Allowance'
-#: erpnext_germany/erpnext_germany/doctype/business_trip_allowance/business_trip_allowance.json
+#: erpnext_germany/erpnext_germany/doctype/business_trip_allowance/business_trip_allowance.json:57
 msgid "Breakfast was Provided"
 msgstr "Frühstück wurde gestellt"
 
 #. Option for the 'Mode of Transport' (Select) field in DocType 'Business Trip
 #. Journey'
-#: erpnext_germany/erpnext_germany/doctype/business_trip_journey/business_trip_journey.json
+#: erpnext_germany/erpnext_germany/doctype/business_trip_journey/business_trip_journey.json:29
 msgid "Bus"
 msgstr "Bus"
 
 #. Name of a DocType
+#. Label of a Sidebar Item
 #. Label of a shortcut in the Germany Workspace
-#. Label of a Workspace Sidebar Item
-#: erpnext_germany/erpnext_germany/doctype/business_letter/business_letter.json
-#: erpnext_germany/erpnext_germany/workspace/germany/germany.json
-#: erpnext_germany/workspace_sidebar/germany.json
+#: erpnext_germany/erpnext_germany/doctype/business_letter/business_letter.json:242
+#: erpnext_germany/erpnext_germany/sidebar/germany/germany.json:39
+#: erpnext_germany/erpnext_germany/workspace/germany/germany.json:146
 msgid "Business Letter"
 msgstr "Geschäftsbrief"
 
 #. Name of a DocType
-#: erpnext_germany/erpnext_germany/doctype/business_letter_template/business_letter_template.json
+#. Label of a Sidebar Item
+#: erpnext_germany/erpnext_germany/doctype/business_letter_template/business_letter_template.json:48
+#: erpnext_germany/erpnext_germany/sidebar/germany/germany.json:259
 msgid "Business Letter Template"
 msgstr "Geschäftsbriefvorlage"
 
 #. Name of a DocType
+#. Label of a Sidebar Item
 #. Label of a shortcut in the Germany Workspace
-#. Label of a Workspace Sidebar Item
 #: erpnext_germany/custom_fields.py:169 erpnext_germany/custom_fields.py:225
-#: erpnext_germany/erpnext_germany/doctype/business_trip/business_trip.json
-#: erpnext_germany/erpnext_germany/workspace/germany/germany.json
+#: erpnext_germany/erpnext_germany/doctype/business_trip/business_trip.json:225
+#: erpnext_germany/erpnext_germany/sidebar/germany/germany.json:57
+#: erpnext_germany/erpnext_germany/workspace/germany/germany.json:138
 #: erpnext_germany/patches/add_business_trip_to_expense_claim.py:16
-#: erpnext_germany/workspace_sidebar/germany.json
 msgid "Business Trip"
 msgstr "Dienstreise"
 
 #. Name of a DocType
-#: erpnext_germany/erpnext_germany/doctype/business_trip_accommodation/business_trip_accommodation.json
+#: erpnext_germany/erpnext_germany/doctype/business_trip_accommodation/business_trip_accommodation.json:57
 msgid "Business Trip Accommodation"
 msgstr "Dienstreise-Unterkunft"
 
 #. Name of a DocType
-#: erpnext_germany/erpnext_germany/doctype/business_trip_allowance/business_trip_allowance.json
+#: erpnext_germany/erpnext_germany/doctype/business_trip_allowance/business_trip_allowance.json:97
 msgid "Business Trip Allowance"
 msgstr "Dienstreise-Verpflegungspauschale"
 
@@ -201,31 +233,35 @@ msgid "Business Trip Employee"
 msgstr "Dienstreise-Mitarbeiter"
 
 #. Name of a DocType
-#: erpnext_germany/erpnext_germany/doctype/business_trip_journey/business_trip_journey.json
+#: erpnext_germany/erpnext_germany/doctype/business_trip_journey/business_trip_journey.json:74
 msgid "Business Trip Journey"
 msgstr "Dienstreise-Fahrt"
 
 #. Name of a DocType
-#: erpnext_germany/erpnext_germany/doctype/business_trip_other_expense/business_trip_other_expense.json
+#: erpnext_germany/erpnext_germany/doctype/business_trip_other_expense/business_trip_other_expense.json:53
 msgid "Business Trip Other Expense"
 msgstr "Dienstreise-Sonstige Ausgaben"
 
 #. Name of a DocType
+#. Label of a Sidebar Item
 #. Label of a Link in the Germany Workspace
-#: erpnext_germany/erpnext_germany/doctype/business_trip_region/business_trip_region.json
-#: erpnext_germany/erpnext_germany/workspace/germany/germany.json
+#: erpnext_germany/erpnext_germany/doctype/business_trip_region/business_trip_region.json:57
+#: erpnext_germany/erpnext_germany/sidebar/germany/germany.json:242
+#: erpnext_germany/erpnext_germany/workspace/germany/germany.json:37
 msgid "Business Trip Region"
 msgstr "Dienstreise-Region"
 
 #. Name of a DocType
-#: erpnext_germany/erpnext_germany/doctype/business_trip_region_allowance/business_trip_region_allowance.json
+#: erpnext_germany/erpnext_germany/doctype/business_trip_region_allowance/business_trip_region_allowance.json:62
 msgid "Business Trip Region Allowance"
 msgstr "Dienstreise-Region Verpflegungspauschale"
 
 #. Name of a DocType
+#. Label of a Sidebar Item
 #. Label of a Link in the Germany Workspace
-#: erpnext_germany/erpnext_germany/doctype/business_trip_settings/business_trip_settings.json
-#: erpnext_germany/erpnext_germany/workspace/germany/germany.json
+#: erpnext_germany/erpnext_germany/doctype/business_trip_settings/business_trip_settings.json:44
+#: erpnext_germany/erpnext_germany/sidebar/germany/germany.json:225
+#: erpnext_germany/erpnext_germany/workspace/germany/germany.json:47
 msgid "Business Trip Settings"
 msgstr "Dienstreise-Einstellungen"
 
@@ -235,11 +271,11 @@ msgstr "Kalenderjahr"
 
 #. Label of the cancelled_documents (Table) field in DocType 'Accountant
 #. Export'
-#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.json
-#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:346
+#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.json:99
+#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:358
 #: erpnext_germany/erpnext_germany/print_format/accountant_export_cancelled_documents/accountant_export_cancelled_documents.html:1
 msgid "Cancelled Documents"
-msgstr ""
+msgstr "Stornierte Dokumente"
 
 #: erpnext_germany/custom/sales.py:20
 msgid "Cannot delete this transaction"
@@ -247,19 +283,19 @@ msgstr "Diese Transaktion kann nicht gelöscht werden"
 
 #. Option for the 'Mode of Transport' (Select) field in DocType 'Business Trip
 #. Journey'
-#: erpnext_germany/erpnext_germany/doctype/business_trip_journey/business_trip_journey.json
+#: erpnext_germany/erpnext_germany/doctype/business_trip_journey/business_trip_journey.json:29
 msgid "Car"
 msgstr "Auto"
 
 #. Option for the 'Mode of Transport' (Select) field in DocType 'Business Trip
 #. Journey'
-#: erpnext_germany/erpnext_germany/doctype/business_trip_journey/business_trip_journey.json
+#: erpnext_germany/erpnext_germany/doctype/business_trip_journey/business_trip_journey.json:29
 msgid "Car (private)"
 msgstr "Auto (privat)"
 
 #. Option for the 'Mode of Transport' (Select) field in DocType 'Business Trip
 #. Journey'
-#: erpnext_germany/erpnext_germany/doctype/business_trip_journey/business_trip_journey.json
+#: erpnext_germany/erpnext_germany/doctype/business_trip_journey/business_trip_journey.json:29
 msgid "Car (rental)"
 msgstr "Auto (Mietwagen)"
 
@@ -278,9 +314,18 @@ msgstr "Berücksichtigt die Belege zwischen {0} und {1}, die noch nicht Teil ein
 
 #. Label of the content_preview (Text Editor) field in DocType 'Business
 #. Letter'
-#: erpnext_germany/erpnext_germany/doctype/business_letter/business_letter.json
+#: erpnext_germany/erpnext_germany/doctype/business_letter/business_letter.json:137
 msgid "Content (Preview)"
 msgstr "Inhalt (Vorschau)"
+
+#. Description of the 'Revision' (Int) field in DocType 'Employment Contract'
+#: erpnext_germany/erpnext_germany/doctype/employment_contract/employment_contract.json:191
+msgid "Counter of the revision. Leave empty to use the next free number."
+msgstr "Zähler des Nachtrags. Leer lassen, um die nächste freie Nummer zu verwenden."
+
+#: erpnext_germany/erpnext_germany/doctype/employment_contract/employment_contract.js:11
+msgid "Create Revision"
+msgstr "Nachtrag erstellen"
 
 #: erpnext_germany/erpnext_germany/report/summen__und_saldenliste/summen__und_saldenliste.py:87
 msgid "Credit Closing Balance"
@@ -299,6 +344,11 @@ msgstr "Haben im {0}"
 #, python-brace-format
 msgid "Credit until {0}"
 msgstr "Haben bis {0}"
+
+#. Label of the date_of_signature (Date) field in DocType 'Employment Contract'
+#: erpnext_germany/erpnext_germany/doctype/employment_contract/employment_contract.json:290
+msgid "Date of Signature"
+msgstr "Unterschriftsdatum"
 
 #: erpnext_germany/erpnext_germany/report/summen__und_saldenliste/summen__und_saldenliste.py:80
 msgid "Debit Closing Balance"
@@ -325,46 +375,51 @@ msgstr "Dezember"
 
 #. Label of the dinner_was_provided (Check) field in DocType 'Business Trip
 #. Allowance'
-#: erpnext_germany/erpnext_germany/doctype/business_trip_allowance/business_trip_allowance.json
+#: erpnext_germany/erpnext_germany/doctype/business_trip_allowance/business_trip_allowance.json:73
 msgid "Dinner was Provided"
 msgstr "Abendessen wurde gestellt"
+
+#. Label of the distribute (Button) field in DocType 'Employment Contract'
+#: erpnext_germany/erpnext_germany/doctype/employment_contract/employment_contract.json:171
+msgid "Distribute"
+msgstr "Verteilen"
 
 #. Label of the doctypes (Table) field in DocType 'Accountant Export'
 #. Label of the accountant_export_doctypes (Table) field in DocType 'ERPNext
 #. Germany Settings'
-#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.json
-#: erpnext_germany/erpnext_germany/doctype/erpnext_germany_settings/erpnext_germany_settings.json
+#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.json:70
+#: erpnext_germany/erpnext_germany/doctype/erpnext_germany_settings/erpnext_germany_settings.json:30
 msgid "DocTypes"
-msgstr ""
+msgstr "DocTypes"
 
-#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:313
+#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:325
 msgid "Documents Changed"
-msgstr ""
+msgstr "Dokumente geändert"
 
 #. Description of the 'From Date' (Date) field in DocType 'Accountant Export'
-#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.json
+#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.json:49
 msgid "Documents between <i>From Date</i> and <i>To Date</i> that have not been included yet are considered. Choose a <i>From Date</i> before the period of the previous export, so late submissions are not lost."
-msgstr ""
+msgstr "Berücksichtigt werden Dokumente zwischen <i>Von-Datum</i> und <i>Bis-Datum</i>, die noch nicht enthalten sind. Wählen Sie ein <i>Von-Datum</i> vor dem Zeitraum des vorherigen Exports, damit nachträglich gebuchte Dokumente nicht verloren gehen."
 
-#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:134
+#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:146
 msgid "Documents can only be refreshed before submitting."
-msgstr ""
+msgstr "Dokumente können nur vor dem Buchen aktualisiert werden."
 
-#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export_description.html:7
+#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export_description.html:8
 msgid "Documents that were exported before and have been cancelled since are listed in a PDF inside the ZIP file."
 msgstr "Bereits exportierte Belege, die inzwischen storniert wurden, werden in einer PDF-Datei innerhalb der ZIP-Datei aufgeführt."
 
 #. Description of the 'Cancelled Documents' (Table) field in DocType
 #. 'Accountant Export'
-#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.json
+#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.json:96
 msgid "Documents that were included in a previous <b>Accountant Export</b> and have been cancelled since. They are listed in a PDF inside the ZIP file."
-msgstr ""
+msgstr "Dokumente, die in einem früheren <b>Steuerberater-Export</b> enthalten waren und seitdem storniert wurden. Sie werden in einer PDF-Datei innerhalb der ZIP-Datei aufgeführt."
 
-#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:245
+#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:257
 msgid "Documents without Attachments"
-msgstr ""
+msgstr "Dokumente ohne Anhänge"
 
-#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export_description.html:6
+#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export_description.html:7
 msgid "Documents without attachments are not exported. They are considered again in the next export."
 msgstr "Belege ohne Anhänge werden nicht exportiert. Sie werden im nächsten Export erneut berücksichtigt."
 
@@ -376,14 +431,21 @@ msgstr "CSV herunterladen"
 msgid "Download ZIP File"
 msgstr "ZIP-Datei herunterladen"
 
+#: erpnext_germany/erpnext_germany/doctype/employment_contract/employment_contract.py:140
+msgid "Duplicate Revision"
+msgstr "Doppelte Revision"
+
 #: erpnext_germany/config/desktop.py:11
 msgid "ERPNext Germany"
 msgstr "ERPNext-Deutschland"
 
 #. Name of a DocType
+#. Label of a Sidebar Item
 #. Label of a Link in the Germany Workspace
-#: erpnext_germany/erpnext_germany/doctype/erpnext_germany_settings/erpnext_germany_settings.json
-#: erpnext_germany/erpnext_germany/workspace/germany/germany.json
+#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export_description.html:5
+#: erpnext_germany/erpnext_germany/doctype/erpnext_germany_settings/erpnext_germany_settings.json:53
+#: erpnext_germany/erpnext_germany/sidebar/germany/germany.json:208
+#: erpnext_germany/erpnext_germany/workspace/germany/germany.json:57
 msgid "ERPNext Germany Settings"
 msgstr "ERPNext-Deutschland-Einstellungen"
 
@@ -392,35 +454,77 @@ msgstr "ERPNext-Deutschland-Einstellungen"
 msgid "Each document is included in one ZIP file only. Files attached to it afterwards are not exported, unless {0} is set."
 msgstr "Jeder Beleg ist nur in einer ZIP-Datei enthalten. Danach angehängte Dateien werden nicht exportiert, außer {0} ist aktiviert."
 
+#: erpnext_germany/erpnext_germany/doctype/employment_contract/employment_contract.py:114
+msgid "Each weekday can appear only once in Working Time per Weekday: {0}"
+msgstr "Jeder Wochentag darf in Arbeitszeit pro Wochentag nur einmal vorkommen: {0}"
+
+#. Label of the earliest_end_date (Date) field in DocType 'Employment Contract'
+#: erpnext_germany/erpnext_germany/doctype/employment_contract/employment_contract.json:269
+msgid "Earliest End Date"
+msgstr "Frühestes Enddatum"
+
+#. Name of a DocType
+#. Label of the employment_contract_tab (Tab Break) field in DocType 'ERPNext
+#. Germany Settings'
+#. Label of a Sidebar Item
+#: erpnext_germany/erpnext_germany/doctype/employment_contract/employment_contract.json:305
+#: erpnext_germany/erpnext_germany/doctype/erpnext_germany_settings/erpnext_germany_settings.json:36
+#: erpnext_germany/erpnext_germany/sidebar/germany/germany.json:75
+msgid "Employment Contract"
+msgstr "Arbeitsvertrag"
+
+#. Option for the 'Notice Period To' (Select) field in DocType 'Employment
+#. Contract'
+#: erpnext_germany/erpnext_germany/doctype/employment_contract/employment_contract.json:262
+msgid "End of Month"
+msgstr "Monatsende"
+
+#. Option for the 'Notice Period To' (Select) field in DocType 'Employment
+#. Contract'
+#: erpnext_germany/erpnext_germany/doctype/employment_contract/employment_contract.json:262
+msgid "End of Quarter"
+msgstr "Quartalsende"
+
+#. Option for the 'Notice Period To' (Select) field in DocType 'Employment
+#. Contract'
+#: erpnext_germany/erpnext_germany/doctype/employment_contract/employment_contract.json:262
+msgid "End of Year"
+msgstr "Jahresende"
+
+#. Option for the 'Status' (Select) field in DocType 'Employment Contract'
+#: erpnext_germany/erpnext_germany/doctype/employment_contract/employment_contract.json:205
+msgid "Ended"
+msgstr "Beendet"
+
 #. Description of the 'Other Expenses' (Table) field in DocType 'Business Trip'
-#: erpnext_germany/erpnext_germany/doctype/business_trip/business_trip.json
+#: erpnext_germany/erpnext_germany/doctype/business_trip/business_trip.json:202
 msgid "Everything that is not covered by the journeys, accommodations or allowances (e.g. parking fees, conference tickets, etc.)"
 msgstr "Alles, was nicht durch Fahrten, Unterkünfte oder Verpflegungspauschalen abgedeckt ist (z.B. Parkgebühren, Konferenztickets, etc.)"
 
 #. Label of the expense_claim_type (Link) field in DocType 'Business Trip
 #. Settings'
-#: erpnext_germany/erpnext_germany/doctype/business_trip_settings/business_trip_settings.json
+#: erpnext_germany/erpnext_germany/doctype/business_trip_settings/business_trip_settings.json:25
 msgid "Expense Claim Type for Additional Meal Expenses"
 msgstr "Art der Auslagenabrechnung für Verpflegungsmehraufwände"
 
 #. Label of the expense_claim_type_car (Link) field in DocType 'Business Trip
 #. Settings'
-#: erpnext_germany/erpnext_germany/doctype/business_trip_settings/business_trip_settings.json
+#: erpnext_germany/erpnext_germany/doctype/business_trip_settings/business_trip_settings.json:32
 msgid "Expense Claim Type for Mileage Allowance"
 msgstr "Art der Auslagenabrechnung für Kilometerpauschale"
 
 #. Label of the export_file (Attach) field in DocType 'GDPdU Export'
-#: erpnext_germany/erpnext_germany/doctype/gdpdu_export/gdpdu_export.json
+#: erpnext_germany/erpnext_germany/doctype/gdpdu_export/gdpdu_export.json:54
 msgid "Export File"
 msgstr "Exportdatei"
 
 #. Label of the exported_doctype (Link) field in DocType 'GDPdU DocType'
-#: erpnext_germany/erpnext_germany/doctype/gdpdu_doctype/gdpdu_doctype.json
+#: erpnext_germany/erpnext_germany/doctype/gdpdu_doctype/gdpdu_doctype.json:18
 msgid "Exported DocType"
 msgstr "Exportierter DocType"
 
 #. Label of the exported_doctypes (Table) field in DocType 'GDPdU Export'
-#: erpnext_germany/erpnext_germany/doctype/gdpdu_export/gdpdu_export.json
+#: erpnext_germany/erpnext_germany/doctype/gdpdu_export/gdpdu_export.json:46
 msgid "Exported DocTypes"
 msgstr "Exportierte DocTypes"
 
@@ -429,9 +533,9 @@ msgstr "Exportierte DocTypes"
 msgid "February"
 msgstr "Februar"
 
-#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:587
-#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:600
-#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:608
+#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:650
+#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:663
+#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:671
 msgid "File not Readable"
 msgstr "Datei nicht lesbar"
 
@@ -446,13 +550,13 @@ msgstr "Erstes Quartal"
 
 #. Description of the 'Whole Day' (Currency) field in DocType 'Business Trip
 #. Region Allowance'
-#: erpnext_germany/erpnext_germany/doctype/business_trip_region_allowance/business_trip_region_allowance.json
+#: erpnext_germany/erpnext_germany/doctype/business_trip_region_allowance/business_trip_region_allowance.json:24
 msgid "For an absence of at least 24 hours per calendar day"
 msgstr "Für eine Abwesenheit von mindestens 24 Stunden pro Kalendertag"
 
 #. Description of the 'Arrival or Departure' (Currency) field in DocType
 #. 'Business Trip Region Allowance'
-#: erpnext_germany/erpnext_germany/doctype/business_trip_region_allowance/business_trip_region_allowance.json
+#: erpnext_germany/erpnext_germany/doctype/business_trip_region_allowance/business_trip_region_allowance.json:32
 msgid "For the day of arrival and departure and for an absence of more than 8 hours per calendar day"
 msgstr "Für den An- und Abreisetag und für eine Abwesenheit von mehr als 8 Stunden pro Kalendertag"
 
@@ -464,29 +568,36 @@ msgstr "Viertes Quartal"
 msgid "From Date has to be before To Date."
 msgstr "Das Von-Datum muss vor dem Bis-Datum liegen."
 
+#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export_description.html:5
+#, python-brace-format
+msgid "Further DocTypes, the DocTypes preselected in a new export and their {0} are set in {1}."
+msgstr "Weitere DocTypes, die in einem neuen Export vorausgewählten DocTypes und deren {0} werden in {1} festgelegt."
+
 #. Name of a DocType
-#: erpnext_germany/erpnext_germany/doctype/gdpdu_doctype/gdpdu_doctype.json
+#: erpnext_germany/erpnext_germany/doctype/gdpdu_doctype/gdpdu_doctype.json:37
 msgid "GDPdU DocType"
 msgstr "GDPdU-DocType"
 
 #. Name of a DocType
+#. Label of a Sidebar Item
 #. Label of a Link in the Germany Workspace
-#: erpnext_germany/erpnext_germany/doctype/gdpdu_export/gdpdu_export.json
-#: erpnext_germany/erpnext_germany/workspace/germany/germany.json
+#: erpnext_germany/erpnext_germany/doctype/gdpdu_export/gdpdu_export.json:86
+#: erpnext_germany/erpnext_germany/sidebar/germany/germany.json:142
+#: erpnext_germany/erpnext_germany/workspace/germany/germany.json:96
 msgid "GDPdU Export"
 msgstr "GDPdU-Export"
 
 #. Description of the 'Export File' (Attach) field in DocType 'GDPdU Export'
-#: erpnext_germany/erpnext_germany/doctype/gdpdu_export/gdpdu_export.json
+#: erpnext_germany/erpnext_germany/doctype/gdpdu_export/gdpdu_export.json:51
 msgid "Generated in the background after submitting."
 msgstr "Wird nach dem Buchen im Hintergrund erstellt."
 
 #. Label of a Desktop Icon
+#. Title of a Sidebar
 #. Name of a Workspace
-#. Title of a Workspace Sidebar
-#: erpnext_germany/desktop_icon/germany.json
-#: erpnext_germany/erpnext_germany/workspace/germany/germany.json
-#: erpnext_germany/workspace_sidebar/germany.json
+#: erpnext_germany/desktop_icon/germany.json:9
+#: erpnext_germany/erpnext_germany/sidebar/germany/germany.json:292
+#: erpnext_germany/erpnext_germany/workspace/germany/germany.json:13
 msgid "Germany"
 msgstr "Deutschland"
 
@@ -502,34 +613,49 @@ msgstr "Hat Nebenbeschäftigungen"
 msgid "Highest School Qualification"
 msgstr "Höchster Schulabschluss"
 
+#: erpnext_germany/erpnext_germany/doctype/employment_contract/employment_contract.py:218
+msgid "Holiday List not assigned"
+msgstr "Feiertagsliste nicht zugewiesen"
+
+#: erpnext_germany/erpnext_germany/doctype/employment_contract/employment_contract.py:208
+#, python-brace-format
+msgid "Holiday List {0} is already assigned from the Start Date."
+msgstr "Die Feiertagsliste {0} ist ab dem Startdatum bereits zugewiesen."
+
 #. Label of the section_break_description (Section Break) field in DocType
 #. 'Accountant Export'
-#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.json
+#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.json:132
 msgid "How It Works"
 msgstr "Funktionsweise"
 
-#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export_description.html:5
+#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export_description.html:6
 #, python-brace-format
 msgid "If an {0} is selected for a DocType, only the file in that field is exported. Otherwise, all its attachments are exported."
 msgstr "Ist für einen DocType ein {0} ausgewählt, wird nur die Datei aus diesem Feld exportiert. Andernfalls werden alle Anhänge des Belegs exportiert."
 
-#: erpnext_germany/custom_fields.py:193
+#: erpnext_germany/custom_fields.py:194
 msgid "If checked, the invoice was advanced by the employee and must be reimbursed."
 msgstr "Wenn aktiviert, wurde die Rechnung vom Mitarbeiter vorgestreckt und muss erstattet werden."
 
 #. Description of the 'Attach Field' (Select) field in DocType 'Accountant
 #. Export DocType'
-#: erpnext_germany/erpnext_germany/doctype/accountant_export_doctype/accountant_export_doctype.json
+#: erpnext_germany/erpnext_germany/doctype/accountant_export_doctype/accountant_export_doctype.json:22
 msgid "If no attach field is set, all attachments of the document are included."
-msgstr ""
+msgstr "Wenn kein Anhangsfeld festgelegt ist, werden alle Anhänge des Dokuments einbezogen."
+
+#. Description of the 'Leave Type for Vacation' (Link) field in DocType
+#. 'ERPNext Germany Settings'
+#: erpnext_germany/erpnext_germany/doctype/erpnext_germany_settings/erpnext_germany_settings.json:39
+msgid "If set, a Leave Allocation of this type is created per calendar year for every employee with an Employment Contract."
+msgstr "Falls festgelegt, wird für jeden Mitarbeiter mit einem Arbeitsvertrag pro Kalenderjahr eine Urlaubszuordnung dieses Typs erstellt."
 
 #. Label of the include_attached_files (Check) field in DocType 'GDPdU DocType'
-#: erpnext_germany/erpnext_germany/doctype/gdpdu_doctype/gdpdu_doctype.json
+#: erpnext_germany/erpnext_germany/doctype/gdpdu_doctype/gdpdu_doctype.json:27
 msgid "Include Attached Files"
 msgstr "Angehängte Dateien einbeziehen"
 
 #. Option for the 'Status' (Select) field in DocType 'VAT ID Check'
-#: erpnext_germany/erpnext_germany/doctype/vat_id_check/vat_id_check.json
+#: erpnext_germany/erpnext_germany/doctype/vat_id_check/vat_id_check.json:93
 msgid "Invalid Input"
 msgstr "Ungültige Eingabe"
 
@@ -538,7 +664,7 @@ msgid "Is Severely Disabled"
 msgstr "Ist Schwerbehindert"
 
 #. Label of the is_valid (Check) field in DocType 'VAT ID Check'
-#: erpnext_germany/erpnext_germany/doctype/vat_id_check/vat_id_check.json
+#: erpnext_germany/erpnext_germany/doctype/vat_id_check/vat_id_check.json:53
 msgid "Is Valid"
 msgstr "Ist gültig"
 
@@ -552,7 +678,7 @@ msgid "January - February"
 msgstr "Januar - Februar"
 
 #. Label of the journeys (Table) field in DocType 'Business Trip'
-#: erpnext_germany/erpnext_germany/doctype/business_trip/business_trip.json
+#: erpnext_germany/erpnext_germany/doctype/business_trip/business_trip.json:138
 msgid "Journeys"
 msgstr "Fahrten"
 
@@ -560,25 +686,40 @@ msgstr "Fahrten"
 msgid "July - August"
 msgstr "Juli - August"
 
+#: erpnext_germany/erpnext_germany/doctype/employment_contract/employment_contract.py:345
+msgid "Leave Allocation differs"
+msgstr "Urlaubszuordnung weicht ab"
+
+#. Label of the vacation_leave_type (Link) field in DocType 'ERPNext Germany
+#. Settings'
+#: erpnext_germany/erpnext_germany/doctype/erpnext_germany_settings/erpnext_germany_settings.json:42
+msgid "Leave Type for Vacation"
+msgstr "Abwesenheitstyp für Urlaub"
+
+#. Description of the 'End Date' (Date) field in DocType 'Employment Contract'
+#: erpnext_germany/erpnext_germany/doctype/employment_contract/employment_contract.json:210
+msgid "Leave empty for a contract without a fixed term."
+msgstr "Für einen unbefristeten Vertrag leer lassen."
+
 #. Description of the 'From Date' (Date) field in DocType 'GDPdU Export'
-#: erpnext_germany/erpnext_germany/doctype/gdpdu_export/gdpdu_export.json
+#: erpnext_germany/erpnext_germany/doctype/gdpdu_export/gdpdu_export.json:31
 msgid "Leave empty to export every period. Only DocTypes with a business date are limited, master data is always exported in full."
 msgstr "Leer lassen, um alle Zeiträume zu exportieren. Nur DocTypes mit einem Geschäftsdatum werden eingeschränkt, Stammdaten werden immer vollständig exportiert."
 
 #. Label of the template (Link) field in DocType 'Business Letter'
-#: erpnext_germany/erpnext_germany/doctype/business_letter/business_letter.json
+#: erpnext_germany/erpnext_germany/doctype/business_letter/business_letter.json:73
 msgid "Load From Template"
 msgstr "Aus Vorlage laden"
 
 #. Description of the 'Accommodation' (Currency) field in DocType 'Business
 #. Trip Region Allowance'
-#: erpnext_germany/erpnext_germany/doctype/business_trip_region_allowance/business_trip_region_allowance.json
+#: erpnext_germany/erpnext_germany/doctype/business_trip_region_allowance/business_trip_region_allowance.json:40
 msgid "Lump sum for accommodation expenses"
 msgstr "Pauschale für Unterkunftskosten"
 
 #. Label of the lunch_was_provided (Check) field in DocType 'Business Trip
 #. Allowance'
-#: erpnext_germany/erpnext_germany/doctype/business_trip_allowance/business_trip_allowance.json
+#: erpnext_germany/erpnext_germany/doctype/business_trip_allowance/business_trip_allowance.json:65
 msgid "Lunch was Provided"
 msgstr "Mittagessen wurde gestellt"
 
@@ -589,13 +730,13 @@ msgstr "März"
 
 #. Label of the mileage_allowance (Currency) field in DocType 'Business Trip
 #. Settings'
-#: erpnext_germany/erpnext_germany/doctype/business_trip_settings/business_trip_settings.json
+#: erpnext_germany/erpnext_germany/doctype/business_trip_settings/business_trip_settings.json:17
 msgid "Mileage Allowance"
 msgstr "Kilometerpauschale"
 
 #. Label of the mode_of_transport (Select) field in DocType 'Business Trip
 #. Journey'
-#: erpnext_germany/erpnext_germany/doctype/business_trip_journey/business_trip_journey.json
+#: erpnext_germany/erpnext_germany/doctype/business_trip_journey/business_trip_journey.json:28
 msgid "Mode of Transport"
 msgstr "Verkehrsmittel"
 
@@ -603,13 +744,29 @@ msgstr "Verkehrsmittel"
 msgid "Nationality"
 msgstr "Nationalität"
 
+#: erpnext_germany/erpnext_germany/doctype/employment_contract/employment_contract.py:216
+msgid "No Holiday List Assignment was created."
+msgstr "Es wurde keine Feiertagslisten-Zuweisung erstellt."
+
 #: erpnext_germany/erpnext_germany/doctype/business_trip/business_trip.js:193
 msgid "No linked documents found."
 msgstr "Keine verknüpften Dokumente gefunden."
 
-#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:270
+#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:282
 msgid "Nothing to Export"
-msgstr ""
+msgstr "Nichts zu exportieren"
+
+#. Label of the notice_period_to (Select) field in DocType 'Employment
+#. Contract'
+#: erpnext_germany/erpnext_germany/doctype/employment_contract/employment_contract.json:261
+msgid "Notice Period To"
+msgstr "Kündigungsfrist zum"
+
+#. Label of the notice_period_unit (Select) field in DocType 'Employment
+#. Contract'
+#: erpnext_germany/erpnext_germany/doctype/employment_contract/employment_contract.json:253
+msgid "Notice Period Unit"
+msgstr "Einheit der Kündigungsfrist"
 
 #: erpnext_germany/erpnext_germany/report/summen__und_saldenliste/summen__und_saldenliste.js:39
 #: erpnext_germany/erpnext_germany/report/zusammenfassende_meldung/zusammenfassende_meldung.js:34
@@ -625,17 +782,22 @@ msgstr "Oktober"
 msgid "October - November"
 msgstr "Oktober - November"
 
-#: erpnext_germany/custom/sales.py:17
+#. Option for the 'Frequency' (Select) field in DocType 'Work Remuneration'
+#: erpnext_germany/erpnext_germany/doctype/work_remuneration/work_remuneration.json:33
+msgid "One-time"
+msgstr "Einmalig"
+
+#: erpnext_germany/custom/sales.py:18
 #, python-brace-format
 msgid "Only the most recent {0} within the same series can be deleted to avoid gaps in numbering."
 msgstr "Innerhalb desselben Nummernkreises kann nur der neueste Beleg vom Typ {0} gelöscht werden, um Lücken in der Nummerierung zu vermeiden."
 
-#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:127
+#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:139
 msgid "Other Drafts"
-msgstr ""
+msgstr "Weitere Entwürfe"
 
 #. Label of the other_expenses (Table) field in DocType 'Business Trip'
-#: erpnext_germany/erpnext_germany/doctype/business_trip/business_trip.json
+#: erpnext_germany/erpnext_germany/doctype/business_trip/business_trip.json:205
 msgid "Other Expenses"
 msgstr "Sonstige Ausgaben"
 
@@ -646,17 +808,17 @@ msgstr "{0} mit den Werten aus der Vorlage überschreiben?"
 
 #. Description of the 'Total Mileage Allowance' (Currency) field in DocType
 #. 'Business Trip'
-#: erpnext_germany/erpnext_germany/doctype/business_trip/business_trip.json
+#: erpnext_germany/erpnext_germany/doctype/business_trip/business_trip.json:191
 msgid "Paid only for Car (private)"
 msgstr "Wird nur für Auto (privat) gezahlt"
 
 #. Label of the party_address (Link) field in DocType 'VAT ID Check'
-#: erpnext_germany/erpnext_germany/doctype/vat_id_check/vat_id_check.json
+#: erpnext_germany/erpnext_germany/doctype/vat_id_check/vat_id_check.json:205
 msgid "Party Address"
 msgstr "Adresse der Partei"
 
 #. Label of the party_vat_id (Data) field in DocType 'VAT ID Check'
-#: erpnext_germany/erpnext_germany/doctype/vat_id_check/vat_id_check.json
+#: erpnext_germany/erpnext_germany/doctype/vat_id_check/vat_id_check.json:217
 msgid "Party VAT ID"
 msgstr "USt-IdNr. der Partei"
 
@@ -673,18 +835,37 @@ msgstr "Bitte geben Sie das Start- und Enddatum Ihrer Reise ein!"
 msgid "Please set a VAT ID / Tax ID in Company {0}"
 msgstr "Bitte hinterlegen Sie eine USt-IdNr. / Steuernummer im Unternehmen {0}"
 
+#: erpnext_germany/erpnext_germany/doctype/employment_contract/employment_contract.py:103
+msgid "Please set the Notice Period Unit."
+msgstr "Bitte legen Sie die Einheit der Kündigungsfrist fest."
+
+#: erpnext_germany/erpnext_germany/doctype/employment_contract/employment_contract.js:22
+msgid "Please set the working time per week"
+msgstr "Bitte legen Sie die Arbeitszeit pro Woche fest"
+
+#. Description of the 'Is Default' (Check) field in DocType 'Accountant Export
+#. DocType'
+#: erpnext_germany/erpnext_germany/doctype/accountant_export_doctype/accountant_export_doctype.json:31
+msgid "Preselected in new Accountant Exports."
+msgstr "In neuen Steuerberater-Exporten vorausgewählt."
+
 #. Label of the prevent_gaps_in_transaction_naming (Check) field in DocType
 #. 'ERPNext Germany Settings'
-#: erpnext_germany/erpnext_germany/doctype/erpnext_germany_settings/erpnext_germany_settings.json
+#: erpnext_germany/erpnext_germany/doctype/erpnext_germany_settings/erpnext_germany_settings.json:19
 msgid "Prevent Gaps In Transaction Naming"
 msgstr "Lücken im Nummernkreis vermeiden"
 
 #. Label of the previous_accountant_export (Link) field in DocType 'Accountant
 #. Export Cancelled Document'
-#: erpnext_germany/erpnext_germany/doctype/accountant_export_cancelled_document/accountant_export_cancelled_document.json
+#: erpnext_germany/erpnext_germany/doctype/accountant_export_cancelled_document/accountant_export_cancelled_document.json:37
 #: erpnext_germany/erpnext_germany/print_format/accountant_export_cancelled_documents/accountant_export_cancelled_documents.html:16
 msgid "Previous Accountant Export"
-msgstr ""
+msgstr "Vorheriger Steuerberater-Export"
+
+#. Label of the probation_months (Int) field in DocType 'Employment Contract'
+#: erpnext_germany/erpnext_germany/doctype/employment_contract/employment_contract.json:237
+msgid "Probation Period (Months)"
+msgstr "Probezeit (Monate)"
 
 #: erpnext_germany/erpnext_germany/doctype/business_trip/business_trip.js:200
 msgid "Processing Details"
@@ -692,21 +873,21 @@ msgstr "Bearbeitungsdetails"
 
 #. Option for the 'Mode of Transport' (Select) field in DocType 'Business Trip
 #. Journey'
-#: erpnext_germany/erpnext_germany/doctype/business_trip_journey/business_trip_journey.json
+#: erpnext_germany/erpnext_germany/doctype/business_trip_journey/business_trip_journey.json:29
 msgid "Public Transport"
 msgstr "Öffentliche Verkehrsmittel"
 
 #. Label of the refresh_documents (Button) field in DocType 'Accountant Export'
-#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.json
+#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.json:83
 msgid "Refresh Documents"
-msgstr ""
+msgstr "Dokumente aktualisieren"
 
 #: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.js:54
 msgid "Refreshing Documents..."
-msgstr ""
+msgstr "Dokumente werden aktualisiert..."
 
 #. Label of the region (Link) field in DocType 'Business Trip'
-#: erpnext_germany/erpnext_germany/doctype/business_trip/business_trip.json
+#: erpnext_germany/erpnext_germany/doctype/business_trip/business_trip.json:158
 msgid "Region"
 msgstr "Region"
 
@@ -727,23 +908,37 @@ msgid "Register Type"
 msgstr "Registerart"
 
 #. Name of a DocType
+#. Label of a Sidebar Item
 #. Label of a Link in the Germany Workspace
 #: erpnext_germany/custom_fields.py:131
-#: erpnext_germany/erpnext_germany/doctype/religious_denomination/religious_denomination.json
-#: erpnext_germany/erpnext_germany/workspace/germany/germany.json
+#: erpnext_germany/erpnext_germany/doctype/religious_denomination/religious_denomination.json:26
+#: erpnext_germany/erpnext_germany/sidebar/germany/germany.json:276
+#: erpnext_germany/erpnext_germany/workspace/germany/germany.json:27
 msgid "Religious Denomination"
 msgstr "Konfession"
 
+#. Label of the section_break_zspi (Section Break) field in DocType 'Employment
+#. Contract'
+#. Label of the remuneration (Table) field in DocType 'Employment Contract'
+#: erpnext_germany/erpnext_germany/doctype/employment_contract/employment_contract.json:160
+msgid "Remuneration"
+msgstr "Vergütung"
+
 #. Label of the section_break_xljfy (Section Break) field in DocType 'VAT ID
 #. Check'
-#: erpnext_germany/erpnext_germany/doctype/vat_id_check/vat_id_check.json
+#: erpnext_germany/erpnext_germany/doctype/vat_id_check/vat_id_check.json:67
 msgid "Requester"
 msgstr "Anfragender"
 
 #. Label of the requester_vat_id (Data) field in DocType 'VAT ID Check'
-#: erpnext_germany/erpnext_germany/doctype/vat_id_check/vat_id_check.json
+#: erpnext_germany/erpnext_germany/doctype/vat_id_check/vat_id_check.json:84
 msgid "Requester VAT ID"
 msgstr "USt-IdNr. des Anfragenden"
+
+#: erpnext_germany/erpnext_germany/doctype/employment_contract/employment_contract.py:136
+#, python-brace-format
+msgid "Revision {0} already exists for this employee: {1}"
+msgstr "Revision {0} existiert bereits für diesen Mitarbeiter: {1}"
 
 #: erpnext_germany/erpnext_germany/doctype/gdpdu_export/gdpdu_export.py:151
 #, python-brace-format
@@ -755,17 +950,17 @@ msgstr "Zeile {0}: Sie dürfen {1} nicht exportieren."
 msgid "Row {0}: {1} is a virtual DocType and holds no data."
 msgstr "Zeile {0}: {1} ist ein virtueller DocType und enthält keine Daten."
 
-#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:441
+#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:496
 #, python-brace-format
 msgid "Row {0}: {1} is not an attach field of {2}."
-msgstr ""
+msgstr "Zeile {0}: {1} ist kein Anhangsfeld von {2}."
 
-#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:425
+#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:465
 #, python-brace-format
 msgid "Row {0}: {1} is not supported. Please select one of {2}."
-msgstr ""
+msgstr "Zeile {0}: {1} wird nicht unterstützt. Bitte wählen Sie eine der folgenden Optionen: {2}."
 
-#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:432
+#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:487
 #: erpnext_germany/erpnext_germany/doctype/gdpdu_export/gdpdu_export.py:127
 #, python-brace-format
 msgid "Row {0}: {1} is selected more than once."
@@ -789,7 +984,7 @@ msgid "September"
 msgstr "September"
 
 #. Option for the 'Status' (Select) field in DocType 'VAT ID Check'
-#: erpnext_germany/erpnext_germany/doctype/vat_id_check/vat_id_check.json
+#: erpnext_germany/erpnext_germany/doctype/vat_id_check/vat_id_check.json:93
 msgid "Service Unavailable"
 msgstr "Dienst nicht verfügbar"
 
@@ -799,24 +994,32 @@ msgstr "Bearbeitungsdetails anzeigen"
 
 #. Description of the 'Reference Name' (Data) field in DocType 'Accountant
 #. Export Cancelled Document'
-#: erpnext_germany/erpnext_germany/doctype/accountant_export_cancelled_document/accountant_export_cancelled_document.json
+#: erpnext_germany/erpnext_germany/doctype/accountant_export_cancelled_document/accountant_export_cancelled_document.json:24
 msgid "Stored as text, a cancelled document cannot be linked."
-msgstr ""
+msgstr "Als Text gespeichert, da ein storniertes Dokument nicht verknüpft werden kann."
+
+#. Description of the 'Reference DocType' (Data) field in DocType 'Accountant
+#. Export Cancelled Document'
+#: erpnext_germany/erpnext_germany/doctype/accountant_export_cancelled_document/accountant_export_cancelled_document.json:14
+msgid "Stored as text, the DocType may have been deleted."
+msgstr "Als Text gespeichert, da der DocType gelöscht worden sein könnte."
 
 #. Label of the subject_preview (Data) field in DocType 'Business Letter'
-#: erpnext_germany/erpnext_germany/doctype/business_letter/business_letter.json
+#: erpnext_germany/erpnext_germany/doctype/business_letter/business_letter.json:129
 msgid "Subject (Preview)"
 msgstr "Betreff (Vorschau)"
 
-#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export_description.html:8
+#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export_description.html:9
 #, python-brace-format
 msgid "Submitting creates the ZIP file in the background. Afterwards, you can download it via {0}."
 msgstr "Beim Buchen wird die ZIP-Datei im Hintergrund erstellt. Anschließend können Sie sie über {0} herunterladen."
 
 #. Name of a report
+#. Label of a Sidebar Item
 #. Label of a Link in the Germany Workspace
-#: erpnext_germany/erpnext_germany/report/summen__und_saldenliste/summen__und_saldenliste.json
-#: erpnext_germany/erpnext_germany/workspace/germany/germany.json
+#: erpnext_germany/erpnext_germany/report/summen__und_saldenliste/summen__und_saldenliste.json:20
+#: erpnext_germany/erpnext_germany/sidebar/germany/germany.json:159
+#: erpnext_germany/erpnext_germany/workspace/germany/germany.json:76
 msgid "Summen- und Saldenliste"
 msgstr "Summen- und Saldenliste"
 
@@ -836,19 +1039,48 @@ msgstr "Finanzamt"
 msgid "Tax Office Number"
 msgstr "Finanzamtnummer"
 
+#. Label of the termination_section (Section Break) field in DocType
+#. 'Employment Contract'
+#: erpnext_germany/erpnext_germany/doctype/employment_contract/employment_contract.json:232
+msgid "Termination"
+msgstr "Kündigung"
+
+#: erpnext_germany/erpnext_germany/doctype/employment_contract/employment_contract.py:212
+#, python-brace-format
+msgid "The Start Date is outside of Holiday List {0}."
+msgstr "Das Startdatum liegt außerhalb der Feiertagsliste {0}."
+
 #: erpnext_germany/erpnext_germany/doctype/vat_id_check/vat_id_check.py:52
 #: erpnext_germany/erpnext_germany/doctype/vat_id_check/vat_id_check.py:65
 #, python-brace-format
 msgid "The VAT ID in {0} is invalid."
 msgstr "Die USt-IdNr. in {0} ist ungültig."
 
-#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:298
+#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:311
+#, python-brace-format
 msgid "The cancellation of these documents of type {0} is already reported in another Accountant Export: {1}. Please refresh the documents."
-msgstr ""
+msgstr "Die Stornierung dieser Dokumente vom Typ {0} wurde bereits in einem anderen Steuerberater-Export gemeldet: {1}. Bitte aktualisieren Sie die Dokumente."
+
+#: erpnext_germany/erpnext_germany/doctype/employment_contract/employment_contract.py:342
+#, python-brace-format
+msgid "The contracts of employee {0} give {1} days of {2} in {3}, but {4} days are allocated."
+msgstr "Laut den Verträgen von Mitarbeiter {0} stehen im Jahr {3} {1} Tage {2} zu, zugewiesen sind jedoch {4} Tage."
+
+#. Description of the 'Apply BUrlG to all Vacation Days' (Check) field in
+#. DocType 'Employment Contract'
+#: erpnext_germany/erpnext_germany/doctype/employment_contract/employment_contract.json:224
+msgid "The employee gets the vacation of the whole year, if the six months of waiting time end within the year or if the employment ends in the second half of the year. If unchecked, this applies to the legal minimum of four weeks only. The other vacation days are reduced to 1/12 for every full month of employment."
+msgstr "Der Mitarbeiter erhält den Urlaub des gesamten Jahres, wenn die sechsmonatige Wartezeit innerhalb des Jahres endet oder das Arbeitsverhältnis in der zweiten Jahreshälfte endet. Wenn nicht aktiviert, gilt dies nur für den gesetzlichen Mindesturlaub von vier Wochen. Die übrigen Urlaubstage werden anteilig mit 1/12 für jeden vollen Beschäftigungsmonat gewährt."
 
 #: erpnext_germany/erpnext_germany/doctype/business_trip/business_trip.js:82
 msgid "The end date should not be before the start date!"
 msgstr "Das Enddatum darf nicht vor dem Startdatum liegen!"
+
+#. Description of the 'Earliest End Date' (Date) field in DocType 'Employment
+#. Contract'
+#: erpnext_germany/erpnext_germany/doctype/employment_contract/employment_contract.json:265
+msgid "The end of the employment, if notice is given today. During the probation period, the notice period is two weeks."
+msgstr "Das Ende des Arbeitsverhältnisses, wenn heute gekündigt wird. Während der Probezeit beträgt die Kündigungsfrist zwei Wochen."
 
 #: erpnext_germany/erpnext_germany/doctype/gdpdu_export/gdpdu_export.js:13
 #: erpnext_germany/erpnext_germany/doctype/gdpdu_export/gdpdu_export.py:186
@@ -859,49 +1091,52 @@ msgstr "Der Export ist fehlgeschlagen. Bitte sehen Sie im Fehlerprotokoll nach."
 msgid "The export is being generated. Reload this page in a moment."
 msgstr "Der Export wird erstellt. Bitte laden Sie diese Seite in Kürze neu."
 
-#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:605
+#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:668
+#, python-brace-format
 msgid "The file {0} attached to {1} {2} does not exist on disk."
 msgstr "Die an {1} {2} angehängte Datei {0} ist auf dem Datenträger nicht vorhanden."
 
-#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:597
+#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:660
+#, python-brace-format
 msgid "The file {0} attached to {1} {2} is not located in the files folder of this site."
 msgstr "Die an {1} {2} angehängte Datei {0} befindet sich nicht im Dateiordner dieser Website."
 
-#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:584
+#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:648
+#, python-brace-format
 msgid "The file {0} attached to {1} {2} is not stored on this server, for example because it is in S3. It cannot be added to the ZIP file."
 msgstr "Die an {1} {2} angehängte Datei {0} ist nicht auf diesem Server gespeichert, zum Beispiel weil sie in S3 liegt. Sie kann nicht in die ZIP-Datei aufgenommen werden."
 
 #: erpnext_germany/erpnext_germany/print_format/accountant_export_cancelled_documents/accountant_export_cancelled_documents.html:8
 msgid "The following documents were included in a previous Accountant Export and have been cancelled since."
-msgstr ""
+msgstr "Die folgenden Dokumente waren in einem früheren Steuerberater-Export enthalten und wurden seitdem storniert."
 
 #: erpnext_germany/erpnext_germany/doctype/business_trip_region/business_trip_region.py:29
 msgid "There are multiple allowance rows with the same Valid From date."
 msgstr "Es gibt mehrere Pauschalen-Zeilen mit demselben Datum für „Gültig ab“."
 
-#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:269
+#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:281
 msgid "There are no attachments and no cancelled documents to export."
-msgstr ""
+msgstr "Es gibt keine Anhänge und keine stornierten Dokumente zum Exportieren."
 
-#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:124
+#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:137
 #, python-brace-format
 msgid "There are other draft Accountant Exports for {0}: {1}. They may contain the same documents. Please submit or delete them first, and refresh the documents of this one afterwards."
-msgstr ""
+msgstr "Es gibt weitere Steuerberater-Exporte im Entwurf für {0}: {1}. Diese können dieselben Dokumente enthalten. Bitte buchen oder löschen Sie diese zuerst und aktualisieren Sie anschließend die Dokumente dieses Exports."
 
-#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:237
+#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:250
 #, python-brace-format
 msgid "There are {0} without attachments. They are not included in the ZIP file and will be considered again in the next Accountant Export."
-msgstr ""
+msgstr "Es gibt {0} ohne Anhänge. Diese sind nicht in der ZIP-Datei enthalten und werden beim nächsten Steuerberater-Export erneut berücksichtigt."
 
-#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:282
+#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:295
 #, python-brace-format
 msgid "These documents of type {0} are already included in another Accountant Export: {1}. Please refresh the documents."
-msgstr ""
+msgstr "Diese Dokumente vom Typ {0} sind bereits in einem anderen Steuerberater-Export enthalten: {1}. Bitte aktualisieren Sie die Dokumente."
 
-#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:310
+#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:323
 #, python-brace-format
 msgid "These documents of type {0} no longer match the filters, for example because they were cancelled: {1}. Please refresh the documents."
-msgstr ""
+msgstr "Diese Dokumente vom Typ {0} entsprechen nicht mehr den Filtern, zum Beispiel weil sie storniert wurden: {1}. Bitte aktualisieren Sie die Dokumente."
 
 #: erpnext_germany/erpnext_germany/report/zusammenfassende_meldung/zusammenfassende_meldung.js:42
 msgid "Third Quarter"
@@ -909,58 +1144,58 @@ msgstr "Drittes Quartal"
 
 #. Description of the 'Allow Duplicates' (Check) field in DocType 'Accountant
 #. Export'
-#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.json
+#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.json:39
 msgid "This allows that a certain invoice for example is considered again, even if it was already included in another <b>Accountant Export</b>"
-msgstr ""
+msgstr "Dadurch wird zum Beispiel eine bestimmte Rechnung erneut berücksichtigt, auch wenn sie bereits in einem anderen <b>Steuerberater-Export</b> enthalten war"
 
 #. Label of the total_allowance (Currency) field in DocType 'Business Trip'
-#: erpnext_germany/erpnext_germany/doctype/business_trip/business_trip.json
+#: erpnext_germany/erpnext_germany/doctype/business_trip/business_trip.json:171
 msgid "Total Allowance"
 msgstr "Gesamte Verpflegungspauschale"
 
 #. Label of the total_mileage_allowance (Currency) field in DocType 'Business
 #. Trip'
-#: erpnext_germany/erpnext_germany/doctype/business_trip/business_trip.json
+#: erpnext_germany/erpnext_germany/doctype/business_trip/business_trip.json:194
 msgid "Total Mileage Allowance"
 msgstr "Gesamte Kilometerpauschale"
 
 #. Label of the trader_city (Data) field in DocType 'VAT ID Check'
-#: erpnext_germany/erpnext_germany/doctype/vat_id_check/vat_id_check.json
+#: erpnext_germany/erpnext_germany/doctype/vat_id_check/vat_id_check.json:126
 msgid "Trader City"
 msgstr "Ort des Händlers"
 
 #. Label of the trader_city_match (Check) field in DocType 'VAT ID Check'
-#: erpnext_germany/erpnext_germany/doctype/vat_id_check/vat_id_check.json
+#: erpnext_germany/erpnext_germany/doctype/vat_id_check/vat_id_check.json:157
 msgid "Trader City Match"
 msgstr "Ort des Händlers stimmt überein"
 
 #. Label of the trader_name (Data) field in DocType 'VAT ID Check'
-#: erpnext_germany/erpnext_germany/doctype/vat_id_check/vat_id_check.json
+#: erpnext_germany/erpnext_germany/doctype/vat_id_check/vat_id_check.json:102
 msgid "Trader Name"
 msgstr "Name des Händlers"
 
 #. Label of the trader_name_match (Check) field in DocType 'VAT ID Check'
-#: erpnext_germany/erpnext_germany/doctype/vat_id_check/vat_id_check.json
+#: erpnext_germany/erpnext_germany/doctype/vat_id_check/vat_id_check.json:133
 msgid "Trader Name Match"
 msgstr "Name des Händlers stimmt überein"
 
 #. Label of the trader_postcode (Data) field in DocType 'VAT ID Check'
-#: erpnext_germany/erpnext_germany/doctype/vat_id_check/vat_id_check.json
+#: erpnext_germany/erpnext_germany/doctype/vat_id_check/vat_id_check.json:118
 msgid "Trader Postcode"
 msgstr "PLZ des Händlers"
 
 #. Label of the trader_postcode_match (Check) field in DocType 'VAT ID Check'
-#: erpnext_germany/erpnext_germany/doctype/vat_id_check/vat_id_check.json
+#: erpnext_germany/erpnext_germany/doctype/vat_id_check/vat_id_check.json:149
 msgid "Trader Postcode Match"
 msgstr "PLZ des Händlers stimmt überein"
 
 #. Label of the trader_street (Data) field in DocType 'VAT ID Check'
-#: erpnext_germany/erpnext_germany/doctype/vat_id_check/vat_id_check.json
+#: erpnext_germany/erpnext_germany/doctype/vat_id_check/vat_id_check.json:110
 msgid "Trader Street"
 msgstr "Straße des Händlers"
 
 #. Label of the trader_street_match (Check) field in DocType 'VAT ID Check'
-#: erpnext_germany/erpnext_germany/doctype/vat_id_check/vat_id_check.json
+#: erpnext_germany/erpnext_germany/doctype/vat_id_check/vat_id_check.json:141
 msgid "Trader Street Match"
 msgstr "Straße des Händlers stimmt überein"
 
@@ -970,44 +1205,86 @@ msgstr "Ungespeicherte Änderungen. Speichern Sie das Dokument zuerst, um eine V
 
 #. Description of the 'DocTypes' (Table) field in DocType 'ERPNext Germany
 #. Settings'
-#: erpnext_germany/erpnext_germany/doctype/erpnext_germany_settings/erpnext_germany_settings.json
+#: erpnext_germany/erpnext_germany/doctype/erpnext_germany_settings/erpnext_germany_settings.json:27
 msgid "Used as default on new <b>Accountant Export</b>. If no attach field is set, all attachments of the document are included."
-msgstr ""
+msgstr "Wird als Standard für neue <b>Steuerberater-Exporte</b> verwendet. Wenn kein Anhangsfeld festgelegt ist, werden alle Anhänge des Dokuments einbezogen."
 
 #. Description of the 'Distance' (Int) field in DocType 'Business Trip Journey'
-#: erpnext_germany/erpnext_germany/doctype/business_trip_journey/business_trip_journey.json
+#: erpnext_germany/erpnext_germany/doctype/business_trip_journey/business_trip_journey.json:54
 msgid "Used to calculate the <i>Total Mileage Allowance</i> for private cars and for informational purposes only for other modes of transport."
 msgstr "Wird zur Berechnung für <i>Gesamte Kilometerpauschale</i> für private PKW verwendet und dient bei anderen Transportmitteln lediglich zu Informationszwecken."
 
 #. Name of a DocType
-#. Label of a Workspace Sidebar Item
-#: erpnext_germany/erpnext_germany/doctype/vat_id_check/vat_id_check.json
-#: erpnext_germany/workspace_sidebar/germany.json
+#. Label of a Sidebar Item
+#: erpnext_germany/erpnext_germany/doctype/vat_id_check/vat_id_check.json:227
+#: erpnext_germany/erpnext_germany/sidebar/germany/germany.json:93
 msgid "VAT ID Check"
 msgstr "USt-IdNr Prüfung"
 
+#. Label of the vacation_days_per_year (Float) field in DocType 'Employment
+#. Contract'
+#: erpnext_germany/erpnext_germany/doctype/employment_contract/employment_contract.json:155
+msgid "Vacation Days per Year"
+msgstr "Urlaubstage pro Jahr"
+
 #. Label of the valid_to (Date) field in DocType 'Business Trip Region
 #. Allowance'
-#: erpnext_germany/erpnext_germany/doctype/business_trip_region_allowance/business_trip_region_allowance.json
+#: erpnext_germany/erpnext_germany/doctype/business_trip_region_allowance/business_trip_region_allowance.json:51
 msgid "Valid To"
 msgstr "Gültig bis"
 
 #. Label of a shortcut in the Germany Workspace
-#: erpnext_germany/erpnext_germany/workspace/germany/germany.json
+#: erpnext_germany/erpnext_germany/workspace/germany/germany.json:130
 msgid "Vat Id Check"
 msgstr "USt-ID Prüfung"
+
+#. Name of a DocType
+#: erpnext_germany/erpnext_germany/doctype/weekday_working_time/weekday_working_time.json:36
+msgid "Weekday Working Time"
+msgstr "Wochentags-Arbeitszeit"
+
+#. Option for the 'Notice Period Unit' (Select) field in DocType 'Employment
+#. Contract'
+#: erpnext_germany/erpnext_germany/doctype/employment_contract/employment_contract.json:255
+msgid "Weeks"
+msgstr "Wochen"
 
 #. Label of the whole_day (Check) field in DocType 'Business Trip Allowance'
 #. Label of the whole_day (Currency) field in DocType 'Business Trip Region
 #. Allowance'
-#: erpnext_germany/erpnext_germany/doctype/business_trip_allowance/business_trip_allowance.json
-#: erpnext_germany/erpnext_germany/doctype/business_trip_region_allowance/business_trip_region_allowance.json
+#: erpnext_germany/erpnext_germany/doctype/business_trip_allowance/business_trip_allowance.json:34
+#: erpnext_germany/erpnext_germany/doctype/business_trip_region_allowance/business_trip_region_allowance.json:28
 msgid "Whole Day"
 msgstr "Ganztägig"
+
+#. Name of a DocType
+#: erpnext_germany/erpnext_germany/doctype/work_remuneration/work_remuneration.json:49
+msgid "Work Remuneration"
+msgstr "Arbeitsentgelt"
 
 #: erpnext_germany/custom_fields.py:77
 msgid "Working Hours Per Week"
 msgstr "Arbeitsstunden pro Woche"
+
+#. Label of the working_time_section (Section Break) field in DocType
+#. 'Employment Contract'
+#. Label of the working_time (Duration) field in DocType 'Weekday Working Time'
+#: erpnext_germany/erpnext_germany/doctype/employment_contract/employment_contract.json:129
+#: erpnext_germany/erpnext_germany/doctype/weekday_working_time/weekday_working_time.json:26
+msgid "Working Time"
+msgstr "Arbeitszeit"
+
+#. Label of the working_time_per_week (Duration) field in DocType 'Employment
+#. Contract'
+#: erpnext_germany/erpnext_germany/doctype/employment_contract/employment_contract.json:144
+msgid "Working Time per Week"
+msgstr "Arbeitszeit pro Woche"
+
+#. Label of the working_time_per_weekday (Table) field in DocType 'Employment
+#. Contract'
+#: erpnext_germany/erpnext_germany/doctype/employment_contract/employment_contract.json:149
+msgid "Working Time per Weekday"
+msgstr "Arbeitszeit pro Wochentag"
 
 #: erpnext_germany/public/js/erpnext_germany/business_letter.js:7
 #, python-brace-format
@@ -1015,14 +1292,16 @@ msgid "You can use {0} in the Subject and Content fields for dynamic values.<br>
 msgstr "Sie können in den Betreff- und Inhalt-Feldern {0} für dynamische Werte verwenden.<br><br>Alle Adressdetails sind unter dem <code>address</code>-Objekt verfügbar (z.B., <code>{{ address.city }}</code>), Kontaktdetails unter dem <code>contact</code>-Objekt (z.B., <code>{{ contact.first_name }}</code>), und jegliche spezifischen Informationen, die mit dem dynamisch verlinkten Dokument zusammenhängen, unter dem <code>reference</code>-Objekt (z.B., <code>{{ reference.some_field }}</code>).<br><br>"
 
 #. Label of the zip_file (Link) field in DocType 'Accountant Export'
-#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.json
+#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.json:113
 msgid "ZIP File"
-msgstr ""
+msgstr "ZIP-Datei"
 
 #. Name of a report
+#. Label of a Sidebar Item
 #. Label of a Link in the Germany Workspace
-#: erpnext_germany/erpnext_germany/report/zusammenfassende_meldung/zusammenfassende_meldung.json
-#: erpnext_germany/erpnext_germany/workspace/germany/germany.json
+#: erpnext_germany/erpnext_germany/report/zusammenfassende_meldung/zusammenfassende_meldung.json:21
+#: erpnext_germany/erpnext_germany/sidebar/germany/germany.json:176
+#: erpnext_germany/erpnext_germany/workspace/germany/germany.json:86
 msgid "Zusammenfassende Meldung"
 msgstr "Zusammenfassende Meldung"
 
@@ -1038,22 +1317,57 @@ msgstr "hat Geschäftsbrief {0} eingereicht"
 
 #. Description of the 'Mileage Allowance' (Currency) field in DocType 'Business
 #. Trip Settings'
-#: erpnext_germany/erpnext_germany/doctype/business_trip_settings/business_trip_settings.json
+#: erpnext_germany/erpnext_germany/doctype/business_trip_settings/business_trip_settings.json:13
 msgid "value / distance: e.g. 0.30€/km"
 msgstr "Wert / Entfernung: z.B. 0,30€/km"
 
-#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:241
+#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:413
+#, python-brace-format
+msgid "{0} cannot export itself."
+msgstr "{0} kann sich nicht selbst exportieren."
+
+#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:253
 #, python-brace-format
 msgid "{0} documents of type {1}"
-msgstr ""
+msgstr "{0} Dokumente vom Typ {1}"
 
-#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:255
+#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:417
+#, python-brace-format
+msgid "{0} does not exist."
+msgstr "{0} existiert nicht."
+
+#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:428
+#, python-brace-format
+msgid "{0} has no field {1} that links to a Company."
+msgstr "{0} hat kein Feld {1}, das mit einem Unternehmen verknüpft ist."
+
+#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:431
+#, python-brace-format
+msgid "{0} has none of the date fields {1}."
+msgstr "{0} hat keines der Datumsfelder {1}."
+
+#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:421
+#, python-brace-format
+msgid "{0} is a child table, a single or a virtual DocType."
+msgstr "{0} ist eine Untertabelle, ein Single- oder ein virtueller DocType."
+
+#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:267
 #, python-brace-format
 msgid "{0} is not selected in the DocTypes table."
-msgstr ""
+msgstr "{0} ist in der Tabelle DocTypes nicht ausgewählt."
+
+#: erpnext_germany/erpnext_germany/doctype/accountant_export/accountant_export.py:424
+#, python-brace-format
+msgid "{0} is not submittable."
+msgstr "{0} ist nicht buchbar."
+
+#: erpnext_germany/erpnext_germany/doctype/employment_contract/employment_contract.py:156
+#, python-brace-format
+msgid "{0} of this employee has the same Start Date."
+msgstr "{0} dieses Mitarbeiters hat dasselbe Startdatum."
 
 #. Count format of shortcut in the Germany Workspace
-#: erpnext_germany/erpnext_germany/workspace/germany/germany.json
+#: erpnext_germany/erpnext_germany/workspace/germany/germany.json:129
 #, python-brace-format
 msgid "{} Invalid"
 msgstr "{} Ungültig"
