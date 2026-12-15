@@ -201,6 +201,11 @@ auto_cancel_exempted_doctypes = ["Accountant Export"]
 
 export_python_type_annotations = True
 
+# The Working Time app reads the working time of each day from the Employment Contract
+working_time_per_day = (
+	"erpnext_germany.erpnext_germany.doctype.employment_contract.employment_contract.get_working_time_per_day"
+)
+
 germany_custom_records = [
 	{
 		"doctype": "DocType Link",
