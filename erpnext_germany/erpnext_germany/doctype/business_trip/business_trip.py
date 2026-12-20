@@ -160,10 +160,28 @@ class BusinessTrip(Document):
 				"business_trip": self.name,
 				"project": self.project,
 				"cost_center": self.cost_center,
+				"expense_approver": get_expense_approver(self.employee),
 			}
 		)
 		expense_claim.extend("expenses", expenses)
 		expense_claim.save()
+
+
+def get_expense_approver(employee: str) -> str | None:
+	"""Return the employee's expense approver, or the first department expense approver."""
+	expense_approver, department = frappe.get_cached_value(
+		"Employee",
+		employee,
+		["expense_approver", "department"],
+	)
+	if expense_approver or not department:
+		return expense_approver
+
+	return frappe.db.get_value(
+		"Department Approver",
+		{"parent": department, "parentfield": "expense_approvers", "idx": 1},
+		"approver",
+	)
 
 
 def get_mileage_allowances(
