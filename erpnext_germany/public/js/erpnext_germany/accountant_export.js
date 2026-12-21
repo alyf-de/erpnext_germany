@@ -23,14 +23,23 @@ erpnext_germany.accountant_export = {
 			return;
 		}
 
-		// "Is Default" is configured in ERPNext Germany Settings only. The row form hides
-		// it via `depends_on`, the list view needs a grid-local override.
-		frm.get_field(fieldname).grid.set_column_disp_in_list_view("is_default", false);
 		frappe.xcall(`${ACCOUNTANT_EXPORT_METHOD}.get_allowed_doctypes`).then((doctypes) => {
 			frm.set_query("reference_doctype", fieldname, () => ({
 				filters: { name: ["in", doctypes] },
 			}));
 		});
+	},
+
+	/**
+	 * "Is Default" is configured in ERPNext Germany Settings only. The row form hides
+	 * it via `depends_on`, the list view needs an override of the docfields of this
+	 * document. Call this on `refresh`, the grid must have its docfields already.
+	 */
+	hide_is_default_column(frm, fieldname) {
+		const grid = frm.get_field(fieldname).grid;
+		grid.update_docfield_property("is_default", "in_list_view", 0);
+		// the grid caches its visible columns
+		grid.reset_grid();
 	},
 
 	set_attach_field_options_for_all(frm, fieldname) {
