@@ -39,6 +39,7 @@ frappe.ui.form.on("Accountant Export", {
 	},
 
 	refresh(frm) {
+		erpnext_germany.accountant_export.hide_is_default_column(frm, "doctypes");
 		erpnext_germany.accountant_export.set_attach_field_options_for_all(frm, "doctypes");
 		frm.get_field("description_html").$wrapper.html(
 			frappe.render_template("accountant_export_description")
